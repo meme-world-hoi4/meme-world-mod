@@ -130,7 +130,7 @@ country_event = {
 		division_template = {
 			name = "Strelkovaya Diviziya"
 			is_locked = no
-			division_names_group = VKB_INF_01
+			division_names_group = SHL_INF_01
 			priority = 0
 		regiments = {
 			infantry = { x = 0 y = 0 }
@@ -154,6 +154,171 @@ country_event = {
 		create_unit = { 
 			division = "name = \"Strelkovaya Diviziya.3\" division_template = \"Strelkovaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 0.7" owner = SHL
 					}
+	}
+	}
+}
+
+
+######## развал изгоев часть 1
+country_event = {
+	id = genericc.9
+	title = memevent.9.t
+	desc = memevent.9.desc	#
+	picture = GFX_report_event_generic_read_write
+	
+	hidden = no
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = genericc.9.a
+	KET = {
+	transfer_state = 516
+	declare_war_on = {
+    target = IZG
+    type = independence_wargoal
+	}
+	load_oob = KET_civil_war_2021
+	}
+	IZG = {
+	delete_unit = {}
+	load_oob = IZG_civil_war_2021
+	}
+	news_event = { hours = 12 id = news.12 }
+	set_global_flag = izgoi_has_divided_by_minor_nations
+	country_event = { days = 3 id = genericc.10 }
+	country_event = { days = 10 id = genericc.11 }
+}
+
+}
+
+
+###### развал изгоев часть 2
+country_event = {
+	id = genericc.10
+	title = genericc.10.t
+	desc = genericc.10.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	hidden = yes
+
+	option = {
+		name = genericc.10.a
+	MIN = {
+	transfer_state = 519
+	declare_war_on = {
+    target = IZG
+    type = independence_wargoal
+	}
+	load_oob = MIN_civil_war_2021
+	}
+	IZG = {
+	set_province_controller = 15669
+	set_province_controller = 15610
+	set_province_controller = 6364	
+	set_province_controller = 15622
+	set_province_controller = 15686
+	set_province_controller = 15568
+	set_province_controller = 1964
+	set_province_controller = 15594
+	set_province_controller = 15603
+	set_province_controller = 15558
+	set_province_controller = 3873
+	set_province_controller = 15808
+	set_province_controller = 15740
+	set_province_controller = 15794
+	set_province_controller = 15861
+	set_province_controller = 15906
+	}
+	}
+}
+
+###### развал изгоев часть 3
+country_event = {
+	id = genericc.11
+	title = genericc.11.t
+	desc = genericc.11.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	
+	hidden = yes
+
+	option = {
+	name = genericc.11.a
+	 KRN = {
+	 transfer_state = 523
+	 declare_war_on = {
+     target = IZG
+     type = independence_wargoal
+	 }
+	 load_oob = KRN_civil_war_2021
+	 }
+	 KHE = {
+	 transfer_state = 520
+	 declare_war_on = {
+     target = IZG
+     type = independence_wargoal
+	 }
+	 load_oob = KHE_civil_war_2021
+	 }
+	IZG = {
+	set_province_controller = 15669
+	set_province_controller = 15610
+	set_province_controller = 6364	
+	set_province_controller = 15622
+	set_province_controller = 15686
+	set_province_controller = 15568
+	set_province_controller = 1964
+	set_province_controller = 15594
+	set_province_controller = 15603
+	set_province_controller = 15558
+	set_province_controller = 3873
+	set_province_controller = 15906
+	}
+	}
+}
+
+###### развал гардергии
+country_event = {
+	id = genericc.12
+	title = genericc.12.t
+	desc = genericc.12.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+	name = genericc.12.a
+	EDN = {
+	transfer_state = 56
+	transfer_state = 57
+	}
+	SLV = {
+	transfer_state = 54
+	transfer_state = 48
+	}
+	FRL = {
+	transfer_state = 88
+	}
+	IOR = {
+	transfer_state = 55
+	transfer_state = 47
+	}
+	ALR = {
+	transfer_state = 70
+	transfer_state = 67
+	}
+	HNF = {
+	transfer_state = 62
+	}
+	UNS = {
+	transfer_state = 59
+	}
+	TRP = {
+	transfer_state = 65
 	}
 	}
 }

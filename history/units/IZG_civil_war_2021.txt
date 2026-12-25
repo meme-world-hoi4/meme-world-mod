@@ -1,0 +1,40 @@
+﻿division_template = {
+	name = "Brigady Podchineniya"
+
+	division_names_group = IZG_OPO_01
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+	priority = 1
+	template_counter = 7
+	is_locked = yes
+}
+
+units = {
+	division = {
+		name = "Brigadа Podchineniya 1"
+		location = 15762
+		division_template = "Brigady Podchineniya"
+		start_equipment_factor = 0.3
+		start_experience_factor = 0.1
+	}
+	division = {
+		name = "Brigadа Podchineniya 2"
+		location = 15762
+		division_template = "Brigady Podchineniya"
+		start_equipment_factor = 0.3
+		start_experience_factor = 0.1
+	}
+	division = {
+		name = "Brigadа Podchineniya 3"
+		location = 15762
+		division_template = "Brigady Podchineniya"
+		start_equipment_factor = 0.2
+		start_experience_factor = 0.1
+	}
+
+}

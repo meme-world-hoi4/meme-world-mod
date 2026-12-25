@@ -10,6 +10,35 @@ set_research_slots = 3
 
 set_technology = {
 	infantry_weapons = 1
+	basic_machine_tools = 1
+	fuel_silos = 1
+	fuel_refining = 1
+	construction1 = 1
+	armored_car1 = 1
+	support_weapons = 1
+	infantry_weapons2 = 1
+	mechanised_infantry = 1
+	infantry_weapons1 = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	marines = 1
+	paratroopers = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	basic_train = 1
+	gw_artillery = 1
+	radio = 1
+	electronic_mechanical_engineering = 1
+	gwtank_chassis = 1
+	bba_early_transport_plane = 1
+	aa_lmg = 1
+	engines_1 = 1
+	basic_light_tank_chassis = 1
+	iw_small_airframe = 1
+	iw_medium_airframe = 1
+	interwar_artillery = 1
+	mechanical_computing = 1
 }
 
 if = {
@@ -31,7 +60,6 @@ if = {
 		basic_depth_charges = 1
 		basic_cruiser_armor_scheme = 1
 		mtg_transport = 1
-		basic_dp_light_battery = 1
 	}
 }
 
@@ -61,9 +89,16 @@ set_popularities = {
 	fascism = 5
 }
 
+set_autonomy = {
+		target = CHR
+		autonomous_state = autonomy_dominion
+		freedom_level = 0.1
+}
+
 create_faction = USRMW
 add_to_faction = FAL
 add_to_faction = EPI
+add_to_faction = СHR
 add_to_faction = KMH
 
 add_opinion_modifier = {

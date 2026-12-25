@@ -490,16 +490,20 @@ jjk_dont_want_support_shlepa = {
 	}
 	enable = {
 	country_exists = SHL
+	SHL = {
+	is_in_faction_with = JJK
+	}
 	}
 	abort = {
 	NOT = { country_exists = SHL }
+	NOT = {
+	SHL = {
+	is_in_faction_with = JJK
+	}
+	}
 	}
 
-	ai_strategy = {
-    type = dont_defend_ally_borders
-    id = SHL
-    value = 500
-	}
+
 	ai_strategy = {
 		type = dont_defend_ally_borders
 		id = SHL
@@ -621,8 +625,9 @@ vkb_want_defend_their_colonies = {
 	abort = {
 	OR = {
 	NOT = { country_exists = BST }
-	BST
+	BST = {
 	NOT = { has_government = communism }
+	}
 	}
 	}
 	abort_when_not_enabled = yes
@@ -866,7 +871,7 @@ jjk_want_destroy_gar_navy_final = {
 	}
 	ai_strategy = {
     type = naval_avoid_region
-    id = 12
+    id = 48
     value = 300
 	}
 }
@@ -1041,9 +1046,53 @@ kek_want_keep_garrison_on_opo_border = {
 	}
 	enable = {
 	country_exists = OPO
+	KEK = {
+	NOT = {
+	has_war_with = CHM
 	}
+	NOT = {
+	has_war_with = ORD
+	}
+	NOT = {
+	has_war_with = REP
+	}
+	NOT = {
+	has_war_with = UNI
+	}
+	NOT = {
+	has_war_with = KEZ
+	}
+	NOT = {
+	has_war_with = MOH
+	}
+	NOT = {
+	has_war_with = IZG
+	}
+	NOT = {
+	has_war_with = JJK
+	}
+	}
+	KEK = {
+	NOT = { has_country_flag = KEK_new_president_view }
+	}
+	}
+	
 	abort = {
+	OR = {
 	NOT = { country_exists = OPO }
+	KEK = {
+	OR = {
+	has_war_with = CHM
+	has_war_with = ORD
+	has_war_with = REP
+	has_war_with = UNI
+	has_war_with = KEZ
+	has_war_with = MOH
+	has_war_with = IZG
+	}
+	}
+	KEK = { has_country_flag = KEK_new_president_view }
+	}
 	}
 	
 	ai_strategy = {
@@ -1065,7 +1114,7 @@ kek_want_keep_garrison_on_opo_border = {
 	ai_strategy = {
     type = front_control
     strategic_region = 63
-    ratio = 0.5
+    ratio = 0.45
     ordertype = front
     execution_type = rush
     manual_attack = no
@@ -1087,6 +1136,7 @@ opo_want_smash_dro = {
 	}
 	abort = {
 	NOT = { country_exists = ARO }
+	has_global_flag = ARO_full_free_state
 	}
 	
 	ai_strategy = {
@@ -1122,7 +1172,7 @@ opo_want_smash_dro = {
 	ai_strategy = {
     type = front_control
     state = 219
-    ratio = 0.3
+    ratio = 0.25
     ordertype = front
     execute_order = yes
 	execution_type = balanced
@@ -1138,21 +1188,32 @@ allowed = {
 	}
 enable = {
 	country_exists = ARO
+	OPO = {
 	NOT = { has_war_with = ARO }
 	}
+	}
 abort = {
+	OR = {
 	NOT = { country_exists = ARO }
-	has_war_with = ARO
+	OPO = { has_war_with = ARO }
+	OPO = { has_country_flag = OPO_border_conflict_ended }
+	}
 	}
 
 ai_strategy = {
     type = put_unit_buffers
-    ratio = 0.15
+    ratio = 0.2
     states = {
         215
     }
     subtract_fronts_from_need = yes
 	}
+ai_strategy = {
+    type = front_unit_request
+    tag = ARO
+	state = 215
+    value = 150
+}
 }
 
 bul_want_keep_garrison_on_fal_border = {
@@ -1487,6 +1548,366 @@ jjk_dont_want_fighting_against_ser = {
 	}
 	
 	
+}
+
+orden_dont_want_jump_into_war_with_kek = {
+allowed = {
+	original_tag = ORD
+	}
+enable = {
+	country_exists = KEK
+	JJK = { is_in_faction_with = OPO }
+	}
+abort = {
+	OR = {
+		NOT = { country_exists = KEK }
+		JJK = { 
+		NOT = { { is_in_faction_with = OPO } } 
+		}
+	}
+	}
+	
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+    type = dont_join_wars_with
+    id = OPO
+    value = 150
+    target_country = KEK
+	}
+}
+
+shlepa_dont_want_be_part_pivo_wars = {
+allowed = {
+	original_tag = SHL
+	}
+enable = {
+	SHL = { is_in_faction_with = JJK }
+	}
+abort = {
+	SHL = { 
+	NOT = { { is_in_faction_with = JJK } } 
+	}
+	}
+	
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+    type = ignore
+    id = OPO
+    value = 100
+	}
+	
+	ai_strategy = {
+		type = diplo_action_desire
+		id = JJK
+		target = join_allies
+		value = -150
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = JJK
+		target = call_allies
+		value = -150
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = BAL
+		target = join_allies
+		value = -150
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = BAL
+		target = call_allies
+		value = -150
+	}
+
+}
+
+KEK_peace_conference_strategy = {
+	allowed = {
+	original_tag = KEK
+	}
+	enable = {
+	OPO = {
+			NOT = { controls_province = 7643 }
+			NOT = { controls_province = 4329 }
+			NOT = { controls_province = 15704 }
+			}
+			has_global_flag = KEK_check_this_strategy
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+	type = front_unit_request
+
+	tag = OPO
+	strategic_region = 63
+	value = -100
+	}
+	ai_strategy = {
+    type = put_unit_buffers
+
+    ratio = 0.9
+    states = {
+        222
+        225
+        238
+		223
+    }
+    subtract_fronts_from_need = yes
+	}
+	
+} 
+
+OPO_peace_conference_strategy_dont_push = {
+
+	allowed = {
+	original_tag = OPO
+	}
+	enable = {
+	OPO = {
+			controls_province = 21567
+			controls_province = 21568
+			controls_province = 21569
+			controls_province = 21578
+			controls_province = 21579
+			controls_province = 21581
+			controls_province = 15653
+			controls_province = 15684
+			}
+			has_global_flag = KEK_check_this_strategy
+	}
+
+	abort_when_not_enabled = yes
+	
+	ai_strategy = {
+	type = front_unit_request
+
+	tag = KEK
+	strategic_region = 133
+	value = -100
+	}
+	
+	ai_strategy = {
+    type = put_unit_buffers
+
+    ratio = 0.8
+    states = {
+        411
+        418
+        412
+		215
+		126
+    }
+    subtract_fronts_from_need = yes
+	}
+	
+}
+
+jjk_want_support_vkb = {
+	allowed = {
+		original_tag = JJK
+	}
+	enable = {
+	country_exists = SHL
+	JJK = {
+	has_global_flag = vkbs_war_will_be_soon
+	}
+	}
+	abort = {
+	NOT = { country_exists = SHL }
+	JJK = {
+	NOT = {
+	has_global_flag = vkbs_war_will_be_soon
+	}
+	}
+	}
+	
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+    type = force_defend_ally_borders
+    id = VKB
+    value = 150
+	}
+	ai_strategy = {
+    type = prepare_for_war
+    id = SHL
+    value = 100
+	}
+	ai_strategy = {
+    type = conquer
+    id = SHL
+    value = 150
+	}
+	ai_strategy = {
+    type = garrison
+    value = -50
+	}
+	ai_strategy = {
+    type = front_control
+    state = 457
+    ratio = 0.25
+    ordertype = front
+    execution_type = balanced
+    manual_attack = no
+	}
+	ai_strategy = {
+    type = front_control
+    state = 491
+    ratio = 0.1
+    ordertype = front
+    execution_type = balanced
+    manual_attack = no
+	}
+	ai_strategy = {
+    type = invade
+    id = SHL
+    value = -100
+	}
+}
+
+bal_want_support_vkb = {
+	allowed = {
+		original_tag = BAL
+	}
+	enable = {
+	country_exists = SHL
+	BAL = {
+	has_global_flag = vkbs_war_will_be_soon
+	}
+	}
+	abort = {
+	NOT = { country_exists = SHL }
+	BAL = {
+	NOT = {
+	has_global_flag = vkbs_war_will_be_soon
+	}
+	}
+	}
+	
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+    type = force_defend_ally_borders
+    id = VKB
+    value = 150
+	}
+	ai_strategy = {
+    type = prepare_for_war
+    id = SHL
+    value = 100
+	}
+	ai_strategy = {
+    type = conquer
+    id = SHL
+    value = 150
+	}
+	ai_strategy = {
+    type = garrison
+    value = -20
+	}
+	ai_strategy = {
+    type = front_control
+    state = 474
+    ratio = 0.25
+    ordertype = front
+    execution_type = balanced
+    manual_attack = no
+	}
+	ai_strategy = {
+    type = invade
+    id = SHL
+    value = -100
+	}
+}
+
+gar_want_support_vkb = {
+	allowed = {
+		original_tag = GAR
+	}
+	enable = {
+	country_exists = VKB
+	has_global_flag = vkbs_war_will_be_soon
+	}
+	abort = {
+	NOT = { country_exists = VKB }
+	NOT = {
+	has_global_flag = vkbs_war_will_be_soon
+	}
+	}
+	
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+    type = force_defend_ally_borders
+    id = SHL
+    value = 150
+	}
+	ai_strategy = {
+    type = prepare_for_war
+    id = VKB
+    value = 100
+	}
+	ai_strategy = {
+    type = conquer
+    id = VKB
+    value = 150
+	}
+	ai_strategy = {
+    type = garrison
+    value = -50
+	}
+	ai_strategy = {
+    type = front_unit_request
+    tag = POL
+    value = 100
+	}
+	ai_strategy = {
+    type = invade
+    id = SHL
+    value = -100
+	}
+}
+
+aro_dont_want_l_border_conflict = {
+	allowed = {
+		original_tag = ARO
+	}
+	enable = {
+	country_exists = ARO
+	ARO = {
+	NOT = { has_country_flag = ARO_want_ignore_OPO }
+	}
+	}
+	abort = {
+	OR = {
+	NOT = { country_exists = ARO }
+	ARO = {
+	has_country_flag = ARO_want_ignore_OPO
+	}
+	}
+	}
+	
+	ai_strategy = {
+		type = front_control
+		state = 219
+		priority = 1
+		ordertype = front
+		execution_type = careful
+		manual_attack = no
+	}
+	ai_strategy = {
+	type = force_concentration_factor
+	value = 100
+	}
+	ai_strategy = {
+    type = garrison
+    value = -100
+	}
 }
 
 

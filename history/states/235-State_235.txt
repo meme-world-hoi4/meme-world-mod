@@ -4,6 +4,18 @@ state={
 	provinces={
 		184 988 1525 4720 5687 6861 7823 8211 8533 9695 16036 16130 16178 16207 16245 16246 16396 16397 16465 16479 16529 16643 
 	}
-	manpower = 10000
+	history = {
+		owner = SUK
+		controller = SUK
+		add_core_of = SUK
+		
+		victory_points = {
+		}
+	buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+		}
+	}
+	manpower = 100001
 	state_category = rural
 }

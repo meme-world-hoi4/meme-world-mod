@@ -1,12 +1,30 @@
-
 state={
 	id=466
 	name="STATE_466"
 	provinces={
-		697 1542 2498 3030 4045 4667 4670 4726 5189 6919 8986 9241 19596 19606 19607 19636 19643 19675 19698 19706 19719 19747 19761 19776 
+		697 3030 4045 4667 4670 5189 6919 8986 9241 19607 19636 19675 19698 19706 19719 19747 19776 21714 
 	}
-	manpower=10000
+	history={
+		owner = OBE
+		controller = OBE
+		add_core_of = OBE
+		add_core_of = PAR
+
+	victory_points = {
+		21714 15
+		}
+
+	buildings = {
+			infrastructure = 1
+			industrial_complex = 1
+			arms_factory = 1
+			21714 = {
+			naval_base = 3
+			}
+	}
+	}
+	manpower=590210
 	buildings_max_level_factor=1.000
-	state_category=rural
+	state_category=town
 	local_supplies=0.000
 }

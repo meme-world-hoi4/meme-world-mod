@@ -247,4 +247,16 @@ spriteTypes = {
 		name = "GFX_Portrait_Opolchenie_Sesailo_Soserman"
 		texturefile = "gfx/leaders/OPO/Portrait_Opolchenie_Sesailo_Soserman.dds"
 	}
+	spriteType = {
+		name = "GFX_Portrait_Long_Kekaisland_Kekir_Leader"
+		texturefile = "gfx/leaders/ZEK/Portrait_Long_Kekaisland_Kekir_Leader.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_Kekan_Colonial_Administration_Shield"
+		texturefile = "gfx/leaders/KCA/Portrait_Kekan_Colonial_Administration_Shield.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_DRO_Joseph_Kekkels"
+		texturefile = "gfx/leaders/ARO/Portrait_DRO_Joseph_Kekkels.dds"
+	}
 }

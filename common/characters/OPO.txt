@@ -17,7 +17,7 @@ characters={
 		}
 	}
 	
-		OPO_Otto_Kerk={
+	OPO_Otto_Kerk={
 		name="OPO_Otto_Kerk"
 		portraits={
 			civilian={
@@ -127,6 +127,9 @@ characters={
             idea_token = edward_kekinesky
             ledger = army
             traits = { operational_initiator }
+			available = {
+                NOT = { has_country_flag = OPO_Kekinesku_killed_or_retired }
+            }
         }
 	}
 	

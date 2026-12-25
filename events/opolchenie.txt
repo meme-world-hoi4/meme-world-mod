@@ -56,7 +56,6 @@ country_event = {
 	add_stability = -0.1
 	hidden_effect = {
 	retire_ideology_leader = neutrality
-	retire_ideology_leader = democratic
 		KEK = {
 		country_event = keklandia.4
 		days = 1
@@ -124,6 +123,16 @@ country_event = {
 	add_popularity = { ideology = neutrality popularity = 0.05 }
 	hidden_effect = {
 	ARO = { country_event = arepublicopolchenia.2 }
+	if = {
+		limit = {
+		OPO = {
+			NOT = { is_ai = yes }
+			}
+		}
+	OPO = {
+	country_event = { id = arepublicopolchenia.15 days = 6 }
+	}
+}
 	}
 }
 }
@@ -171,6 +180,7 @@ country_event = {
 	option = {
 	name = opolchenie.6.a
 	country_event = opolchenie.59
+	set_country_flag = OPO_border_conflict_ended
 }
 }
 
@@ -187,6 +197,7 @@ country_event = {
 	custom_effect_tooltip = start_peace_conference_opo_tt
 	hidden_effect = {
 	set_country_flag = defeat_in_kekziland_battle_tt
+	set_country_flag = OPO_border_conflict_ended
 	}
 }
 }
@@ -330,7 +341,7 @@ country_event = {
 	id = opolchenie.14
 	title = opolchenie.14.t
 	desc = opolchenie.14.d
-	picture = GFX_report_event_nationalist_china_machinegun_firing
+	picture = GFX_report_event_opolchenie_morbilization
 	
 	is_triggered_only = yes
 	
@@ -384,7 +395,6 @@ country_event = {
 		name = opolchenie.16.a
 	set_country_flag = president_opo_has_been_arrested
 	effect_tooltip = {
-	retire_ideology_leader = democratic
 		add_country_leader_role = {
 			character = OPO_Emperor_Kekron
 			promote_leader = yes
@@ -484,6 +494,7 @@ country_event = {
 	name = opolchenie.21.a
 	add_political_power = 150
 	set_cosmetic_tag = ARO_DRO
+	set_country_flag = OPO_border_conflict_ended
 	}
 }
 
@@ -503,6 +514,7 @@ country_event = {
 			end_wars = no
 			end_civil_wars = no
 		}
+	set_country_flag = OPO_border_conflict_ended
 	}
 }
 
@@ -558,7 +570,9 @@ country_event = {
 	name = opolchenie.25.a
 	ai_chance = { factor = 90 }
 	custom_effect_tooltip = evd_wishes_get_lands_tt
+	OPO = {
 	country_event = { id = opolchenie.28 days = 1 }
+	}
 	}
 	option = {
 	name = opolchenie.25.b
@@ -585,7 +599,9 @@ country_event = {
 	name = opolchenie.26.a
 	ai_chance = { factor = 90 }
 	custom_effect_tooltip = jjk_wishes_get_lands_tt
+	OPO = {
 	country_event = { id = opolchenie.30 days = 1 }
+	}
 	}
 	option = {
 	name = opolchenie.26.b
@@ -610,67 +626,21 @@ country_event = {
 	
 	option = {
 	name = opolchenie.27.a
-	
+	custom_effect_tooltip = KEK_opo_delegation_party_tt
+	KEK = {
+	custom_effect_tooltip = KEK_opo_delegation_coming_tt
 	}
-}
-
-country_event = {
-	id = opolchenie.32	
-	title = opolchenie.32.t
-	desc = opolchenie.32.d
-	picture = GFX_report_event_military_planning
-	
-	is_triggered_only = yes
-	
-	option = {
-	name = opolchenie.32.a
-	
+	hidden_effect = {
+	KEK = {
+	country_event = { id = opolchenie.77 days = 1 }
 	}
-}
-
-country_event = {
-	id = opolchenie.33	
-	title = opolchenie.33.t
-	desc = opolchenie.33.d
-	picture = GFX_report_event_military_planning
-	
-	is_triggered_only = yes
-	
-	option = {
-	name = opolchenie.33.a
-	
 	}
-}
-
-country_event = {
-	id = opolchenie.34	
-	title = opolchenie.34.t
-	desc = opolchenie.34.d
-	picture = GFX_report_event_military_planning
-	
-	is_triggered_only = yes
-	
-	option = {
-	name = opolchenie.34.a
-	
-	}
-}
-
-country_event = {
-	id = opolchenie.35
-	title = opolchenie.35.t
-	desc = opolchenie.35.d
-	picture = GFX_report_event_military_planning
-	
-	is_triggered_only = yes
-	
-	option = {
-	name = opolchenie.35.a
-	
 	}
 }
 
 ########## ИВЕНТЫ ДЛЯ ОПОЛЧЕНИЯ ОБ ОТПРАВКЕ ПОСЛОВ
+
+########## ЕВДОКИМИЯ
 
 country_event = {
 	id = opolchenie.28	
@@ -682,11 +652,29 @@ country_event = {
 	
 	option = {
 	name = opolchenie.28.a
-	
+	effect_tooltip = {
+    EVD = {
+	transfer_state = 217
+	}
+	EVD = {
+	transfer_state = 172
+	}
+    }
+	custom_effect_tooltip = OPO_invite_will_be_soon_tt
+	hidden_effect = {
+	EVD = {
+	country_event = { id = opolchenie.69 hours = 6 }
+	}
+	GAR = {
+	country_event = { id = opolchenie.71 days = 3 }
+	}
+	}
 	}
 	option = {
 	name = opolchenie.28.b
-	
+	EVD = {
+	country_event = { id = opolchenie.70 hours = 6 }
+	}
 	}
 }
 
@@ -704,6 +692,8 @@ country_event = {
 	}
 }
 
+######## ЖЖК
+
 country_event = {
 	id = opolchenie.30	
 	title = opolchenie.30.t
@@ -714,11 +704,29 @@ country_event = {
 	
 	option = {
 	name = opolchenie.30.a
-	
+	effect_tooltip = {
+    JJK = {
+	transfer_state = 326
+	}
+	JJK = {
+	transfer_state = 172
+	}
+    }
+	custom_effect_tooltip = OPO_invite_will_be_soon_tt
+	hidden_effect = {
+	JJK = {
+	country_event = { id = opolchenie.67 hours = 6 }
+	}
+	GAR = {
+	country_event = { id = opolchenie.71 days = 2 }
+	}
+	}
 	}
 	option = {
 	name = opolchenie.30.b
-	
+	JJK = {
+	country_event = { id = opolchenie.68 hours = 6 }
+	}
 	}
 }
 
@@ -736,51 +744,275 @@ country_event = {
 	}
 }
 
-####### ВЫБОРЫ 20 СЕНТЯБРЯ В СЕНАТ
-
 ####### ВЫБОРЫ В ВОЕННОЕ ПОЛОЖЕНИЕ
 
 country_event = {
-	id = opolchenie.32	
+	id = opolchenie.32
 	title = opolchenie.32.t
 	desc = opolchenie.32.d
-	picture = GFX_report_event_military_planning
+	picture = GFX_report_event_opolchenie_elections
 	
 	is_triggered_only = yes
 	
 	option = {
 	name = opolchenie.32.a
+	custom_effect_tooltip = opo_elections_will_be_skipped_tt
+	}
 	
+	option = {
+	name = opolchenie.32.b
+	complete_national_focus = {
+	focus = OPO_parlament_election
+	use_side_message = yes
+	}
 	}
 }
 
 ####### ВЫБОРЫ В МИРНОЕ ВРЕМЯ
 
 country_event = {
-	id = opolchenie.33	
+	id = opolchenie.33
 	title = opolchenie.33.t
 	desc = opolchenie.33.d
-	picture = GFX_report_event_military_planning
+	picture = GFX_report_event_opolchenie_elections
 	
 	is_triggered_only = yes
 	
 	option = {
 	name = opolchenie.33.a
+	if = {
+	limit = {
+		check_variable = {
+					var = OPO.xopo_dpro_points
+					value = OPO.xopo_monarchist_points
+					compare = greater_than
+				}
+	}
+	if = {
+	limit = {
+	check_variable = {
+					var = OPO.xopo_dpro_points
+					value = OPO.xopo_utkinists_points
+					compare = greater_than
+				}
+	}
+	if = {
+	limit = {
+	check_variable = {
+					var = OPO.xopo_dpro_points
+					value = OPO.xopo_znamya_kekina_points
+					compare = greater_than
+				}
+	}
+	hidden_effect = {
+	random_list = {
+	80 = {
+	set_variable = { current_opo_parlament_seats_icon_frame = 6 }
+	set_country_flag = opo_first_election_passed
+	set_country_flag = opo_senate_result_one_win_democrats
+	}
+	20 = {
+	set_variable = { current_opo_parlament_seats_icon_frame = 2 }
+	set_country_flag = opo_first_election_passed
+	set_country_flag = opo_senate_result_one_draw
+	}
+	}
+	}
 	
 	}
-}
+	}
+	}
+	
+	###### монархисты
+	else_if = {
+	limit = {
+		check_variable = {
+					var = OPO.xopo_monarchist_points
+					value = OPO.xopo_dpro_points
+					compare = greater_than
+				}
+	}
+	if = {
+	limit = {
+	check_variable = {
+					var = OPO.xopo_monarchist_points
+					value = OPO.xopo_utkinists_points
+					compare = greater_than
+				}
+	}
+	if = {
+	limit = {
+	check_variable = {
+					var = OPO.xopo_monarchist_points
+					value = OPO.xopo_znamya_kekina_points
+					compare = greater_than
+				}
+	}
+	hidden_effect = {
+	random_list = {
+	80 = {
+	set_variable = { current_opo_parlament_seats_icon_frame = 5 }
+	set_country_flag = opo_first_election_passed
+	set_country_flag = opo_senate_result_one_win_monarchists
+	}
+	20 = {
+	set_variable = { current_opo_parlament_seats_icon_frame = 2 }
+	set_country_flag = opo_first_election_passed
+	set_country_flag = opo_senate_result_one_draw
+	}
+	}
+	}
+	
+	}
+	}
+	}
+	
+	###### уткинисты
+	else_if = {
+	limit = {
+		check_variable = {
+					var = OPO.xopo_utkinists_points
+					value = OPO.xopo_dpro_points
+					compare = greater_than
+				}
+	}
+	if = {
+	limit = {
+	check_variable = {
+					var = OPO.xopo_utkinists_points
+					value = OPO.xopo_monarchist_points
+					compare = greater_than
+				}
+	}
+	if = {
+	limit = {
+	check_variable = {
+					var = OPO.xopo_utkinists_points
+					value = OPO.xopo_znamya_kekina_points
+					compare = greater_than
+				}
+	}
+	hidden_effect = {
+	random_list = {
+	80 = {
+	set_variable = { current_opo_parlament_seats_icon_frame = 4 }
+	set_country_flag = opo_first_election_passed
+	set_country_flag = opo_senate_result_one_win_fascist
+	custom_effect_tooltip = OPO_win_utki_tt
+	}
+	20 = {
+	set_variable = { current_opo_parlament_seats_icon_frame = 2 }
+	set_country_flag = opo_first_election_passed
+	set_country_flag = opo_senate_result_one_draw
+	}
+	}
+	}
+	
+	}
+	}
+	}
+	
+	###### знамя кекина
+	else_if = {
+	limit = {
+		check_variable = {
+					var = OPO.xopo_znamya_kekina_points
+					value = OPO.xopo_dpro_points
+					compare = greater_than
+				}
+	}
+	if = {
+	limit = {
+	check_variable = {
+					var = OPO.xopo_znamya_kekina_points
+					value = OPO.xopo_monarchist_points
+					compare = greater_than
+				}
+	}
+	if = {
+	limit = {
+	check_variable = {
+					var = OPO.xopo_znamya_kekina_points
+					value = OPO.xopo_utkinists_points
+					compare = greater_than
+				}
+	}
+	
+	hidden_effect = {
+	random_list = {
+	80 = {
+	set_variable = { current_opo_parlament_seats_icon_frame = 3 }
+	set_country_flag = opo_first_election_passed
+	set_country_flag = opo_senate_result_one_win_communists
+	}
+	20 = {
+	set_variable = { current_opo_parlament_seats_icon_frame = 2 }
+	set_country_flag = opo_first_election_passed
+	set_country_flag = opo_senate_result_one_draw
+	}
+	}
+	}
+	
+	}
+	}
+	}
+	
+	else_if = {
+	set_variable = { current_opo_parlament_seats_icon_frame = 2 }
+	set_country_flag = opo_first_election_passed
+	set_country_flag = opo_senate_result_one_draw
+	}
+	
+	}
+	}
+
+############# ОТТО КЕРК ОТСИДЕЛ
 
 country_event = {
-	id = opolchenie.34	
+	id = opolchenie.34
 	title = opolchenie.34.t
 	desc = opolchenie.34.d
-	picture = GFX_report_event_military_planning
+	picture = GFX_report_event_opolchenie_elections
 	
 	is_triggered_only = yes
 	
 	option = {
 	name = opolchenie.34.a
+	OPO = {
+		add_country_leader_role = {
+			character = OPO_Otto_Kerk
+			promote_leader = yes
+		country_leader = {
+			ideology = conservatism
+			expire = "2024.1.1"
+			traits = { }
+		}
+		}
+		set_politics = {
+			ruling_party = democratic
+			last_election = "2021.9.9"
+			election_frequency = 1
+			elections_allowed = yes
+		}
+		set_cosmetic_tag = OPO_original
+		if = {
+			limit = {
+			has_idea = emperor_country_opolchenie
+			}
+		remove_ideas = emperor_country_opolchenie
+		}
+		else_if = {
+			limit = {
+			has_idea = army_general_country_opolchenie
+			}
+		remove_ideas = army_general_country_opolchenie
+		}
+	}
+	}
 	
+	option = {
+	name = opolchenie.34.b
+	custom_effect_tooltip = OPO_otto_kerk_come_back_to_kekland_tt
 	}
 }
 
@@ -802,6 +1034,11 @@ country_event = {
     var = opo_parlament_work_status
     value = 2
 	}
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 2
+	}
+	activate_mission = OPO_decision_senate_on_session
 	if = {
 		limit = {
 			date < 2021.9.20
@@ -905,7 +1142,8 @@ country_event = {
     var = opo_parlament_work_status
     value = 1
 	}
-	}
+	activate_mission = OPO_decision_senate_on_relaxing
+}
 }
 
 country_event = {
@@ -916,13 +1154,10 @@ country_event = {
 	
 	is_triggered_only = yes
 	
+	hidden = yes
+	
 	option = {
 	name = opolchenie.37.a
-	set_variable = {
-    var = opo_parlament_work_status
-    value = 2
-	tooltip = OPO_senate_will_work_tt
-	}
 	}
 }
 
@@ -940,9 +1175,47 @@ country_event = {
 	option = {
 	name = opolchenie.38.a
 	set_variable = {
-    var = opo_parlament_work_status
-    value = 3
+    var = opo_parlament_voting_for_law
+    value = 2
 	tooltip = OPO_senate_voting_will_be_soon
+	}
+	random_list = {
+	30 = {
+	country_event = { 
+	id = opolchenie.47
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 6
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 14
+	}
+	add_to_variable = {
+    var = xopo_utkinists_points
+    value = 1
+	}
+	}
+	10 = {
+	country_event = {
+	id = opolchenie.48
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 12
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 8
+	}
+	add_to_variable = {
+    var = xopo_dpro_points
+    value = 1
+	}
+	}
 	}
 	}
 }
@@ -959,9 +1232,43 @@ country_event = {
 	option = {
 	name = opolchenie.39.a
 	set_variable = {
-    var = opo_parlament_work_status
-    value = 3
+    var = opo_parlament_voting_for_law
+    value = 2
 	tooltip = OPO_senate_voting_will_be_soon
+	}
+	random_list = {
+	25 = {
+	country_event = {
+	id = opolchenie.49
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 8
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 12
+	}
+	add_to_variable = {
+    var = xopo_znamya_kekina_points
+    value = 1
+	}
+	}
+	15 = {
+	country_event = {
+	id = opolchenie.50
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 14
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 6
+	}
+	}
 	}
 	}
 }
@@ -979,9 +1286,47 @@ country_event = {
 	option = {
 	name = opolchenie.40.a
 	set_variable = {
-    var = opo_parlament_work_status
-    value = 3
+    var = opo_parlament_voting_for_law
+    value = 2
 	tooltip = OPO_senate_voting_will_be_soon
+	}
+	random_list = {
+	30 = {
+	country_event = { 
+	id = opolchenie.51
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 8
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 12
+	}
+	add_to_variable = {
+    var = xopo_znamya_kekina_points
+    value = 1
+	}
+	}
+	10 = {
+	country_event = {
+	id = opolchenie.52
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 14
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 6
+	}
+	add_to_variable = {
+    var = xopo_monarchist_points
+    value = 1
+	}
+	}
 	}
 	}
 }
@@ -998,9 +1343,51 @@ country_event = {
 	option = {
 	name = opolchenie.41.a
 	set_variable = {
-    var = opo_parlament_work_status
-    value = 3
+    var = opo_parlament_voting_for_law
+    value = 2
 	tooltip = OPO_senate_voting_will_be_soon
+	}
+	random_list = {
+	30 = {
+	country_event = { 
+	id = opolchenie.53
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 8
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 12
+	}
+	add_to_variable = {
+    var = xopo_dpro_points
+    value = 1
+	}
+	add_to_variable = {
+    var = xopo_znamya_kekina_points
+    value = 1
+	}
+	}
+	10 = {
+	country_event = {
+	id = opolchenie.54
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 14
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 6
+	}
+	add_to_variable = {
+    var = xopo_monarchist_points
+    value = 1
+	}
+	}
 	}
 	}
 }
@@ -1018,9 +1405,43 @@ country_event = {
 	option = {
 	name = opolchenie.42.a
 	set_variable = {
-    var = opo_parlament_work_status
-    value = 3
+    var = opo_parlament_voting_for_law
+    value = 2
 	tooltip = OPO_senate_voting_will_be_soon
+	}
+	random_list = {
+	25 = {
+	country_event = { 
+	id = opolchenie.55
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 8
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 12
+	}
+	add_to_variable = {
+    var = xopo_dpro_points
+    value = 1
+	}
+	}
+	15 = {
+	country_event = {
+	id = opolchenie.56
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 14
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 6
+	}
+	}
 	}
 	}
 }
@@ -1037,9 +1458,43 @@ country_event = {
 	option = {
 	name = opolchenie.43.a
 	set_variable = {
-    var = opo_parlament_work_status
-    value = 3
+    var = opo_parlament_voting_for_law
+    value = 2
 	tooltip = OPO_senate_voting_will_be_soon
+	}
+	random_list = {
+	20 = {
+	country_event = { 
+	id = opolchenie.57
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 6
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 14
+	}
+	add_to_variable = {
+    var = xopo_monarchist_points
+    value = 1
+	}
+	}
+	20 = {
+	country_event = {
+	id = opolchenie.58
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 13
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 7
+	}
+	}
 	}
 	}
 }
@@ -1056,9 +1511,51 @@ country_event = {
 	option = {
 	name = opolchenie.44.a
 	set_variable = {
-    var = opo_parlament_work_status
-    value = 3
+    var = opo_parlament_voting_for_law
+    value = 2
 	tooltip = OPO_senate_voting_will_be_soon
+	}
+	random_list = {
+	35 = {
+	country_event = { 
+	id = opolchenie.105
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 6
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 14
+	}
+	add_to_variable = {
+    var = xopo_monarchist_points
+    value = 1
+	}
+	add_to_variable = {
+    var = xopo_utkinists_points
+    value = 1
+	}
+	}
+	5 = {
+	country_event = {
+	id = opolchenie.106
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 12
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 8
+	}
+	add_to_variable = {
+    var = xopo_dpro_points
+    value = 1
+	}
+	}
 	}
 	}
 }
@@ -1075,16 +1572,54 @@ country_event = {
 	option = {
 	name = opolchenie.45.a
 	set_variable = {
-    var = opo_parlament_work_status
-    value = 3
+    var = opo_parlament_voting_for_law
+    value = 2
 	tooltip = OPO_senate_voting_will_be_soon
+	}
+	random_list = {
+	30 = {
+	country_event = { 
+	id = opolchenie.107
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 6
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 14
+	}
+	add_to_variable = {
+    var = xopo_utkinists_points
+    value = 1
+	}
+	}
+	10 = {
+	country_event = {
+	id = opolchenie.108
+	days = 2
+	}
+	set_variable = {
+    var = opo_votes_for_no
+    value = 13
+	}
+	set_variable = {
+    var = opo_votes_for_yes
+    value = 7
+	}
+	add_to_variable = {
+    var = xopo_dpro_points
+    value = 1
+	}
+	}
 	}
 	}
 }
 
 
 
-###################### голосование за законопроект о повышения финансирования армии
+###################### положительное голосование за законопроект о повышения финансирования армии
 ######### через if итоги
 country_event = {
 	id = opolchenie.47
@@ -1098,14 +1633,33 @@ country_event = {
 	name = opolchenie.47.a
 	custom_effect_tooltip = OPO_votes_results_tt
 	custom_effect_tooltip = OPO_line_design_tt
-	custom_effect_tooltip = OPO_votes_for_yes_tt
-	custom_effect_tooltip = OPO_votes_for_no_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина; Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(ДПРО)"
+	}
 	custom_effect_tooltip = OPO_line_design_tt
 	# custom_effect_tooltip = OPO_votes_statistic_tt
 	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
 	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
 	# custom_effect_tooltip = OPO_line_design_tt
 	custom_effect_tooltip = OPO_result_confirm_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
 	if = {
 		limit = {
 			has_idea = minimum_training
@@ -1115,7 +1669,7 @@ country_event = {
 		add_idea = default_training
 		}
 	}
-	if = {
+	else_if = {
 		limit = {
 			has_idea = default_training
 		}
@@ -1124,7 +1678,7 @@ country_event = {
 		add_idea = combat_training
 		}
 	}
-	if = {
+	else_if = {
 		limit = {
 			has_idea = combat_training
 		}
@@ -1133,7 +1687,934 @@ country_event = {
 	}
 }
 
+###################### отрицательное голосование за законопроект о повышения финансирования армии
+country_event = {
+	id = opolchenie.48
+	title = opolchenie.48.t
+	desc = opolchenie.48.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.48.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Знамя Кекина; ДПРО)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_denied_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	}
+}
+
+
+#############
+###################### положительное голосование за законопроект о социальной экономике
+######### через if итоги
+country_event = {
+	id = opolchenie.49
+	title = opolchenie.49.t
+	desc = opolchenie.49.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.49.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина; ДПРО)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_confirm_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	if = {
+		limit = {
+			has_idea = capitalism_economy_type
+		}
+		swap_ideas = {
+		remove_idea = capitalism_economy_type
+		add_idea = social_capitalism_economy_type
+		}
+		add_stability = 0.05
+	}
+	else_if = {
+		limit = {
+			has_idea = ccapitalism_economy_type
+		}
+		swap_ideas = {
+		remove_idea = ccapitalism_economy_type
+		add_idea = social_capitalism_economy_type
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = social_capitalism_economy_type
+		}
+		add_political_power = -20
+		add_stability = 0.05
+	}
+	}
+}
+
+###################### отрицательное голосование за законопроект о социальной экономике
+country_event = {
+	id = opolchenie.50
+	title = opolchenie.50.t
+	desc = opolchenie.50.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.50.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(ДПРО; Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_denied_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	}
+}
+
+#############
+###################### положительное голосование за законопроект о финансировании образования
+######### через if итоги
+country_event = {
+	id = opolchenie.51
+	title = opolchenie.51.t
+	desc = opolchenie.51.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.51.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина; ДПРО)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_confirm_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	if = {
+		limit = {
+			has_idea = middle_education
+		}
+		swap_ideas = {
+		remove_idea = middle_education
+		add_idea = middle_specialist_education
+		}
+		add_stability = 0.05
+	}
+	else_if = {
+		limit = {
+			has_idea = middle_specialist_education
+		}
+		swap_ideas = {
+		remove_idea = middle_specialist_education
+		add_idea = higher_education
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = small_education
+		}
+		swap_ideas = {
+		remove_idea = small_education
+		add_idea = middle_education
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = lack_of_education
+		}
+		swap_ideas = {
+		remove_idea = lack_of_education
+		add_idea = small_education
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = higher_education
+		}
+		add_research_slot = 1
+	}
+	}
+}
+
+###################### отрицательное голосование за законопроект о повышения финансирования образования
+country_event = {
+	id = opolchenie.52
+	title = opolchenie.52.t
+	desc = opolchenie.52.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.52.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(ДПРО; Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_denied_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	}
+}
+
+
+#############
+###################### положительное голосование за законопроект о финансировании льгот
+######### через if итоги
+country_event = {
+	id = opolchenie.53
+	title = opolchenie.53.t
+	desc = opolchenie.53.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.53.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина; ДПРО)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_confirm_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	if = {
+		limit = {
+			has_idea = particular_social_care
+		}
+		swap_ideas = {
+		remove_idea = particular_social_care
+		add_idea = social_care
+		}
+		add_stability = 0.05
+	}
+	else_if = {
+		limit = {
+			has_idea = social_care
+		}
+		swap_ideas = {
+		remove_idea = social_care
+		add_idea = extra_social_care
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = lack_of_social_care
+		}
+		swap_ideas = {
+		remove_idea = lack_of_social_care
+		add_idea = particular_social_care
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = extra_social_care
+		}
+		add_stability = 0.05
+	}
+	}
+}
+
+###################### отрицательное голосование за законопроект о повышения финансирования льгот
+country_event = {
+	id = opolchenie.54
+	title = opolchenie.54.t
+	desc = opolchenie.54.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.54.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(ДПРО)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Знамя Кекина; Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_denied_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	}
+}
+
+
+#############
+###################### положительное голосование за законопроект о медицине
+######### через if итоги
+country_event = {
+	id = opolchenie.55
+	title = opolchenie.55.t
+	desc = opolchenie.55.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.55.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина; ДПРО)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_confirm_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	if = {
+		limit = {
+			has_idea = lack_of_health_care
+		}
+		swap_ideas = {
+		remove_idea = lack_of_health_care
+		add_idea = paid_medicine
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = paid_medicine
+		}
+		swap_ideas = {
+		remove_idea = paid_medicine
+		add_idea = default_medicine
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = default_medicine
+		}
+		swap_ideas = {
+		remove_idea = default_medicine
+		add_idea = free_medicine
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = free_medicine
+		}
+		add_stability = 0.05
+	}
+	}
+}
+
+###################### отрицательное голосование за законопроект о повышения медицины
+country_event = {
+	id = opolchenie.56
+	title = opolchenie.56.t
+	desc = opolchenie.56.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.56.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(ДПРО)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Знамя Кекина; Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_denied_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	}
+}
+
+#############
+###################### положительное голосование за законопроект о снижении образования
+######### через if итоги
+country_event = {
+	id = opolchenie.57
+	title = opolchenie.57.t
+	desc = opolchenie.57.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.57.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(ДПРО; Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Знамя Кекина)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_confirm_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	if = {
+		limit = {
+			has_idea = higher_education
+		}
+		swap_ideas = {
+		remove_idea = middle_education
+		add_idea = middle_specialist_education
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = middle_specialist_education
+		}
+		swap_ideas = {
+		remove_idea = middle_specialist_education
+		add_idea = middle_education
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = middle_education
+		}
+		swap_ideas = {
+		remove_idea = middle_education
+		add_idea = small_education
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = small_education
+		}
+		swap_ideas = {
+		remove_idea = small_education
+		add_idea = lack_of_education
+		}
+	}
+	else_if = {
+		limit = {
+			has_idea = lack_of_education
+		}
+	add_stability = -0.05
+	}
+	}
+}
+
+###################### отрицательное голосование за законопроект о снижении финансирования образования
+country_event = {
+	id = opolchenie.58
+	title = opolchenie.58.t
+	desc = opolchenie.58.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.58.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Монархисты; Уткинисты)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Знамя Кекина; ДПРО; Юнионисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_denied_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	}
+}
+
+
+############# НАЧИНАЯ С 105
+###################### положительное голосование за законопроект о денонсации
+######### через if итоги
+country_event = {
+	id = opolchenie.105
+	title = opolchenie.105.t
+	desc = opolchenie.105.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.105.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина; Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(ДПРО)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_confirm_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	if = {
+		limit = {
+			has_country_flag = OPO_already_denonse_GAR
+		}
+		add_stability = 0.05
+	}
+	else_if = {
+		limit = {
+			NOT = { has_country_flag = OPO_already_denonse_GAR }
+		}
+		GAR = {
+		add_opinion_modifier = {
+			target = OPO
+			modifier = OPO_end_our_documents
+		}
+		}
+	add_political_power = 25
+	set_country_flag = OPO_already_denonse_GAR
+	}
+	}
+}
+
+###################### отрицательное голосование за законопроект о денонсации
+country_event = {
+	id = opolchenie.106
+	title = opolchenie.106.t
+	desc = opolchenie.106.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.106.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Знамя Кекина; ДПРО)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_denied_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	}
+}
+
+#############
+###################### положительное голосование за законопроект о чп
+######### через if итоги
+country_event = {
+	id = opolchenie.107
+	title = opolchenie.107.t
+	desc = opolchenie.107.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.107.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина; Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(ДПРО)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_confirm_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = OPO_used_emergency_in_kekziland }
+		}
+	219 = {
+		add_dynamic_modifier = {
+			modifier = ARO_danger_zone_kekziland
+			days = 14
+		}
+	}
+	set_country_flag = OPO_used_emergency_in_kekziland
+	}
+	else_if = {
+		limit = {
+			has_country_flag = OPO_used_emergency_in_kekziland
+		}
+	add_political_power = -25
+	}
+	}
+}
+
+###################### отрицательное голосование за законопроект о чп
+country_event = {
+	id = opolchenie.108
+	title = opolchenie.108.t
+	desc = opolchenie.108.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.108.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Уткинисты; Юнионисты)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(Знамя Кекина; ДПРО; Монархисты)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_denied_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	}
+}
+
+#############
+###################### положительное голосование за законопроект о заморозке
+######### через if итоги
+country_event = {
+	id = opolchenie.109
+	title = opolchenie.109.t
+	desc = opolchenie.109.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.107.a
+	custom_effect_tooltip = OPO_votes_results_tt
+	custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_yes_tt
+		AGREE = "(Знамя Кекина; Монархисты; Юнионисты; Уткинисты)"
+	}
+	custom_effect_tooltip = {
+		localization_key = OPO_votes_for_no_tt
+		DISAGREE = "(ДПРО)"
+	}
+	custom_effect_tooltip = OPO_line_design_tt
+	# custom_effect_tooltip = OPO_votes_statistic_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_yes_tt
+	# custom_effect_tooltip = OPO_senat_votes_tooltip_for_no_tt
+	# custom_effect_tooltip = OPO_line_design_tt
+	custom_effect_tooltip = OPO_result_confirm_tt
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 1
+	}
+	set_variable = {
+    var = opo_parlament_voting_for_law
+    value = 1
+	tooltip = OPO_senate_will_work_event_tt
+	}
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 1
+	}
+	add_stability = -0.05
+	set_country_flag = OPO_dpro_can_not_voting_temporary
+	}
+}
+
+
 ############# ИВЕНТЫ ДЛЯ ГАРДЕРНИИ
+
 
 
 ################ СУДЬБА ДРО
@@ -1157,7 +2638,21 @@ country_event = {
 	complete_national_focus = OPO_protiv_vseh
 	}
 	}
+	KEK = {
+	add_opinion_modifier = {
+    target = OPO
+    modifier = OPO_occupation_of_our_ally
 	}
+	}
+	GAR = {
+	add_opinion_modifier = {
+    target = OPO
+    modifier = OPO_occupation_of_our_ally
+	}
+	}
+	set_country_flag = OPO_border_conflict_ended
+	}
+	
 	option = {
 	name = opolchenie.59.b
 	puppet = {
@@ -1165,7 +2660,6 @@ country_event = {
     end_wars = no
 	}
 	custom_effect_tooltip = OPO_mikhail_captured
-	retire_character = ARO_Michael_Kekich
 	ARO = {
 	set_politics = {
 		ruling_party = neutrality
@@ -1174,18 +2668,26 @@ country_event = {
 		long_name = ARO_loyalists_of_emperor_party_long
 		name = ARO_loyalists_of_emperor_party
 	}
+	ARO = {
+	retire_ideology_leader = neutrality
+	}
+	}
+	ARO = {
 	add_country_leader_role = {
-			character = OPO_Joseph_Kekkels
+			character = ARO_Joseph_Kekkels
 			promote_leader = yes
 		country_leader = {
 			ideology = oligarchism
 			traits={ dislikes_garderniya }
-			expire = "2024.1.1"
+			expire = "2025.1.1"
 		}
+	}
+	}
+	ARO = {
+	promote_character = ARO_Joseph_Kekkels
 	}
 	ARO = {
 	set_cosmetic_tag = ARO_OPO
-	}
 	}
 	hidden_effect = {
 	ARO = {
@@ -1195,6 +2697,19 @@ country_event = {
 	complete_national_focus = OPO_protiv_vseh
 	}
 	}
+	KEK = {
+	add_opinion_modifier = {
+    target = OPO
+    modifier = OPO_occupation_of_our_ally
+	}
+	}
+	GAR = {
+	add_opinion_modifier = {
+    target = OPO
+    modifier = OPO_occupation_of_our_ally
+	}
+	}
+	set_country_flag = OPO_border_conflict_ended
 	}
 }
 ################## ИВЕНТЫ ДЛЯ ПУТИ ЭНВЕРА КЕКИРА
@@ -1301,5 +2816,1819 @@ country_event = {
 	option = {
 	name = opolchenie.66.a
 	
+	}
+}
+
+############# ИВЕНТЫ АЛЬЯНСА
+country_event = {
+	id = opolchenie.67
+	title = opolchenie.67.t
+	desc = opolchenie.67.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.67.a
+	custom_effect_tooltip = OPO_can_be_invited_to_faction_tt
+	custom_effect_tooltip = OPO_jjk_get_some_lands_tt
+	JJK = {
+	transfer_state = 217
+	}
+	JJK = {
+	transfer_state = 172
+	}
+	country_event = { id = opolchenie.76 days = 3 }
+	hidden_effect = {
+	if = {
+		limit = {
+		JJK = { 
+		is_ai = no 
+		}
+		}
+	JJK = { add_to_faction = OPO }
+	}
+	if = {
+	limit = {
+		JJK = { 
+		is_ai = yes 
+		}
+		}
+	JJK = {
+	add_ai_strategy = {
+    type = alliance
+    id = OPO
+    value = 150
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = alliance
+    id = JJK
+    value = 100
+	}
+	}
+	JJK = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = OPO
+    value = 100
+    target = offer_join_faction
+	}
+	}
+	JJK = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = OPO
+    value = 100
+    target = join_faction
+	}
+	}
+	JJK = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = OPO
+    value = 200
+    target = offer_join_faction
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = JJK
+    value = 200
+    target = join_faction
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = diplo_action_acceptance
+    id = JJK
+    value = 100
+    target = join_allies
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = diplo_action_acceptance
+    id = JJK
+    value = 100
+    target = join_faction
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = diplo_action_acceptance
+    id = JJK
+    value = 100
+    target = offer_join_faction
+	}
+	}
+	JJK = {
+    add_ai_strategy = {
+    type = force_defend_ally_borders
+    id = OPO
+    value = 100
+	}
+	}
+	JJK = {
+	add_ai_strategy = {
+		type = front_control
+		state = 219
+		state = 411
+		state = 412
+		ratio = 0.5
+		ordertype = front
+		execute_order = yes
+		execution_type = balanced
+		manual_attack = no
+	}
+	}
+	BAL = {
+	add_ai_strategy = {
+    type = invade
+    id = KEK
+    value = -500
+	}
+	}
+	}
+	
+	OPO = {
+	add_timed_idea = {
+				idea = OPO_tension_aliance_needs
+				days = 3
+			}
+	}
+	JJK = {
+	add_timed_idea = {
+				idea = OPO_tension_aliance_needs
+				days = 3
+			}
+	}
+	}
+	}
+}
+
+country_event = {
+	id = opolchenie.68
+	title = opolchenie.68.t
+	desc = opolchenie.68.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.68.a
+	}
+}
+
+country_event = {
+	id = opolchenie.69
+	title = opolchenie.69.t
+	desc = opolchenie.69.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.69.a
+	custom_effect_tooltip = OPO_can_be_invited_to_faction_tt
+	custom_effect_tooltip = OPO_evd_get_some_lands_tt
+	EVD = {
+	transfer_state = 217
+	}
+	EVD = {
+	transfer_state = 172
+	}
+	country_event = { id = opolchenie.75 days = 3 }
+	hidden_effect = {
+	if = {
+		limit = {
+		EVD = { 
+		is_ai = no 
+		}
+		}
+	EVD = {
+	add_to_faction = OPO
+	}
+	}
+	if = {
+	limit = {
+		EVD = {
+		is_ai = yes 
+		}
+		}
+	EVD = {
+	add_ai_strategy = {
+    type = alliance
+    id = OPO
+    value = 150
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = alliance
+    id = EVD
+    value = 100
+	}
+	}
+	EVD = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = OPO
+    value = 100
+    target = offer_join_faction
+	}
+	}
+	EVD = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = OPO
+    value = 100
+    target = join_faction
+	}
+	}
+	EVD = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = OPO
+    value = 200
+    target = offer_join_faction
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = EVD
+    value = 200
+    target = join_faction
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = diplo_action_acceptance
+    id = EVD
+    value = 100
+    target = join_allies
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = diplo_action_acceptance
+    id = EVD
+    value = 100
+    target = join_faction
+	}
+	}
+	OPO = {
+	add_ai_strategy = {
+    type = diplo_action_acceptance
+    id = EVD
+    value = 100
+    target = offer_join_faction
+	}
+	}
+	EVD = {
+	add_ai_strategy = {
+    type = force_defend_ally_borders
+    id = OPO
+    value = 100
+	}
+	}
+	EVD = {
+	add_ai_strategy = {
+		type = front_control
+		state = 219
+		state = 411
+		state = 412
+		ratio = 0.5
+		ordertype = front
+		execute_order = yes
+		execution_type = balanced
+		manual_attack = no
+	}
+	}
+	EVD = {
+	add_ai_strategy = {
+    type = invade
+    id = KEK
+    value = -500
+	}
+	}
+	division_template = {
+			name = "Strelkovaya Diviziya"
+			is_locked = no
+			division_names_group = SHL_INF_01
+			priority = 0
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			infantry = { x = 2 y = 2 }
+    }
+	}
+	capital_scope = {
+		create_unit = { 
+			division = "name = \"Strelkovaya Diviziya.1\" division_template = \"Strelkovaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 0.7" owner = EVD
+					}
+		create_unit = { 
+			division = "name = \"Strelkovaya Diviziya.2\" division_template = \"Strelkovaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 0.7" owner = EVD
+					}
+		create_unit = { 
+			division = "name = \"Strelkovaya Diviziya.3\" division_template = \"Strelkovaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 0.7" owner = EVD
+					}
+		create_unit = { 
+			division = "name = \"Strelkovaya Diviziya.4\" division_template = \"Strelkovaya Diviziya\" start_experience_factor = 0.05 start_equipment_factor = 0.7" owner = EVD
+					}
+	}
+	}
+	
+	CHM = {
+	ai_strategy = {
+    type = dont_join_wars_with
+    id = OPO
+    value = 100
+    target_country = KEK
+	}
+	}
+	OPO = {
+	add_timed_idea = {
+				idea = OPO_tension_aliance_needs
+				days = 3
+			}
+	}
+	EVD = {
+	add_timed_idea = {
+				idea = OPO_tension_aliance_needs
+				days = 3
+			}
+	}
+	}
+	}
+}
+
+country_event = {
+	id = opolchenie.70
+	title = opolchenie.70.t
+	desc = opolchenie.70.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.70.a
+	}
+}
+
+
+############### ИВЕНТЫ РАСПРЕДЕЛЕНИЕ КОЛОНИЙ
+country_event = {
+	id = opolchenie.75
+	title = opolchenie.75.t
+	desc = opolchenie.75.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.75.a
+	}
+	
+	option = {
+	name = opolchenie.75.b
+	CHM = {
+	transfer_state = 217
+	}
+	}
+	
+	option = {
+	name = opolchenie.75.c
+	CHM = {
+	transfer_state = 217
+	}
+	CHM = {
+	transfer_state = 172
+	}
+	}
+}
+
+country_event = {
+	id = opolchenie.76
+	title = opolchenie.76.t
+	desc = opolchenie.76.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.76.a
+	
+	}
+	
+	option = {
+	name = opolchenie.76.b
+	JJG = { 
+	transfer_state = 172
+	}
+	}
+	
+	option = {
+	name = opolchenie.76.c
+	BAL = {
+	transfer_state = 217
+	}
+	}
+	
+	option = {
+	name = opolchenie.76.e
+	JJG = { 
+	transfer_state = 172
+	}
+	BAL = {
+	transfer_state = 217
+	}
+	}
+}
+
+
+############ Гардерния придет
+country_event = {
+	id = opolchenie.71
+	title = opolchenie.71.t
+	desc = opolchenie.71.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.71.a
+	custom_effect_tooltip = GAR_war_will_be_soon_tt
+	hidden_effect = {
+	country_event = { id = opolchenie.72 days = 7 }
+	OPO = {
+	country_event = { id = opolchenie.74 days = 1 }
+	}
+	if = {
+		limit = {
+		OPO = {
+		is_in_faction_with = JJK
+		}
+		}
+	JJK = {
+	country_event = { id = opolchenie.74 days = 1 }
+	}
+	}
+	if = {
+		limit = {
+		OPO = {
+		is_in_faction_with = EVD
+		}
+		}
+	EVD = {
+	country_event = { id = opolchenie.74 days = 1 }
+	}
+	}
+	GAR = {
+	add_ai_strategy = {
+    type = prepare_for_war
+    id = OPO
+    value = 70
+	}
+	}
+	}
+	}
+	option = {
+	name = opolchenie.71.b
+	OPO = { country_event = { id = opolchenie.73 hours = 6 } }
+	add_political_power = -25
+	}
+}
+
+country_event = {
+	id = opolchenie.72
+	title = opolchenie.72.t
+	desc = opolchenie.72.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+
+	option = {
+	name = opolchenie.72.a
+	GAR = {
+	add_timed_idea = {
+				idea = GAR_operation_in_opolchenie
+				days = 30
+			}
+	}
+	GAR = {
+	declare_war_on = {
+    target = OPO
+    type = topple_government
+	}
+	}
+	hidden_effect = {
+	KEK = { give_military_access = GAR }
+	ARO = { give_military_access = GAR }
+	KEK = {
+	add_ai_strategy = {
+    type = diplo_action_acceptance
+    id = GAR
+    value = 100
+    target = offer_docking_rights
+	}
+	}
+	ARO = {
+	add_ai_strategy = {
+    type = diplo_action_acceptance
+    id = GAR
+    value = 100
+    target = offer_docking_rights
+	}
+	}
+	GAR = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = KEK
+    value = 100
+    target = offer_docking_rights
+	}
+	}
+	GAR = {
+	add_ai_strategy = {
+    type = diplo_action_desire
+    id = ARO
+    value = 100
+    target = offer_docking_rights
+	}
+	}
+	GAR = {
+	add_ai_strategy = {
+    type = garrison
+    value = -50
+	}
+	}
+	GAR = {
+	add_ai_strategy = {
+		type = front_control
+		state = 222
+		state = 418
+		state = 411
+		state = 412
+		ratio = 0.5
+		ordertype = front
+		execute_order = yes
+		execution_type = balanced
+		manual_attack = no
+	}
+	}
+	}
+	}
+}
+
+country_event = {
+	id = opolchenie.73
+	title = opolchenie.73.t
+	desc = opolchenie.73.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+
+	option = {
+	name = opolchenie.73.a
+	GAR = {
+	add_opinion_modifier = {
+    target = OPO
+    modifier = OPO_declare_bloody_war
+	}
+	}
+	}
+}
+
+country_event = {
+	id = opolchenie.74
+	title = opolchenie.74.t
+	desc = opolchenie.74.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.74.a	
+	}
+}
+
+################## ИВЕНТЫ С ПЕРЕМИРИЕМ С КЕКОМ 1 СТАДИЯ
+
+country_event = {
+	id = opolchenie.77
+	title = opolchenie.77.t
+	desc = opolchenie.77.d
+	picture = GFX_report_event_hol_cabinet_de_geer
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.77.a
+	custom_effect_tooltip = KEK_we_send_our_delegation_tt
+	effect_tooltip = {
+	random_list = {
+	10 = {
+		country_event = { 
+		id = opolchenie.81
+		random_days = 3
+		days = 1
+		}
+		}
+		10 = {
+		country_event = { 
+		id = opolchenie.78
+		days = 1
+		random_days = 3
+		}
+		}
+	}
+	}
+	hidden_effect = {
+	random_list = {
+	10 = {
+		KEK = {
+		country_event = { 
+		id = opolchenie.81
+		random_days = 3
+		days = 1
+		}
+		}
+		OPO = {
+		country_event = { 
+		id = opolchenie.82
+		random_days = 3
+		days = 1
+		}
+		}
+		}
+		10 = {
+		KEK = {
+		country_event = { 
+		id = opolchenie.78
+		days = 1
+		random_days = 3
+		}
+		}
+		OPO = {
+		country_event = { 
+		id = opolchenie.78
+		days = 1
+		random_days = 3
+		}
+		}
+		}
+	}
+	}
+	}
+}
+
+country_event = {
+	id = opolchenie.78
+	title = opolchenie.78.t
+	desc = opolchenie.78.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.78.a
+	if = {
+		limit = {
+		tag = OPO
+		}
+	set_global_flag = OPO_diplomatic_meetings_another_try
+	unlock_decision_tooltip = {
+    decision = OPO_start_another_peace_round
+    show_effect_tooltip = yes
+    show_modifiers = yes
+	}
+	}
+	}
+}
+
+country_event = {
+	id = opolchenie.79
+	title = opolchenie.79.t
+	desc = opolchenie.79.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.79.a	
+	effect_tooltip = {
+	random_list = {
+	40 = {
+		country_event = { 
+		id = opolchenie.80
+		random_days = 3
+		days = 1
+		}
+		}
+		10 = {
+		country_event = { 
+		id = opolchenie.83
+		days = 1
+		random_days = 3
+		}
+		}
+	}
+	}
+	hidden_effect = {
+	random_list = {
+	40 = {
+		KEK = {
+		country_event = { 
+		id = opolchenie.80
+		random_days = 3
+		days = 1
+		}
+		}
+		OPO = {
+		country_event = { 
+		id = opolchenie.84
+		random_days = 3
+		days = 1
+		}
+		}
+		}
+		10 = {
+		KEK = {
+		country_event = { 
+		id = opolchenie.83
+		days = 1
+		random_days = 3
+		}
+		}
+		OPO = {
+		country_event = { 
+		id = opolchenie.83
+		days = 1
+		random_days = 3
+		}
+		}
+		}
+	}
+	}
+	}
+}
+
+########### новый успех кекляндии
+
+country_event = {
+	id = opolchenie.80
+	title = opolchenie.80.t
+	desc = opolchenie.80.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.80.a	
+	}
+}
+
+### первый успех кекляндии
+
+country_event = {
+	id = opolchenie.81
+	title = opolchenie.81.t
+	desc = opolchenie.81.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.81.a	
+	}
+}
+
+### первый успех ополчению
+
+country_event = {
+	id = opolchenie.82
+	title = opolchenie.82.t
+	desc = opolchenie.82.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.82.a
+	CHM = { country_event = { id = opolchenie.85 hours = 12 } }
+	}
+	
+	option = {
+	name = opolchenie.82.b
+	BAL = { country_event = { id = opolchenie.86 hours = 12 } }
+	}
+}
+
+########## очередной провал
+
+country_event = {
+	id = opolchenie.83
+	title = opolchenie.83.t
+	desc = opolchenie.83.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.83.a
+	if = {
+		limit = {
+		tag = OPO
+		}
+	set_global_flag = OPO_diplomatic_meetings_another_try
+	unlock_decision_tooltip = {
+    decision = OPO_start_another_peace_round
+    show_effect_tooltip = yes
+    show_modifiers = no
+	}
+	}
+	}
+}
+
+################### новый успех ополчения
+
+country_event = {
+	id = opolchenie.84
+	title = opolchenie.84.t
+	desc = opolchenie.84.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.84.a
+	CHM = { country_event = { id = opolchenie.85 hours = 12 } }
+	}
+	option = {
+	name = opolchenie.84.b
+	BAL = { country_event = { id = opolchenie.86 hours = 12 } }
+	}
+}
+
+
+
+######################################## 2 СТАДИЯ ПРОВЕДЕНИЯ ПЕРЕГОВОРОВ
+########################### приглашения альянсам
+country_event = {
+	id = opolchenie.85
+	title = opolchenie.85.t
+	desc = opolchenie.85.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.85.a
+	OPO = { country_event = { id = opolchenie.87 hours = 4 } }
+	KEK = { country_event = { id = opolchenie.87 hours = 4 } }
+	}
+}
+
+country_event = {
+	id = opolchenie.86
+	title = opolchenie.86.t
+	desc = opolchenie.86.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.86.a
+	OPO = { country_event = { id = opolchenie.88 hours = 4 } }
+	KEK = { country_event = { id = opolchenie.88 hours = 4 } }
+	}
+}
+
+################## уведомление участникам
+
+country_event = {
+	id = opolchenie.87
+	title = opolchenie.87.t
+	desc = opolchenie.87.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.87.a
+	set_global_flag = OPO_ready_to_start_second_level_talks
+	set_global_flag = OPO_peace_talks_will_be_in_chimskev
+	unlock_decision_tooltip = {
+    decision = OPO_start_second_level_peace_talks
+    show_effect_tooltip = yes
+    show_modifiers = no
+	}
+	}
+}
+
+country_event = {
+	id = opolchenie.88
+	title = opolchenie.88.t
+	desc = opolchenie.88.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.88.a
+	set_global_flag = OPO_ready_to_start_second_level_talks
+	set_global_flag = OPO_peace_talks_will_be_in_olltai
+	unlock_decision_tooltip = {
+    decision = OPO_start_second_level_peace_talks
+    show_effect_tooltip = yes
+    show_modifiers = no
+	}
+	}
+}
+
+##################################### 1 сделать механику инициирования переговоров, переименовать фокус обратиться к альянсам в мировую поддержку
+##################################### 2 ивенты о провале переговоров для обеих сторон с третьим ивентом о новом успехе, копирующий ивент успеха
+##################################### 3 ивент об успехе, где искусственный интеллект прекращает наступление
+##################################### 4 мини-ивент об успехе балтикании или чимсленду
+##################################### 5 ивент кекляндии о просьбе выполнить свои требования
+##################################### 6 ивент ополчению о просьбе выполнить кеканские требования, передача колоний и репарации
+##################################### 7 ивент обеим сторонам о прекращении войны, новостной ивент и ивент о ситуации гардернии и дро
+
+
+#################################### начало переговоров для двух стран
+
+country_event = {
+	id = opolchenie.89
+	title = opolchenie.89.t
+	desc = opolchenie.89.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.89.a
+	effect_tooltip = {
+	random_list = {
+	70 = {
+		country_event = { 
+		id = opolchenie.93
+		random_days = 3
+		days = 1
+		}
+		}
+	30 = {
+		country_event = { 
+		id = opolchenie.91
+		days = 1
+		random_days = 3
+		}
+		}
+	}
+	}
+	hidden_effect = {
+	random_list = {
+	70 = {
+		KEK = {
+		country_event = { 
+		id = opolchenie.93
+		random_days = 3
+		days = 1
+		}
+		}
+		OPO = {
+		country_event = { 
+		id = opolchenie.94
+		random_days = 3
+		days = 1
+		}
+		}
+		}
+	30 = {
+		KEK = {
+		country_event = { 
+		id = opolchenie.91
+		days = 1
+		random_days = 3
+		}
+		}
+		OPO = {
+		country_event = { 
+		id = opolchenie.92
+		days = 1
+		random_days = 3
+		}
+		}
+		}
+	}
+	}
+	}
+}
+
+country_event = {
+	id = opolchenie.90
+	title = opolchenie.90.t
+	desc = opolchenie.90.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.90.a
+	
+	}
+}
+
+################################### провал для кека
+
+country_event = {
+	id = opolchenie.91
+	title = opolchenie.91.t
+	desc = opolchenie.91.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.91.a
+	KEK = { country_event = { id = opolchenie.90 hours = 32 } }
+	}
+}
+
+################################ провал для ополчения
+country_event = {
+	id = opolchenie.92
+	title = opolchenie.92.t
+	desc = opolchenie.92.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.92.a
+	KEK = { country_event = { id = opolchenie.90 hours = 32 } }
+	}
+}
+
+##################### успех для кека
+
+country_event = {
+	id = opolchenie.93
+	title = opolchenie.93.t
+	desc = opolchenie.93.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.93.a
+	if = {
+		limit = {
+		OPO = {
+				NOT = { controls_province = 7643 }
+				NOT = { controls_province = 4329 }
+				NOT = { controls_province = 15704 }
+			}
+		}
+	set_global_flag = KEK_check_this_strategy
+	}
+	if = {
+		limit = {
+		OPO = {
+				OR = {
+				controls_province = 7643
+				controls_province = 4329
+				controls_province = 15704
+				}
+			}
+		}
+	set_global_flag = OPO_is_controling_already
+	}
+}
+}
+
+################## успех для ополчения
+country_event = {
+	id = opolchenie.94
+	title = opolchenie.94.t
+	desc = opolchenie.94.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.94.a
+	set_global_flag = OPO_ready_to_start_last_level_talks
+	unlock_decision_tooltip = {
+    decision = OPO_ready_to_start_last_level_talks
+    show_effect_tooltip = yes
+    show_modifiers = no
+	}
+	}
+}
+
+
+
+##################### ТРЕТИЙ ЭТАП ПЕРЕГОВОРОВ начало для всех
+
+country_event = {
+	id = opolchenie.95
+	title = opolchenie.95.t
+	desc = opolchenie.95.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.95.a
+	if = {
+		limit = {
+			tag = OPO
+		}
+	OPO = {
+	set_country_flag = OPO_decision_declare_border_control_flag
+	}
+	OPO = {
+	set_country_flag = OPO_decision_declare_surrender_in_provinces_flag
+	}
+	unlock_decision_tooltip = {
+    decision = OPO_decision_declare_border_control
+    show_effect_tooltip = yes
+    show_modifiers = no
+	}
+	unlock_decision_tooltip = {
+    decision = OPO_ready_to_start_last_level_talks
+    show_effect_tooltip = yes
+    show_modifiers = no
+	}
+	}
+	}
+}
+
+##################### сообщение о передаче кеку с завершением войны
+
+country_event = {
+	id = opolchenie.96
+	title = opolchenie.96.t
+	desc = opolchenie.96.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.96.a
+	
+	}
+}
+
+##################### сообщение о передаче ополченцу после которого мировой ивент
+
+country_event = {
+	id = opolchenie.97
+	title = opolchenie.97.t
+	desc = opolchenie.97.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.97.a
+	
+	}
+}
+
+##################### сообщение дрошнику
+
+country_event = {
+	id = opolchenie.98
+	title = opolchenie.98.t
+	desc = opolchenie.98.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.98.a
+	
+	}
+}
+
+##################### сообщение гардернийцу
+
+country_event = {
+	id = opolchenie.99
+	title = opolchenie.99.t
+	desc = opolchenie.99.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.99.a
+	
+	}
+}
+
+
+################### срыв переговоров ополчением
+country_event = {
+	id = opolchenie.100
+	title = opolchenie.100.t
+	desc = opolchenie.100.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.100.a
+	
+	}
+}
+
+#########################################################
+################### МИРНОЕ ВРЕМЯ ###################
+###################	ивент учения 16 сентября ###################
+
+country_event = {
+	id = opolchenie.101
+	title = opolchenie.101.t
+	desc = opolchenie.101.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.101.a
+	add_command_power = -10
+	army_experience = 10
+	navy_experience = 5
+	add_war_support = 0.05
+	}
+	option = {
+	name = opolchenie.101.b
+	add_stability = 0.1
+	add_command_power = 10
+	}
+}
+
+######## ивент сенат на экстра сессии
+
+country_event = {
+	id = opolchenie.102
+	title = opolchenie.102.t
+	desc = opolchenie.102.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+	name = opolchenie.102.a
+	set_variable = {
+    var = opo_parlament_work_status
+    value = 3
+	}
+	set_variable = {
+    var = opo_parlament_extra_session
+    value = 2
+	}
+	}
+}
+
+
+country_event = {
+	id = opolchenie.103
+	title = opolchenie.103.t
+	desc = opolchenie.103.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	immediate = { 
+	if = {
+			limit = {
+				check_variable = {
+					var = opo_parlament_extra_session
+					value = 1
+					compare = equals
+				}
+			}
+			country_event = opolchenie.36
+		}
+		else = {
+			limit = {
+				check_variable = {
+					var = opo_parlament_extra_session
+					value = 2
+					compare = equals
+				}
+			}
+			country_event = opolchenie.102
+		}
+	}
+	
+	option = {
+	name = opolchenie.103.a
+	 	if = {
+			limit = {
+				check_variable = {
+					var = opo_parlament_extra_session
+					value = 1
+					compare = equals
+				}
+			}
+			country_event = opolchenie.36
+		}
+		else = {
+			limit = {
+				check_variable = {
+					var = opo_parlament_extra_session
+					value = 2
+					compare = equals
+				}
+			}
+			country_event = opolchenie.102
+		}
+	}
+}
+
+######## тестовый ивент для кекляндии
+country_event = {
+	id = opolchenie.104
+	title = opolchenie.104.t
+	desc = opolchenie.104.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+	name = opolchenie.104.a
+	KEK = { set_country_flag = KEK_new_president_view }
+	}
+}
+
+
+
+############################# ИВЕНТЫ С РЕЗУЛЬТАТАМИ ВЫБОРОВ В СЕНТЯБРЕ
+country_event = {
+	id = opolchenie.110
+	title = opolchenie.110.t
+	desc = opolchenie.110.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+	name = opolchenie.110.a
+	set_variable = { current_opo_parlament_seats_icon_frame = 1 }
+	clr_country_flag = date_not_declared_opo
+	
+	}
+}
+
+############################# ИВЕНТ ЗАКОНЧИТЬ ПОГРАН КОНФЛИКТ
+country_event = {
+	id = opolchenie.111
+	title = opolchenie.111.t
+	desc = opolchenie.111.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+	name = opolchenie.111.a
+	
+	finalize_border_war = {
+			defender_win = yes
+			attacker = 215
+			defender = 219
+		}
+	cancel_border_war = {
+		dont_fire_events = yes
+		defender = 418
+		attacker = 222
+	}
+	
+	}
+}
+
+############################# ИВЕНТ НЕЗАВИСИМОСТЬ ДРО
+country_event = {
+	id = opolchenie.112
+	title = opolchenie.112.t
+	desc = opolchenie.112.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.112.a
+	
+	set_autonomy = {
+			target = ARO
+			autonomous_state = autonomy_free
+			end_wars = no
+			end_civil_wars = no
+		}
+	set_country_flag = OPO_border_conflict_ended
+	ARO = { country_event = opolchenie.21 }
+	}
+}
+
+
+################## ИВЕНТЫ С ПОКУПКОЙ ОРУЖИЯ
+country_event = {
+	id = opolchenie.113
+	title = opolchenie.113.t
+	desc = opolchenie.113.d
+	picture = GFX_report_event_DEN_german_tanks
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.113.a
+	
+	if = {
+		limit = {
+		OR = {
+			has_equipment = {
+			infantry_equipment_0 > 250
+			}
+			has_equipment = {
+			infantry_equipment_1 > 250
+			}
+		}
+		has_equipment = {
+		mechanized_equipment_1 > 30
+		}
+		has_equipment = {
+		gw_armored_car_equipment > 30
+		}
+		}
+	if = {
+		limit = {
+		has_equipment = {
+			infantry_equipment_1 < 250
+			}
+		}
+	send_equipment = {
+			equipment = infantry_equipment_0
+			amount = 250
+			target = OPO
+		}
+	}
+	else = {
+	send_equipment = {
+			equipment = infantry_equipment_1
+			amount = 250
+			target = OPO
+		}
+	}
+	send_equipment = {
+			equipment = mechanized_equipment_1
+			amount = 30
+			target = OPO
+		}
+	send_equipment = {
+			equipment = gw_armored_car_equipment
+			amount = 30
+			target = OPO
+		}
+	add_war_support = 0.05
+	army_experience = 10
+	OPO = { country_event = opolchenie.114 }
+	}
+	else = {
+	add_political_power = 25
+	}
+	}
+	option = {
+	name = opolchenie.113.b
+	
+	}
+}
+
+country_event = {
+	id = opolchenie.114
+	title = opolchenie.114.t
+	desc = opolchenie.114.d
+	picture = GFX_report_event_DEN_german_tanks
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.114.a
+	effect_tooltip = {
+		FROM = {
+		send_equipment = {
+			equipment = infantry_equipment_0
+			amount = 250
+			target = OPO
+		}
+		}
+		FROM = {
+		send_equipment = {
+			equipment = mechanized_equipment_1
+			amount = 30
+			target = OPO
+		}
+		}
+		FROM = {
+		send_equipment = {
+			equipment = gw_armored_car_equipment
+			amount = 30
+			target = OPO
+		}
+		}
+		}
+	}
+}
+
+country_event = {
+	id = opolchenie.115
+	title = opolchenie.115.t
+	desc = opolchenie.115.d
+	picture = GFX_report_event_DEN_german_tanks
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.115.a
+	
+	}
+}
+
+####### ИВЕНТ С ВСТУПЛЕНИЕМ В ПАРТИЮ
+country_event = {
+	id = opolchenie.116
+	title = opolchenie.116.t
+	desc = opolchenie.116.d
+	picture = GFX_report_event_DEN_german_tanks
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.116.a
+	if = {
+		limit = {
+		OPO = {
+		has_country_leader = {
+			character = OPO_Emperor_Kekron
+			ruling_only = yes
+		}
+		}
+		}
+	add_country_leader_trait = OPO_monarchists_party_member
+	}
+	else_if = {
+	limit = {
+		OPO = {
+		has_country_leader = {
+			character = OPO_Otto_Kerk
+			ruling_only = yes
+		}
+		}
+		}
+	add_country_leader_trait = OPO_dpro_party_member
+	}
+	}
+	
+	option = {
+	name = opolchenie.116.b
+	
+	}
+}
+
+########### ИВЕНТ С УВЕДОМЛЕНИЕМ О БЕСПОРЯДКАХ
+country_event = {
+	id = opolchenie.117
+	title = opolchenie.117.t
+	desc = opolchenie.117.d
+	picture = GFX_report_event_DEN_german_tanks
+	
+	is_triggered_only = yes
+	
+	
+	option = {
+	name = opolchenie.117.a
+	
+	}
+}
+
+########### ИВЕНТ С БЕСПОРЯДКАМИ
+country_event = {
+	id = opolchenie.118
+	title = opolchenie.118.t
+	desc = opolchenie.118.d
+	picture = GFX_report_event_DEN_german_tanks
+	
+	is_triggered_only = yes
+	
+	
+	option = {
+	name = opolchenie.118.a
+	add_ideas = OPO_national_riots
+	}
+}
+
+########### ИВЕНТ С ОБРАЗОВАНИЕМ СЕСЛАМИСТОВ
+country_event = {
+	id = opolchenie.119
+	title = opolchenie.119.t
+	desc = opolchenie.119.d
+	picture = GFX_report_event_DEN_german_tanks
+	
+	is_triggered_only = yes
+	
+	
+	option = {
+	name = opolchenie.119.a
+	
+	}
+}
+
+####################################### ИВЕНТ ВОССТАНИЕ СЕСЛАМИСТОВ
+country_event = {
+	id = opolchenie.120
+	title = opolchenie.120.t
+	desc = opolchenie.120.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = opolchenie.120.a
+	SSO = {
+	add_state_core = 418
+	set_capital = {state = 345}
+	}
+	SSO = {
+	transfer_state = 418
+	}
+	SSO = {
+		set_capital = { state = 418 }
+	}
+	SSO = {
+	declare_war_on = {
+    target = OPO
+    type = annex_everything
+	}
+	}
+	SSO = {
+	add_opinion_modifier = {
+    target = OPO
+    modifier = OPO_seslam_terrorists
+	}
+	}
+	OPO = {
+	add_opinion_modifier = {
+    target = SSO
+    modifier = OPO_they_seslam_terrorists
+	}
+	}
+	OPO = {
+	set_province_controller = 15547
+	set_province_controller = 21595
+	set_province_controller = 21594	
+	}
+	if = {
+		limit = {
+		divisions_in_state = {
+			type = infantry
+			size > 2
+			state = 411
+		}
+		divisions_in_state = {
+			type = infantry
+			size < 5
+			state = 411
+		}
+		}
+	OPO = {
+	delete_unit = {
+    state = 411
+    disband = yes
+	division_template = "Strelkovaya Diviziya"
+	}
+	}
+	}
+	else_if = {
+	limit = {
+		divisions_in_state = {
+			type = infantry
+			size > 2
+			state = 412
+		}
+		divisions_in_state = {
+			type = infantry
+			size < 5
+			state = 412
+		}
+		}
+	OPO = {
+	delete_unit = {
+    state = 412
+    disband = yes
+	division_template = "Strelkovaya Diviziya"
+	}
+	}
+	}
+	else_if = {
+	limit = {
+		divisions_in_state = {
+			type = infantry
+			size > 2
+			state = 126
+		}
+		divisions_in_state = {
+			type = infantry
+			size < 5
+			state = 126
+		}
+		}
+	OPO = {
+	delete_unit = {
+    state = 126
+    disband = yes
+	division_template = "Strelkovaya Diviziya"
+	}
+	}
+	}
+	else_if = {
+	limit = {
+		divisions_in_state = {
+			type = infantry
+			size > 6
+			state = 215
+		}
+		divisions_in_state = {
+			type = infantry
+			size < 17
+			state = 215
+		}
+	}
+	if = {
+		limit = {
+		divisions_in_state = {
+			type = infantry
+			size > 4
+			state = 215
+		}
+		}
+	OPO = {
+	delete_unit = {
+    state = 215
+    disband = yes
+	division_template = "Strelkovaya Diviziya"
+	}
+	}
+	OPO = {
+		215 = {
+	create_unit = {
+    division = "name = \"Strelkovaya Diviziya\" division_template = \"Strelkovaya Diviziya\" start_experience_factor = 0.2 start_equipment_factor = 0.8 start_manpower_factor = 0.7"
+    owner = OPO
+	count = 4
+	prioritize_location = 15520
+	}
+		}
+	}
+	}
+	else_if = {
+		limit = {
+		divisions_in_state = {
+			type = infantry
+			size < 5
+			state = 215
+		}
+	}
+	OPO = {
+	delete_unit = {
+    state = 215
+    disband = yes
+	division_template = "Strelkovaya Diviziya"
+	}
+	}
+	}
+	}
 	}
 }

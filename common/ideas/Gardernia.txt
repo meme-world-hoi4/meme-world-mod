@@ -30,5 +30,22 @@ ideas = {
 			}
 	}
 	
+	GAR_coalition_vs_vkbs = {
+	picture = POL_ideology_drift_defence
+	allowed = {
+				always = no
+				NOT = { has_country_flag = gar_coalition_broken }
+			}
+
+	allowed_civil_war = {
+				allowed = no
+			}
+		removal_cost = -1
+		
+		modifier = {
+		custom_modifier_tooltip = gar_coalition_vs_vkbs_tt
+		}
+	}
+	
 	}
 }

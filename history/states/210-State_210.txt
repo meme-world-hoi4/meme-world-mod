@@ -10,7 +10,7 @@ state={
 		add_core_of = IZG
 		
 		victory_points = {
-		15780 15
+		15762 25
 		}
 	buildings = {
 			infrastructure = 1

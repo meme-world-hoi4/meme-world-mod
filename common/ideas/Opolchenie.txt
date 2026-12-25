@@ -17,6 +17,116 @@ ideas = {
 		army_defence_factor = 2
 			}
 	}
+	aro_ai_godness_win_buff_for_end = {
+	picture = generic_reserve_divisions
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = yes
+			}
+		removal_cost = -1
+		
+		modifier = {
+		army_attack_factor = 2
+		army_defence_factor = 2
+			}
+	}
+	opo_small_win_debuff_for_end = {
+	picture = generic_reserve_divisions
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = yes
+			}
+		removal_cost = -1
+		
+		modifier = {
+		special_forces_attack_factor = 0.8
+		special_forces_defence_factor = 0.8
+		motorized_attack_factor = 0.2
+		motorized_defence_factor = 0.1
+		army_infantry_defence_factor = -0.2
+		modifier_army_sub_unit_armored_car_attack_factor = -0.7
+		modifier_army_sub_unit_armored_car_defence_factor = -0.8
+		
+		initiative_factor = 0.3
+		
+			}
+	}
+	opo_small_win_buff_for_end = {
+	picture = generic_reserve_divisions
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = yes
+			}
+		removal_cost = -1
+		
+		modifier = {
+		army_attack_factor = 0.4
+		army_defence_factor = 0.5
+		mechanized_attack_factor = 0.25
+		mechanized_defence_factor = 0.5
+		}
+	}
+	aro_default_win_buff_for_end = {
+	picture = generic_reserve_divisions
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = yes
+			}
+		removal_cost = -1
+		
+		modifier = {
+		army_attack_factor = 0.45
+		army_defence_factor = 0.45
+		initiative_factor = 0.5
+		army_org_factor = 0.25
+		
+			}
+	}
+	OPO_tension_aliance_needs = {
+	picture = generic_reserve_divisions
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = yes
+			}
+		removal_cost = -1
+		
+		modifier = {
+			join_faction_tension = -1
+			}
+	}
+	
+	OPO_factor_relation_gain = {
+	picture = generic_reserve_divisions
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = yes
+			}
+		removal_cost = -1
+		
+		modifier = {
+			opinion_gain_monthly_factor = 0.25
+			faction_trade_opinion_factor = 0.25
+			}
+	}
+	
 	}
 
 	# Special ones that can be applied on other countries through focus system.
@@ -161,6 +271,7 @@ ideas = {
 		
 		modifier = {
 		production_factory_efficiency_gain_factor = 0.25
+		industry_repair_factor = 0.5
 		conscription_factor = 0.1
 		stability_factor = -0.15
 		
@@ -179,8 +290,8 @@ ideas = {
 		removal_cost = -1
 		
 		modifier = {
-		industry_repair_factor = 0.50
-		consumer_goods_factor = -0.25
+		industry_repair_factor = 1.5
+		consumer_goods_factor = -0.3
 			}
 	}
 	
@@ -199,8 +310,8 @@ ideas = {
 		removal_cost = -1
 		
 		modifier = {
-		local_manpower = 0.1
-			}
+		recruitable_population_factor = 0.1
+		}
 	}
 	
 	opo_solo_war_idea = {
@@ -217,6 +328,116 @@ ideas = {
 		modifier = {
 		army_attack_factor = 0.15
 		army_defence_factor = 0.15
+			}
+	}
+	
+	OPO_comeback_to_the_geopolitics = {
+	picture = generic_aircraft_support
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = no
+			}
+		removal_cost = -1
+		
+		modifier = {
+		lend_lease_tension = -0.3
+		request_lease_tension = -0.3
+		send_volunteer_factor = 0.25
+		send_volunteers_tension = -0.8
+		embargo_threshold_factor = -0.8
+			}
+	}
+	
+	OPO_opolchenie_commonwelth = {
+	picture = OPO_opolchenie_commonweath
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = no
+			}
+		removal_cost = -1
+		
+		modifier = {
+		 	cic_construction_boost = 0.1
+			truck_attrition_factor = -0.1
+			license_purchase_cost = -0.25
+			}
+	}
+	
+	OPO_national_riots = {
+	picture = OPO_national_riots
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = no
+			}
+		removal_cost = -1
+		
+		modifier = {
+		 	stability_weekly = -0.35
+			stability_factor = -0.2
+			war_support_weekly = -0.35
+			political_power_factor = -2
+			truck_attrition_factor = 0.8
+			production_factory_start_efficiency_factor = -0.3
+			}
+	}
+	
+	OPO_national_riots_two = {
+	picture = OPO_national_riots_two
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = no
+			}
+		removal_cost = -1
+		
+		modifier = {
+			stability_factor = -0.1
+			war_support_factor = -0.1
+			political_power_factor = -1
+			}
+	}
+	
+	OPO_investion_in_our_economy_tooltip = {
+	picture = generic_reserve_divisions
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = yes
+			}
+		removal_cost = -1
+		
+		modifier = {
+			consumer_goods_factor = -0.1
+			production_speed_buildings_factor = 0.15
+			}
+	}
+	
+	GAR_blocking_sea = {
+	picture = generic_reserve_divisions
+	allowed = {
+			always = no
+			}
+
+			allowed_civil_war = {
+				allowed = yes
+			}
+		removal_cost = -1
+		
+		modifier = {
+			naval_accidents_chance = 3
 			}
 	}
 	

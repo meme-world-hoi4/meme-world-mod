@@ -2710,7 +2710,7 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_decision_category_opo_parlament_seats_ui"
 		texturefile = "gfx/interface/decisions/decision_category_opo_parlament_seats_ui.dds"
-		noOfFrames = 2
+		noOfFrames = 7
 	}
 	spriteType = {
 		name = "GFX_poor_metal_effect_for_desk"
@@ -2757,5 +2757,72 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_decision_opo_buy_weapons"
 		texturefile = "gfx/interface/decisions/decision_opo_buy_weapons.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_category_gar_global_plans_ui"
+		texturefile = "gfx/interface/decisions/decision_category_gar_global_plans_ui.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_category_opo_ses_war_poor_effect"
+		texturefile = "gfx/interface/decisions/decision_category_opo_ses_war_poor_effect.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_category_opo_ses_war_ui"
+		texturefile = "gfx/interface/decisions/decision_category_opo_ses_war_ui.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_progressbar_threat"
+		texturefile = "gfx/interface/decisions/decision_progressbar_threat.dds"
+		noOfFrames = 9
+	}
+	spriteType = {
+		name = "GFX_decision_progressbar_submission"
+		texturefile = "gfx/interface/decisions/decision_progressbar_submission.dds"
+		noOfFrames = 9
+	}
+	spriteType = {
+		name = "GFX_decision_gar_ssrmm_way"
+		texturefile = "gfx/interface/decisions/decision_gar_ssrmm_way.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_gar_diplo_visit"
+		texturefile = "gfx/interface/decisions/decision_gar_diplo_visit.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_progressbar_threat_header"
+		texturefile = "gfx/interface/decisions/decision_progressbar_threat_header.dds"
+		noOfFrames = 5
+	}
+	spriteType = {
+		name = "GFX_decision_progressbar_submission_header"
+		texturefile = "gfx/interface/decisions/decision_progressbar_submission_header.dds"
+		noOfFrames = 4
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_decision_threat_effect"
+		texturefile = "gfx/interface/decisions/decision_threat_effect.dds"
+		noOfFrames = 46
+		animation_rate_fps = 22
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.4
+	}
+	frameAnimatedSpriteType = {
+		name = "GFX_decision_submission_effect"
+		texturefile = "gfx/interface/decisions/decision_submission_effect.dds"
+		noOfFrames = 46
+		animation_rate_fps = 22
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.4
+	}
+	spriteType = {
+		name = "GFX_decision_threat_effect_nothing"
+		texturefile = "gfx/interface/decisions/decision_threat_effect_nothing.dds"
+	}
+	spriteType = {
+		name = "GFX_decision_ses_status"
+		texturefile = "gfx/interface/decisions/decision_ses_status.dds"
+		noOfFrames = 2
 	}
 }

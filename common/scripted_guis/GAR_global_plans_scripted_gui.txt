@@ -1,0 +1,9 @@
+scripted_gui = {
+
+	gar_global_plans_decision_decision_ui = {
+		context_type = decision_category
+		window_name = "gar_global_plans_decision_ui_window"
+	}
+	
+}
+

@@ -12,12 +12,32 @@ set_research_slots = 3
 
 set_technology = {
 	infantry_weapons = 1
+	basic_machine_tools = 1
+	fuel_silos = 1
+	construction1 = 1
+	armored_car1 = 1
+	support_weapons = 1
+	infantry_weapons2 = 1
+	mechanised_infantry = 1
+	infantry_weapons1 = 1
 	tech_trucks = 1
 	motorised_infantry = 1
+	marines = 1
+	paratroopers = 1
 	tech_support = 1
-	unit_engineer = 1
+	tech_engineers = 1
+	tech_recon = 1
 	basic_train = 1
 	gw_artillery = 1
+	radio = 1
+	electronic_mechanical_engineering = 1
+	bba_early_transport_plane = 1
+	aa_lmg = 1
+	engines_1 = 1
+	interwar_antiair = 1
+	iw_small_airframe = 1
+	iw_medium_airframe = 1
+	interwar_artillery = 1
 }
 
 if = {
@@ -45,7 +65,6 @@ if = {
 		basic_heavy_armor_scheme = 1
 		mtg_transport = 1
 		improved_airplane_launcher = 1
-		basic_dp_light_battery = 1
 	}
 }
 
@@ -118,6 +137,8 @@ OPO = {
 country_event = { id = opolchenie.4 days = 4 }
 }
 
+activate_mission = OPO_decision_senate_on_relaxing
+
 recruit_character = OPO_Enver_Kekir
 recruit_character = OPO_Billy_Herrington
 recruit_character = OPO_Otto_Kerk
@@ -144,7 +165,7 @@ set_variable = { current_opo_parlament_seats_icon_frame = 1 }
 clamp_variable = {
 			var = current_opo_parlament_seats_icon_frame
 			min = 1
-			max = 2
+			max = 7
 		}
 set_variable = { current_opo_parlament_seats_icon_legend_frame = 1 }
 clamp_variable = {
@@ -160,13 +181,29 @@ clamp_variable = {
 		}
 		
 ############ парламент исторический голосование
-############ 1 - отдых, 2 - сессия, 3 - голосование
+############ 1 - отдых, 2 - сессия, 3 - сенат на экстренном заседании (игрок забыл прожать ивент) 4 - сенат выбирают
 		
 set_variable = { opo_parlament_work_status = 1 }
 clamp_variable = {
-			var = current_opo_regime
+			var = opo_parlament_work_status
 			min = 1
 			max = 3
+		}
+		
+########## 1 - не нужна экстра сессия 2 - нужна экстра сессия
+set_variable = { opo_parlament_extra_session = 1 }
+clamp_variable = {
+			var = opo_parlament_extra_session
+			min = 1
+			max = 2
+		}
+		
+########## 1 - нет голосования 2 - есть голосование ####### устарело!!!!!!
+set_variable = { opo_parlament_voting_for_law = 1 }
+clamp_variable = {
+			var = opo_parlament_voting_for_law
+			min = 1
+			max = 2
 		}
 		
 set_variable = { opo_votes_for_yes = 0 }
@@ -233,6 +270,84 @@ clamp_variable = {
 			min = 0
 			max = 20
 		}
+		
+############ киллер квин уничтожение парламента
+set_variable = { opo_parlament_exist = 1 }
+clamp_variable = {
+			var = opo_parlament_exist
+			min = 1
+			max = 2
+		}
+		
+############ шансы на победу
+############ если больше всех очков, то партия побеждает с шансом 70%, 30% что будет ничья
+############ если равное кол-во очков - ничья 60%, победа одной из партии - 20%
+############ у всех партий по одному или одинаковое число: побеждает ничья
+############ очки набираются за: принятие выгодного законопроекта, за некоторые фокусы...
+############ знамя кекина: дополнительно за стабильность <20%, за проигрыш в пограничном конфликте
+############ дпро: за избежание пограничного конфликта
+############ уткинисты и монархисты: переворот со своим лидером, победа в пограничном конфликте или войне
+		
+set_variable = { xopo_znamya_kekina_points = 1 }
+clamp_variable = {
+			var = xopo_znamya_kekina_points
+			min = 1
+			max = 10
+		}
+		
+set_variable = { xopo_dpro_points = 1 }
+clamp_variable = {
+			var = xopo_dpro_points
+			min = 1
+			max = 10
+		}
+		
+set_variable = { xopo_monarchist_points = 1 }
+clamp_variable = {
+			var = xopo_monarchist_points
+			min = 0
+			max = 10
+		}
+		
+set_variable = { xopo_utkinists_points = 1 }
+clamp_variable = {
+			var = xopo_utkinists_points
+			min = 1
+			max = 10
+		}
+		
+####################### переменные для сес кризиса
+set_variable = { current_opo_progressbar_threat = 1 }
+clamp_variable = {
+			var = current_opo_progressbar_threat
+			min = 1
+			max = 9
+		}
+set_variable = { current_opo_progressbar_submission = 1 }
+clamp_variable = {
+			var = current_opo_progressbar_submission
+			min = 1
+			max = 9
+		}
+set_variable = { current_opo_ses_event_status = 1 }
+clamp_variable = {
+			var = current_opo_ses_event_status
+			min = 1
+			max = 2
+		}
+set_variable = { current_opo_ses_threat_header = 1 }
+clamp_variable = {
+			var = current_opo_ses_threat_header
+			min = 1
+			max = 5
+		}
+set_variable = { current_opo_ses_submission_header = 1 }
+clamp_variable = {
+			var = current_opo_ses_submission_header
+			min = 1
+			max = 4
+		}
+
 
 add_opinion_modifier = { 
 		target = KEK

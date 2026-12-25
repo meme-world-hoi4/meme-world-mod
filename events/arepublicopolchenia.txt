@@ -212,3 +212,331 @@ country_event = {
 	# country_event = { id = arepublicopolchenia.11 days = 3 }
 }
 }
+
+###### ДЛЯ ИИ
+country_event = {
+	id = arepublicopolchenia.14
+	title = arepublicopolchenia.14.t
+	desc = arepublicopolchenia.14.d
+	picture = GFX_report_event_generic_riot
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+	name = arepublicopolchenia.14.a
+	if = {
+		limit = {
+		OPO = { 
+		is_ai = yes 
+		}
+		ARO = {
+		is_ai = yes 
+		}
+		}
+	random_list = {
+	75 = {
+	ARO = {
+	add_timed_idea = {
+	idea = opo_godness_win_buff_for_end
+	days = 12
+	}
+	# country_event = { id = arepublicopolchenia.11 days = 3 }
+	}
+	}
+	25 = {
+	OPO = {
+	add_timed_idea = {
+	idea = aro_godness_win_buff_for_end
+	days = 10
+	}
+	# country_event = { id = arepublicopolchenia.11 days = 3 }
+	}
+	}
+	}
+	}
+	}
+}
+
+country_event = {
+	id = arepublicopolchenia.15
+	title = arepublicopolchenia.15.t
+	desc = arepublicopolchenia.15.d
+	picture = GFX_report_event_generic_riot
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+	name = arepublicopolchenia.15.a
+	if = {
+		limit = {
+		OPO = {
+		is_ai = yes 
+		}
+		ARO = {
+		is_ai = no 
+		}
+		}
+	random_list = {
+	80 = {
+	ARO = {
+	add_timed_idea = {
+	idea = opo_small_win_buff_for_end
+	days = 7
+	}
+	# country_event = { id = arepublicopolchenia.11 days = 3 }
+	}
+	OPO = {
+	country_event = { id = arepublicopolchenia.16 days = 3 }
+	}
+	}
+	20 = {
+	#
+	}
+	}
+	}
+	
+	else_if = {
+		limit = {
+		OPO = { 
+		is_ai = no 
+		}
+		ARO = {
+		is_ai = yes 
+		}
+		}
+	random_list = {
+	########### Небольшой бафф ДРО с проверкой через 3 дня
+	42 = {
+	ARO = {
+	add_timed_idea = {
+	idea = aro_default_win_buff_for_end
+	days = 7
+	}
+	OPO = {
+	country_event = { id = arepublicopolchenia.16 days = 4 }
+	}
+	}
+	}
+	########### Ничего без проверки в пользу Ополчения
+	15 = {
+	country_event = { id = arepublicopolchenia.16 days = 4 }
+	}
+	########### Небольшой бафф Ополчению без проверки
+	15 = {
+	OPO = {
+	add_timed_idea = {
+	idea = opo_small_win_buff_for_end
+	days = 7
+	}
+	country_event = { id = arepublicopolchenia.16 days = 4 }
+	}
+	}
+	########### Дебафф Ополчению на снижение эффективности бронетехники и пехоты с плюсом атаки для морпехов с последующей проверкой
+	15 = {
+	OPO = {
+	add_timed_idea = {
+	idea = opo_small_win_debuff_for_end
+	days = 10
+	}
+	country_event = { id = arepublicopolchenia.16 days = 4 }
+	}
+	ARO = {
+	add_timed_idea = {
+	idea = aro_default_win_buff_for_end
+	days = 10
+	}
+	}
+	}
+	########### Разгромный бафф ДРО без проверки
+	3 = {
+	ARO = {
+	add_timed_idea = {
+	idea = opo_godness_win_buff_for_end
+	days = 12
+	}
+	}
+	}
+	}
+	}
+	
+	}
+}
+
+
+country_event = {
+	id = arepublicopolchenia.16
+	title = arepublicopolchenia.16.t
+	desc = arepublicopolchenia.16.d
+	picture = GFX_report_event_generic_riot
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+	name = arepublicopolchenia.16.a
+	if = {
+		limit = {
+		OPO = {
+		divisions_in_border_state = {
+			size > 5
+			state = 215
+			border_state = 219
+		}
+		}
+		ARO = {	
+		divisions_in_border_state = {
+			size < 6
+			state = 219
+			border_state = 215
+		}
+		}
+		}
+	OPO = {
+	country_event = arepublicopolchenia.17
+	}
+	custom_effect_tooltip = govno_tt
+	}
+	
+	else_if = {
+		limit = {
+		OPO = {
+		divisions_in_border_state = {
+			size < 6
+			state = 215
+			border_state = 219
+		}
+		}
+		ARO = {	
+		divisions_in_border_state = {
+			size > 5
+			state = 219
+			border_state = 215
+		}
+		}
+		}
+	OPO = {
+	country_event = opolchenie.111
+	}
+	}
+	
+	else_if = {
+		limit = {
+		OPO = {
+		divisions_in_border_state = {
+			size > 5
+			state = 215
+			border_state = 219
+		}
+		}
+		ARO = {
+		divisions_in_border_state = {
+			size > 5
+			state = 219
+			border_state = 215
+		}
+		}
+		}
+	OPO = {
+	country_event = { id = arepublicopolchenia.16 hours = 6 }
+	}
+	}
+	
+	else_if = {
+		limit = {
+		OPO = {
+		divisions_in_border_state = {
+			size < 6
+			state = 215
+			border_state = 219
+		}
+		divisions_in_border_state = {
+			size > 4
+			state = 215
+			border_state = 219
+		}
+		}
+		ARO = {
+		divisions_in_border_state = {
+			size < 6
+			state = 219
+			border_state = 215
+		}
+		divisions_in_border_state = {
+			size > 4
+			state = 219
+			border_state = 215
+		}
+		}
+		}
+	OPO = {
+	country_event = { id = arepublicopolchenia.16 hours = 6 }
+	}
+	}
+	
+	else_if = {
+		limit = {
+		OPO = {
+		divisions_in_border_state = {
+			size < 5
+			state = 215
+			border_state = 219
+		}
+		divisions_in_border_state = {
+			size > 3
+			state = 215
+			border_state = 219
+		}
+		}
+		ARO = {
+		divisions_in_border_state = {
+			size < 5
+			state = 219
+			border_state = 215
+		}
+		divisions_in_border_state = {
+			size > 3
+			state = 219
+			border_state = 215
+		}
+		}
+		}
+	OPO = {
+	country_event = { id = arepublicopolchenia.16 hours = 6 }
+	}
+	}
+	
+}
+}
+
+
+############################# ИВЕНТ ЗАКОНЧИТЬ ПОГРАН КОНФЛИКТ
+country_event = {
+	id = arepublicopolchenia.17
+	title = arepublicopolchenia.17.t
+	desc = arepublicopolchenia.17.d
+	picture = GFX_report_event_military_planning
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+	name = arepublicopolchenia.17.a
+	
+	finalize_border_war = {
+			attacker_win = yes
+			attacker = 215
+			defender = 219
+		}
+	finalize_border_war = {
+			defender_win = yes
+			attacker = 222
+			defender = 418
+		}
+	}
+}

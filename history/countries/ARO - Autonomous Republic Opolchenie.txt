@@ -54,6 +54,25 @@ if = {
 	}
 }
 
+set_technology = {
+	infantry_weapons = 1
+	basic_machine_tools = 1
+	fuel_silos = 1
+	armored_car1 = 1
+	support_weapons = 1
+	infantry_weapons2 = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	mechanised_infantry = 1
+	tech_support = 1
+	tech_engineers = 1
+	basic_train = 1
+	gw_artillery = 1
+	electronic_mechanical_engineering = 1
+	bba_early_transport_plane = 1
+	construction1 = 1
+}
+
 set_politics = {
 	ruling_party = democratic ##Рулевая партия
 	last_election = "2021.1.1"
@@ -79,7 +98,10 @@ add_ideas = mixed_republic
 add_ideas = default_training
 add_ideas = default_control_army_laws
 
+add_ideas = ARO_state_committe_of_social_revolution
+
 country_event = { id = arepublicopolchenia.3 days = 7 }
+country_event = { id = arepublicopolchenia.14 days = 10 }
 
 create_equipment_variant = {
 		name = "Destroyer Type A"
@@ -119,4 +141,5 @@ create_equipment_variant = {
 	set_convoys = 30
 	recruit_character = ARO_Michael_Kekich
 	recruit_character = ARO_Antonio_Keklazar
+	recruit_character = ARO_Joseph_Kekkels
 }

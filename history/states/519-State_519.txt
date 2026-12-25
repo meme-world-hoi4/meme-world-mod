@@ -8,6 +8,11 @@ history={
 		owner = IZG
 		controller = IZG
 		add_core_of = IZG
+		add_core_of = MIN
+
+	victory_points = {
+		15862 10
+		}
 
 	buildings = {
 			infrastructure = 1

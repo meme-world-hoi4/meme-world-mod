@@ -1,5 +1,91 @@
 GAR_create_coalition = {
 
+	GAR_choose_solo_way = {
+
+		icon = generic_nationalism
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			GAR = { is_faction_leader = yes }
+		}
+
+		cost = 10
+		
+		priority = 5
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			NOT = { has_country_flag = GAR_way_integration_with_ssrmm }
+		}
+
+		complete_effect = {
+		custom_effect_tooltip = GAR_exclude_ssrmm_way_tt
+		set_country_flag = GAR_develop_own_faction
+		custom_effect_tooltip = GAR_can_develop_own_faction_tt
+		}
+	}
+	
+	GAR_choose_ssrmm_way = {
+
+		icon = gar_ssrmm_way
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			country_exists = GAR
+			GAR = { has_capitulated = no }
+			custom_trigger_tooltip = {
+				tooltip = ssrmm_exist_tt
+				OR = {
+				FAL = {
+				has_government = communism
+				is_faction_leader = yes
+				}
+				EPI = {
+				has_government = communism
+				is_faction_leader = yes
+				}
+				}
+			}
+		}
+
+		cost = 10
+		
+		priority = 5
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			NOT = { has_country_flag = GAR_develop_own_faction }
+		}
+
+		complete_effect = {
+		custom_effect_tooltip = GAR_exclude_own_faction_tt
+		GAR = {
+			leave_faction = yes
+		}
+		set_country_flag = GAR_way_integration_with_ssrmm
+		custom_effect_tooltip = GAR_way_integration_with_ssrmm_tt
+		}
+	}
+	
+	#############################
+	#############################
+	############################# СОБСТВЕННЫЙ АЛЬЯНС
+	#############################
+	#############################
+
 	GAR_offer_join_bst = {
 	
 	ai_will_do = {
@@ -24,7 +110,8 @@ GAR_create_coalition = {
 
 		available = {
 			GAR = { has_capitulated = no }
-			GAR = { is_in_faction = yes }
+			GAR = { is_faction_leader = yes }
+			has_country_flag = GAR_develop_own_faction
 			BST = { is_in_faction = no }
 			country_exists = BST
 		}
@@ -36,6 +123,7 @@ GAR_create_coalition = {
 
 		visible = {
 			country_exists = GAR
+			NOT = { has_country_flag = GAR_way_integration_with_ssrmm }
 		}
 
 		complete_effect = {
@@ -63,7 +151,8 @@ GAR_create_coalition = {
 
 		available = {
 			GAR = { has_capitulated = no }
-			GAR = { is_in_faction = yes }
+			GAR = { is_faction_leader = yes }
+			has_country_flag = GAR_develop_own_faction
 			ZEL = { is_in_faction = no }
 			country_exists = ZEL
 		}
@@ -75,6 +164,7 @@ GAR_create_coalition = {
 
 		visible = {
 			country_exists = GAR
+			NOT = { has_country_flag = GAR_way_integration_with_ssrmm }
 		}
 
 		complete_effect = {
@@ -102,7 +192,8 @@ GAR_create_coalition = {
 
 		available = {
 			GAR = { has_capitulated = no }
-			GAR = { is_in_faction = yes }
+			GAR = { is_faction_leader = yes }
+			has_country_flag = GAR_develop_own_faction
 			AMG = { is_in_faction = no }
 			country_exists = AMG
 		}
@@ -114,6 +205,7 @@ GAR_create_coalition = {
 
 		visible = {
 			country_exists = GAR
+			NOT = { has_country_flag = GAR_way_integration_with_ssrmm }
 		}
 
 		complete_effect = {
@@ -133,7 +225,8 @@ GAR_create_coalition = {
 
 		available = {
 			GAR = { has_capitulated = no }
-			GAR = { is_in_faction = yes }
+			GAR = { is_faction_leader = yes }
+			has_country_flag = GAR_develop_own_faction
 			KRH = { is_in_faction = no }
 			country_exists = KRH
 		}
@@ -145,6 +238,7 @@ GAR_create_coalition = {
 
 		visible = {
 			country_exists = GAR
+			NOT = { has_country_flag = GAR_way_integration_with_ssrmm }
 		}
 
 		complete_effect = {
@@ -163,7 +257,8 @@ GAR_create_coalition = {
 
 		available = {
 			GAR = { has_capitulated = no }
-			GAR = { is_in_faction = yes }
+			GAR = { is_faction_leader = yes }
+			has_country_flag = GAR_develop_own_faction
 			SHD = { is_in_faction = no }
 			country_exists = SHD
 		}
@@ -175,39 +270,11 @@ GAR_create_coalition = {
 
 		visible = {
 			country_exists = GAR
+			NOT = { has_country_flag = GAR_way_integration_with_ssrmm }
 		}
 
 		complete_effect = {
 			SHD = { country_event = { id = gardernia.13 hours = 72 } }
-		}
-	}
-	
-	GAR_union_with_ssrmm = {
-
-		icon = eng_trade_unions_support
-
-		allowed = {
-			original_tag = GAR
-		}
-
-		available = {
-			country_exists = FAL
-			country_exists = GAR
-			GAR = { is_in_faction = yes }
-			FAL = { is_faction_leader = yes }
-		}
-
-		cost = 50
-
-		fire_only_once = yes
-
-
-		visible = {
-			country_exists = GAR
-		}
-
-		complete_effect = {
-			FAL = { country_event = { id = gardernia.16 hours = 12 } }
 		}
 	}
 	
@@ -222,6 +289,7 @@ GAR_create_coalition = {
 		available = {
 			country_exists = SHL
 			country_exists = GAR
+			has_country_flag = GAR_develop_own_faction
 			GAR = { is_in_faction = yes }
 			date > 2021.10.01
 		}
@@ -233,12 +301,777 @@ GAR_create_coalition = {
 
 		visible = {
 			country_exists = GAR
+			has_country_flag = GAR_develop_own_faction
 		}
 
 		complete_effect = {
 			BST = { country_event = { id = gardernia.1 hours = 6 } }
 		}
 	}
+	
+	#############################
+	#############################
+	############################# ВСТУПЛЕНИЕ В ССРММ
+	#############################
+	#############################
+	
+	GAR_union_with_ssrmm = {
+
+		icon = eng_trade_unions_support
+		
+		priority = 4
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			country_exists = FAL
+			country_exists = GAR
+			GAR = { is_in_faction = no }
+			FAL = { is_faction_leader = yes }
+			FAL = {
+			has_opinion = {
+				target = GAR
+				value > 24
+			}
+			}
+			GAR = {
+			communism > 0.2
+			}
+			has_country_flag = GAR_visited_fal
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			FAL = {
+			is_ai = yes
+			}
+		}
+
+		complete_effect = {
+			FAL = { country_event = { id = gardernia.16 hours = 12 } }
+		}
+	}
+	
+	GAR_union_with_ssrmm_for_player_fal = {
+
+		icon = eng_trade_unions_support
+		
+		priority = 4
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			country_exists = FAL
+			country_exists = GAR
+			GAR = { is_in_faction = no }
+			FAL = { is_faction_leader = yes }
+			GAR = {
+			communism > 0.2
+			}
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			FAL = {
+			is_ai = no
+			}
+		}
+
+		complete_effect = {
+			FAL = { country_event = { id = gardernia.16 hours = 12 } }
+		}
+	}
+	
+	GAR_create_countries_coalition = {
+
+		icon = CHL_carabineros
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			country_exists = VKB
+			country_exists = GAR
+		}
+		
+		priority = 3
+
+		cost = 20
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+		}
+
+		complete_effect = {
+			GAR = { add_ideas = GAR_coalition_vs_vkbs }
+			set_country_flag = GAR_created_coalition
+			custom_effect_tooltip = gar_coalition_decisions_warning_tt
+		}
+	}
+	
+	GAR_communist_visit_to_shl = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 100
+				date > 2021.09.30
+			}
+			modifier = {
+				factor = 150
+				date > 2021.10.10
+			}
+		}
+		
+	days_remove = 1
+
+		icon = gar_diplo_visit
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			country_exists = SHL
+		}
+
+		cost = 30
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+		}
+
+		complete_effect = {
+			SHL = { country_event = { id = gardernia.17 hours = 24 } }
+			hidden_effect = {
+			GAR = { country_event = { id = gardernia.18 hours = 2 } }
+			}
+		}
+	}
+	
+	GAR_communist_visit_to_fal = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 75
+				date > 2021.10.3
+			}
+			modifier = {
+				factor = 150
+				date > 2021.10.10
+			}
+		}
+		
+	days_remove = 1
+
+		icon = gar_diplo_visit
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			country_exists = FAL
+		}
+
+		cost = 30
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+		}
+
+		complete_effect = {
+			FAL = { country_event = { id = gardernia.13 hours = 5 } }
+		}
+	}
+	
+	GAR_offer_coalition_bst = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 100
+				date > 2021.9.30
+			}
+			modifier = {
+				factor = 150
+				date > 2021.10.10
+			}
+		}
+		
+	days_remove = 2
+
+		icon = CHL_carabineros
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			country_exists = BST
+			NOT = {
+			BST = {
+			has_war_with = VKB
+			}
+			}
+		}
+
+		cost = 30
+		
+		priority = 3
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+		}
+
+		complete_effect = {
+			BST = { country_event = { id = gardernia.27 hours = 48 } }
+			custom_effect_tooltip = OPO_if_succesful_tt
+			effect_tooltip = {
+				BST = { add_ideas = GAR_coalition_vs_vkbs }
+				BST = {
+				diplomatic_relation = {
+					country = GAR
+					relation = military_access
+					active = yes
+				}
+				}
+				BST = {
+				diplomatic_relation = {
+					country = GAR
+					relation = docking_rights
+					active = yes
+				}
+				}
+			}
+		}
+	}
+	
+	GAR_offer_coalition_kek = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 20
+				date > 2021.9.30
+			}
+			modifier = {
+				factor = 25
+				date > 2021.10.10
+			}
+		}
+		
+	days_remove = 3
+
+		icon = CHL_carabineros
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			country_exists = KEK
+			KEK = {
+			has_opinion = {
+				target = GAR
+				value > 14
+			}
+			}
+			NOT = {
+			KEK = {
+			has_war_with = VKB
+			}
+			}
+		}
+
+		cost = 30
+		
+		priority = 3
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			KEK = {
+			is_ai = yes
+			}
+		}
+
+		complete_effect = {
+			BST = { country_event = { id = gardernia.1 hours = 72 } }
+		}
+	}
+	
+	GAR_offer_coalition_kek_for_player = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 50
+				date > 2021.9.30
+			}
+			modifier = {
+				factor = 120
+				date > 2021.10.10
+			}
+		}
+		
+	days_remove = 3
+
+		icon = CHL_carabineros
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			country_exists = KEK
+			NOT = {
+			KEK = {
+			has_war_with = VKB
+			}
+			}
+		}
+
+		cost = 30
+		
+		priority = 3
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			KEK = {
+			is_ai = no
+			}
+		}
+
+		complete_effect = {
+			BST = { country_event = { id = gardernia.1 hours = 72 } }
+		}
+	}
+	
+	GAR_offer_coalition_opo = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 30
+				date > 2021.9.30
+			}
+			modifier = {
+				factor = 80
+				date > 2021.10.10
+			}
+		}
+		
+	days_remove = 3
+
+		icon = CHL_carabineros
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			country_exists = OPO
+			NOT = {
+			OPO = {
+			has_war_with = VKB
+			}
+			}
+		}
+
+		cost = 30
+		
+		priority = 3
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+		}
+
+		complete_effect = {
+			BST = { country_event = { id = gardernia.1 hours = 72 } }
+		}
+	}
+	
+	GAR_offer_coalition_mmn = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 50
+				date > 2021.9.30
+			}
+			modifier = {
+				factor = 120
+				date > 2021.10.10
+			}
+		}
+		
+	days_remove = 3
+
+		icon = CHL_carabineros
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			country_exists = MMN
+			NOT = {
+			MMN = {
+			has_war_with = VKB
+			}
+			}
+		}
+
+		cost = 30
+		
+		priority = 3
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+		}
+
+		complete_effect = {
+			MMN = { country_event = { id = gardernia.23 hours = 24 } }
+			custom_effect_tooltip = OPO_if_succesful_tt
+			effect_tooltip = {
+				MMN = { add_ideas = GAR_coalition_vs_vkbs }
+				MMN = {
+				diplomatic_relation = {
+					country = GAR
+					relation = military_access
+					active = yes
+				}
+				}
+			}
+		}
+	}
+
+	GAR_offer_coalition_zel = {
+		
+		ai_will_do = {
+			base = 50
+			modifier = {
+				add = 100
+				date > 2021.9.30
+			}
+		}
+		
+		days_remove = 3
+
+		icon = CHL_carabineros
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			country_exists = ZEL
+			NOT = {
+			ZEL = {
+			has_war_with = VKB
+			}
+			}
+		}
+
+		cost = 20
+		
+		priority = 3
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+		}
+
+		complete_effect = {
+			ZEL = { country_event = { id = gardernia.23 hours = 24 } }
+			custom_effect_tooltip = OPO_if_succesful_tt
+			effect_tooltip = {
+				ZEL = { add_ideas = GAR_coalition_vs_vkbs }
+				ZEL = {
+				diplomatic_relation = {
+					country = GAR
+					relation = military_access
+					active = yes
+				}
+				}
+			}
+		}
+	}
+	
+	GAR_offer_coalition_ser = {
+		
+		ai_will_do = {
+			base = 50
+			modifier = {
+				add = 100
+				date > 2021.10.5
+			}
+		}
+		
+		days_remove = 2
+
+		icon = CHL_carabineros
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			country_exists = SER
+			NOT = {
+			SER = {
+			has_war_with = BAL
+			}
+			}
+			NOT = {
+			SER = {
+			has_war_with = VKB
+			}
+			}
+		}
+
+		cost = 20
+		
+		priority = 3
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			date > 2021.9.30
+		}
+
+		complete_effect = {
+			SER = { country_event = { id = gardernia.23 hours = 24 } }
+			custom_effect_tooltip = OPO_if_succesful_tt
+			effect_tooltip = {
+				SER = { add_ideas = GAR_coalition_vs_vkbs }
+				SER = {
+				diplomatic_relation = {
+					country = GAR
+					relation = military_access
+					active = yes
+				}
+				}
+			}
+		}
+	}
+	
+	GAR_offer_coalition_amg = {
+	
+	ai_will_do = {
+			base = 80
+			modifier = {
+				add = 50
+				date > 2021.9.30
+			}
+		}
+		
+		days_remove = 2
+
+		icon = CHL_carabineros
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			country_exists = AMG
+			NOT = {
+			AMG = {
+			has_war_with = VKB
+			}
+			}
+		}
+
+		cost = 10
+		
+		priority = 3
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+		}
+
+		complete_effect = {
+			AMG = { country_event = { id = gardernia.23 hours = 24 } }
+			custom_effect_tooltip = OPO_if_succesful_tt
+			effect_tooltip = {
+				AMG = { add_ideas = GAR_coalition_vs_vkbs }
+				AMG = {
+				diplomatic_relation = {
+					country = GAR
+					relation = military_access
+					active = yes
+				}
+				}
+			}
+		}
+	}
+	
+	GAR_offer_coalition_krh = {
+
+		icon = CHL_carabineros
+		
+		days_remove = 1
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			country_exists = KRH
+		}
+
+		cost = 10
+		
+		priority = 1
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+		}
+
+		complete_effect = {
+			KRH = { country_event = { id = gardernia.10 hours = 72 } }
+		}
+	}
+	GAR_offer_coalition_shd = {
+
+		icon = CHL_carabineros
+		
+		days_remove = 1
+
+		allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			GAR = { has_capitulated = no }
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+			country_exists = SHD
+		}
+
+		cost = 10
+		
+		priority = 2
+
+		fire_only_once = yes
+
+
+		visible = {
+			country_exists = GAR
+			has_country_flag = GAR_way_integration_with_ssrmm
+			has_country_flag = GAR_created_coalition
+		}
+
+		complete_effect = {
+			SHD = { country_event = { id = gardernia.13 hours = 72 } }
+		}
+	}
+	
 	GAR_ultimatum_vkbs = {
 
 		icon = generic_protection
@@ -267,6 +1100,211 @@ GAR_create_coalition = {
 		complete_effect = {
 			VKB = { country_event = { id = gardernia.18 hours = 1 } }
 		}
+	}
+
+}
+
+GAR_global_plans = {
+
+	GAR_influence_in_aro = {
+
+	icon = generic_protection
+	
+	allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			country_exists = ARO
+			country_exists = GAR
+			
+		}
+		
+
+	#custom_cost_trigger = {
+    #command_power > 19
+	#}
+	#custom_cost_text = GAR_decision_cost_CP_25
+	
+	cost = 25
+
+	fire_only_once = yes
+
+
+	visible = {
+		country_exists = GAR
+		country_exists = ARO
+	}
+	
+	targets = { ARO }
+	targets_dynamic = yes
+
+	}
+	
+	GAR_millitary_base_in_aro = {
+
+	icon = generic_protection
+	
+	allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			country_exists = ARO
+			country_exists = GAR
+			
+		}
+		
+	custom_cost_trigger = {
+    command_power > 24
+	}
+	custom_cost_text = GAR_decision_cost_CP_25_and_PP_25
+
+	fire_only_once = yes
+
+
+	visible = {
+		country_exists = GAR
+		country_exists = ARO
+	}
+	
+	targets = { ARO }
+	targets_dynamic = yes
+	
+	complete_effect = {
+			FAL = { country_event = { id = gardernia.16 hours = 12 } }
+			
+	hidden_effect = {
+	add_command_power = -25
+	add_political_power = -25
+	}
+
+	}
+
+	}
+	
+	GAR_lend_lease_aro = {
+
+	icon = generic_protection
+	
+	allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			country_exists = ARO
+			country_exists = GAR
+			
+		}
+		
+	custom_cost_trigger = {
+    command_power > 9
+	}
+	custom_cost_trigger = {
+    political_power > 24
+	}
+	custom_cost_text = GAR_decision_cost_CP_25_and_PP_10
+
+	fire_only_once = yes
+
+
+	visible = {
+		country_exists = GAR
+		country_exists = ARO
+	}
+	
+	targets = { ARO }
+	targets_dynamic = yes
+	
+	complete_effect = {
+			FAL = { country_event = { id = gardernia.16 hours = 12 } }
+			
+	hidden_effect = {
+	add_command_power = -10
+	add_political_power = -25
+	}
+
+	}
+	}
+	
+	GAR_arm_gardenian_villagers_in_opo = {
+
+	icon = generic_protection
+	
+	allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			country_exists = ARO
+			country_exists = GAR
+			
+		}
+	
+	custom_cost_trigger = {
+    command_power > 25
+	}	
+	custom_cost_text = GAR_decision_cost_CP_25
+
+	fire_only_once = yes
+
+
+	visible = {
+		country_exists = GAR
+		country_exists = ARO
+	}
+	
+	targets = { OPO }
+	targets_dynamic = yes
+	
+	complete_effect = {
+			FAL = { country_event = { id = gardernia.16 hours = 12 } }
+			
+	hidden_effect = {
+	add_command_power = -25
+	}
+
+	}
+	}
+	
+	GAR_arm_seslam_in_opo = {
+
+	icon = generic_protection
+	
+	allowed = {
+			original_tag = GAR
+		}
+
+		available = {
+			country_exists = ARO
+			country_exists = GAR
+			
+		}
+		
+	custom_cost_trigger = {
+    command_power > 25
+	}	
+	custom_cost_text = GAR_decision_cost_CP_25
+
+	fire_only_once = yes
+
+
+	visible = {
+		country_exists = GAR
+		country_exists = ARO
+	}
+	
+	targets = { OPO }
+	targets_dynamic = yes
+	
+	complete_effect = {
+			FAL = { country_event = { id = gardernia.16 hours = 12 } }
+			
+	hidden_effect = {
+	add_command_power = -25
+	}
+		}
+
 	}
 
 }

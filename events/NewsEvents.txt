@@ -613,20 +613,7 @@ news_event = {
 	
 	major = yes
 	
-	trigger = {
-		KEK = {
-		exists = no
-		}
-		NOT = { has_global_flag = civil_war_in_morshu_over_anarchist_victory }
-	}
-	
-	immediate = {
-		set_global_flag = civil_war_in_morshu_over_anarchist_victory
-	}
-	
-	mean_time_to_happen = {
-		days = 1
-	}
+	is_triggered_only = yes
 	
 	option = {
 		name = news.8.a
@@ -960,6 +947,141 @@ news_event = {
 		name = news.11.f
 		trigger = {
 			original_tag = BAL
+		}
+	}
+}
+
+news_event = {
+	id = news.12
+	title = news.12.t
+	desc = news.12.d
+	picture = GFX_memworld_news_event_013
+	
+	major = yes
+	
+	trigger = {
+		IZG = {
+		exists = yes
+		}
+		has_global_flag = izgoi_has_divided_by_minor_nations
+		NOT = { has_global_flag = izgoj_state_ruined }
+	}
+	
+	immediate = {
+		set_global_flag = izgoj_state_ruined
+	}
+	
+	mean_time_to_happen = {
+		hours = 12
+	}
+	
+	option = {
+		name = news.12.a
+		trigger = {
+			NOT = {
+			original_tag = IZG
+			original_tag = KET
+			original_tag = MIN
+			original_tag = KHE
+			original_tag = KRN
+			original_tag = KEK
+			original_tag = MMN
+			original_tag = MOH
+			original_tag = OMH
+			original_tag = GAR
+			is_ally_with = IZG
+			}
+		}
+	}
+	option = {
+		name = news.12.b
+		trigger = {
+			original_tag = IZG
+		}
+	}
+	option = {
+		name = news.12.c
+		trigger = {
+			original_tag = KET
+			KET = {
+			NOT = { is_ally_with = IZG }
+			}
+		}
+	}
+	option = {
+		name = news.12.e
+		trigger = {
+			original_tag = KRN
+			KRN = {
+			NOT = { is_ally_with = IZG }
+			}
+		}
+	}
+	option = {
+		name = news.12.f
+		trigger = {
+			original_tag = KHE
+			KHE = {
+			NOT = { is_ally_with = IZG }
+			}
+		}
+	}
+	option = {
+		name = news.12.g
+		trigger = {
+			original_tag = MIN
+			MIN = {
+			NOT = { is_ally_with = IZG }
+			}
+		}
+	}
+	option = {
+		name = news.12.g
+		trigger = {
+			original_tag = GAR
+			GAR = {
+			NOT = { is_ally_with = IZG }
+			}
+		}
+	}
+	option = {
+		name = news.12.h
+		trigger = {
+			OR = {
+			original_tag = MOH
+			original_tag = OMH
+			}
+			MOH = {
+			NOT = { is_ally_with = IZG }
+			}
+			OMH = {
+			NOT = { is_ally_with = IZG }
+			}
+		}
+	}
+	option = {
+		name = news.12.i
+		trigger = {
+			original_tag = KEK
+			KEK = {
+			NOT = { is_ally_with = IZG }
+			}
+		}
+	}
+	option = {
+		name = news.12.j
+		trigger = {
+			original_tag = MMN
+			MMN = {
+			NOT = { is_ally_with = IZG }
+			}
+		}
+	}
+	option = {
+		name = news.12.k
+		trigger = {
+			is_ally_with = IZG
+			NOT = { original_tag = IZG }
 		}
 	}
 }

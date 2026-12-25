@@ -731,6 +731,10 @@ spriteTypes = {
 		name = "GFX_modifier_hard_walk_zone"
 		texturefile = "gfx/interface/state_modifiers/modifier_hard_walk_zone.dds"
 	}
+	spriteType = {
+		name = "GFX_modifier_ARO_emergency"
+		texturefile = "gfx/interface/state_modifiers/modifier_ARO_emergency.dds"
+	}
 
 
 		#####  ##    ##  #####

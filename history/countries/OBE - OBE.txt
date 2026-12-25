@@ -1,0 +1,52 @@
+capital = 466
+set_capital = 21714
+oob = "OBE_2021"
+
+2021.1.1 = {
+
+set_research_slots = 2
+
+
+set_technology = {
+	infantry_weapons = 1
+	support_weapons = 1
+	tech_trucks = 1
+	basic_train = 1
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "2021.9.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 80
+	democratic = 20
+}
+
+
+add_ideas = based_political_power
+add_ideas = capitalism_economy_type
+add_ideas = paid_medicine
+add_ideas = lack_of_social_care
+add_ideas = no_party
+add_ideas = president_republic
+add_ideas = no_base_training
+
+set_convoys = 15
+
+create_country_leader = {
+    name = "Unknown Leader"
+    desc = ""
+    picture = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds"
+    expire = "2025.1.1"
+    ideology = centrism
+    traits = {
+        #
+    }
+}
+
+add_political_power = 10
+}

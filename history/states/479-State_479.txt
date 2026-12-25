@@ -7,16 +7,18 @@ state={
 	manpower = 847720
 	state_category = city
 	history = {
-		owner = FAL
-		controller = FAL
+		owner = CHR
+		controller = CHR
+		add_core_of = CHR
 		add_core_of = FAL
 		
 		victory_points = {
-		19900 15
+		19900 20
 		}
-buildings = {
+	buildings = {
 			infrastructure = 4
-			industrial_complex = 3
+			industrial_complex = 1
+			arms_factory = 1
 }
 }
 resources={

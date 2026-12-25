@@ -1,0 +1,30 @@
+ideas = {
+
+	hidden_ideas = {
+		
+	}
+
+	# Special ones that can be applied on other countries through focus system.
+	country = {
+	
+	ARO_state_committe_of_social_revolution = {
+	picture = ARO_committe_of_social_revolution
+	allowed = {
+				always = no
+			}
+
+	allowed_civil_war = {
+				allowed = no
+			}
+		removal_cost = -1
+		
+		modifier = {
+		political_power_factor = -0.3
+		democratic_drift = -0.05
+		army_core_defence_factor = -0.25
+		stability_factor = 0.1
+		}
+	}
+	
+	}
+}

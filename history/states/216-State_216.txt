@@ -6,4 +6,16 @@ state={
 	}
 	manpower = 10000
 	state_category = rural
+		history={
+		owner = GLZ
+		controller = GLZ
+		
+		victory_points = {
+
+		}
+		
+		buildings = {
+		
+		}
+}
 }

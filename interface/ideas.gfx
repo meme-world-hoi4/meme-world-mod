@@ -8455,4 +8455,24 @@ spriteTypes = {
 		name = "GFX_idea_opolchenie_keklian_keyuzfavich"
 		texturefile = "gfx/interface/ideas/idea_opolchenie_keklian_keyuzfavich.dds"
 	}
+	spriteType = {
+		name = "GFX_idea_ARG_no_gods_no_masters"
+		texturefile = "gfx/interface/ideas/idea_ARG_no_gods_no_masters.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_national_riots"
+		texturefile = "gfx/interface/ideas/idea_OPO_national_riots.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_national_riots_two"
+		texturefile = "gfx/interface/ideas/idea_OPO_national_riots_two.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_opolchenie_commonweath"
+		texturefile = "gfx/interface/ideas/idea_OPO_opolchenie_commonweath.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_ARO_committe_of_social_revolution"
+		texturefile = "gfx/interface/ideas/idea_ARO_committe_of_social_revolution.dds"
+	}
 }

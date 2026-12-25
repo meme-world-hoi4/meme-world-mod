@@ -4,6 +4,20 @@ state={
 	provinces={
 		16257 16337 
 	}
+	history={
+		owner = VLK
+		controller = VLK
+		add_core_of = VLK
+
+	victory_points = {
+		
+		}
+
+	buildings = {
+			infrastructure = 1
+			industrial_complex = 1
+	}
+	}
 	manpower = 10000
 	state_category = rural
 }

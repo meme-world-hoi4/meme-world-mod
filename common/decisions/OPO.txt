@@ -27,6 +27,11 @@ OPO_congress = {
 					var = opo_parlament_work_status
 					value = 1
 				}
+				check_variable = {
+					var = opo_parlament_exist
+					value = 1
+				}
+				has_country_flag = this_country_flag_never_existed_and_should_not
 			}
 
 		is_good = yes
@@ -39,6 +44,8 @@ OPO_congress = {
 		custom_effect_tooltip = OPO_senate_can_make_laws_tt
 		}
 	}
+	
+	################## сделать после сессии каникулы, потому что щас они не работают
 	
 	OPO_decision_senate_on_session = {
 	
@@ -61,6 +68,11 @@ OPO_congress = {
 					var = opo_parlament_work_status
 					value = 2
 				}
+				check_variable = {
+					var = opo_parlament_exist
+					value = 1
+				}
+				has_country_flag = this_country_flag_never_existed_and_should_not
 		}
 
 		is_good = yes
@@ -69,11 +81,12 @@ OPO_congress = {
 		custom_effect_tooltip = OPO_senate_end_session_tt
 		custom_effect_tooltip = OPO_senate_can_not_make_laws_tt
 		hidden_effect = {
-			country_event = opolchenie.36
+			country_event = opolchenie.103
 		}
 		}
 	}
 	
+	### вынести отдельной переменной !!!
 	OPO_decision_senate_on_voting = {
 	
 	priority = 100
@@ -87,14 +100,17 @@ OPO_congress = {
 		original_tag = OPO
 	}
 	
-	days_mission_timeout = 3
+	days_mission_timeout = 2
 
 		activation = {
 			tag = OPO
 				check_variable = {
-					var = opo_parlament_work_status
-					value = 3
-					compare = greater_than_or_equals
+					var = opo_parlament_voting_for_law
+					value = 2
+				}
+				check_variable = {
+					var = opo_parlament_exist
+					value = 1
 				}
 		}
 		
@@ -110,6 +126,137 @@ OPO_congress = {
 		}
 		}
 	}
+	
+	OPO_decision_senate_on_extra_session = {
+	
+	priority = 100
+	
+	icon = unknown
+	
+	available = {
+			hidden_trigger = { always = no }
+		}
+	allowed = {
+		original_tag = OPO
+	}
+	
+	days_mission_timeout = 5
+
+		activation = {
+			tag = OPO
+				check_variable = {
+					var = opo_parlament_work_status
+					value = 3
+				}
+				check_variable = {
+					var = opo_parlament_extra_session
+					value = 2
+				}
+				check_variable = {
+					var = opo_parlament_exist
+					value = 1
+				}
+		}
+		
+		cancel_if_not_visible = yes
+
+		is_good = yes
+		
+
+		timeout_effect = {
+		custom_effect_tooltip = OPO_senate_on_extra_session_tt
+		custom_effect_tooltip = OPO_senate_can_not_make_laws_bcs_extra_session_tt
+		hidden_effect = {
+			country_event = opolchenie.37
+		}
+		}
+	}
+	
+	OPO_decision_senate_on_elections = {
+	
+	priority = 100
+	
+	icon = unknown
+	
+	available = {
+			hidden_trigger = { always = no }
+		}
+	allowed = {
+		original_tag = OPO
+	}
+	
+	days_mission_timeout = 2
+
+		activation = {
+			tag = OPO
+				check_variable = {
+					var = opo_parlament_work_status
+					value = 4
+				}
+				check_variable = {
+					var = opo_parlament_exist
+					value = 1
+				}
+		}
+		
+		cancel_if_not_visible = yes
+
+		is_good = yes
+
+		timeout_effect = {
+		custom_effect_tooltip = OPO_senate_can_not_make_laws_bcs_elections_tt
+		hidden_effect = {
+			country_event = opolchenie.37
+		}
+		}
+	}
+	
+	
+	########## активируемые решения сената
+	
+	OPO_decision_kill_senate = {
+	
+	priority = 50
+	
+	icon = generic_civil_support
+	
+	allowed = {
+		original_tag = OPO
+	}
+	
+	available = {
+			country_exists = OPO
+		}
+		
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 100
+				date > 2022.01.01
+			}
+	}
+
+	cost = 50
+
+	fire_only_once = yes
+		
+	visible = {
+			country_exists = OPO
+			NOT = { has_completed_focus = OPO_open_senate }
+			NOT = { has_country_flag = time_to_create_law_project_flag }
+		}
+
+	complete_effect = {
+			set_variable = {
+				var = opo_parlament_exist
+				value = 2
+			}
+		}
+	}
+	
+	################## 
+	################## 
+	################## 
 
 	OPO_discuss_with_znamya_kekina = {
 	
@@ -514,7 +661,9 @@ OPO_call_help_weapon = {
 		}
 
 		complete_effect = {
-			JJK = { country_event = { id = opolchenie.26 hours = 6 } }
+			JJK = { 
+			country_event = { id = opolchenie.26 hours = 6 } 
+			}
 			set_country_flag = opo_make_peace_with_jjk_tt
 		}
 	}
@@ -558,13 +707,291 @@ OPO_call_help_weapon = {
 		}
 
 		complete_effect = {
-			KEK = { country_event = { id = opolchenie.27 hours = 6 } }
+			country_event = { id = opolchenie.27 hours = 6 }
 		}
+	}
+	
+	OPO_start_another_peace_round = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 50
+				date > 2021.09.30
+			}
+			modifier = {
+				factor = 150
+				date > 2021.10.01
+			}
+		}
+		
+	days_remove = 1
+
+		icon = opo_peace_with_kek
+
+		allowed = {
+			original_tag = OPO
+		}
+
+		available = {
+			country_exists = OPO
+			country_exists = KEK
+			OPO = { has_war_with = KEK }
+		}
+
+		cost = 25
+
+
+		visible = {
+			country_exists = OPO
+			has_global_flag = OPO_diplomatic_meetings_another_try
+		}
+
+		complete_effect = {
+			KEK = {
+			country_event = { id = opolchenie.79 hours = 6 }
+			}
+		clr_global_flag = OPO_diplomatic_meetings_another_try
+		}
+	
+	}
+	
+	OPO_start_second_level_peace_talks = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 50
+				date > 2021.10.20
+			}
+			modifier = {
+				factor = 150
+				date > 2021.11.01
+			}
+		}
+		
+	days_remove = 1
+
+		icon = opo_peace_with_kek
+
+		allowed = {
+			original_tag = OPO
+		}
+
+		available = {
+			country_exists = OPO
+			country_exists = KEK
+			OPO = { has_war_with = KEK }
+		}
+
+		cost = 25
+
+
+		visible = {
+			country_exists = OPO
+			has_global_flag = OPO_ready_to_start_second_level_talks
+		}
+
+		complete_effect = {
+		if = {
+			limit = {
+			has_global_flag = OPO_peace_talks_will_be_in_chimskev
+			}
+			country_event = { id = opolchenie.89 hours = 12 }
+		}
+		if = {
+			limit = {
+			has_global_flag = OPO_peace_talks_will_be_in_olltai
+			}
+			country_event = { id = opolchenie.90 hours = 12 }
+		}
+		clr_global_flag = OPO_ready_to_start_second_level_talks
+		}
+	
+	}
+	
+	OPO_ready_to_start_last_level_talks = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 50
+				date > 2021.09.30
+			}
+			modifier = {
+				factor = 150
+				date > 2021.10.01
+			}
+		}
+		
+	days_remove = 1
+
+		icon = opo_peace_with_kek
+
+		allowed = {
+			original_tag = OPO
+		}
+
+		available = {
+			country_exists = OPO
+			country_exists = KEK
+			OPO = { has_war_with = KEK }
+			custom_trigger_tooltip = {
+			tooltip = OPO_elite_ready_to_surrender_decision_tt		
+				has_country_flag = OPO_elite_ready_to_surrender_tt
+			}
+		}
+
+		cost = 0
+
+
+		visible = {
+			country_exists = OPO
+			has_global_flag = OPO_ready_to_start_last_level_talks
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = OPO_diplomats_will_visit_kekancity_tt
+			KEK = {
+			country_event = { id = opolchenie.95 hours = 12 }
+			}
+		clr_global_flag = OPO_ready_to_start_last_level_talks
+		}
+	
+	}
+	
+	OPO_ready_to_end_last_level_talks = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 50
+				date > 2021.09.30
+			}
+			modifier = {
+				factor = 150
+				date > 2021.10.01
+			}
+		}
+		
+	days_remove = 3
+
+		icon = opo_peace_with_kek
+
+		allowed = {
+			original_tag = OPO
+		}
+
+		available = {
+			country_exists = OPO
+			country_exists = KEK
+			OPO = { has_war_with = KEK }
+			custom_trigger_tooltip = {
+			tooltip = OPO_elite_ready_to_surrender_decision_tt		
+				has_country_flag = OPO_elite_ready_to_surrender
+			}
+			OPO = {
+			has_country_flag = OPO_declare_border_control
+			}
+			OPO = {
+			has_country_flag = OPO_declare_surrender_in_provinces
+			}
+		}
+
+		cost = 20
+
+
+		visible = {
+			country_exists = OPO
+			has_global_flag = OPO_ready_to_start_last_level_talks
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = OPO_diplomats_will_visit_kekancity_tt
+			KEK = {
+			country_event = { id = opolchenie.95 hours = 12 }
+			}
+		clr_global_flag = OPO_ready_to_start_last_level_talks
+		}
+	
+	}
+	
+	OPO_decision_declare_border_control = {
+	
+	ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 50
+				date > 2021.09.30
+			}
+			modifier = {
+				factor = 150
+				date > 2021.10.01
+			}
+		}
+		
+	days_remove = 3
+
+		icon = opo_peace_with_kek
+
+		allowed = {
+			original_tag = OPO
+		}
+
+		available = {
+			country_exists = OPO
+			country_exists = KEK
+			OPO = { has_war_with = KEK }
+			custom_trigger_tooltip = {
+			tooltip = OPO_elite_ready_to_surrender_decision_tt		
+				has_country_flag = OPO_elite_ready_to_surrender
+			}
+			custom_trigger_tooltip = {
+			tooltip = OPO_border_control_strong_tt	
+				OPO = {
+				controls_province = 21567
+				controls_province = 21568
+				controls_province = 21569
+				controls_province = 21578
+				controls_province = 21579
+				controls_province = 21581
+				controls_province = 15653
+				controls_province = 15684
+				controls_province = 8468
+				controls_province = 21593
+				controls_province = 21592
+				controls_province = 21596
+				controls_province = 21601
+				controls_province = 8442
+				controls_province = 15654
+				NOT = { controls_province = 7643 }
+				NOT = { controls_province = 4329 }
+				NOT = { controls_province = 15704 }
+				}
+			}
+		}
+
+		cost = 20
+
+
+		visible = {
+			country_exists = OPO
+			has_country_flag = OPO_decision_declare_border_control_flag
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = OPO_diplomats_will_visit_kekancity_tt
+			KEK = {
+			country_event = { id = opolchenie.95 hours = 12 }
+			}
+		clr_global_flag = OPO_ready_to_start_last_level_talks
+		}
+	
 	}
 
 }
 
-################################################
+################################################ покупка оружия
 
 OPO_trade_weapon_others = {
 
@@ -579,12 +1006,19 @@ OPO_trade_weapon_others = {
 		available = {
 			country_exists = OPO
 			country_exists = EVD
+			EVD = {
+			is_in_faction = yes
+			}
+			EVD = {
+			is_faction_leader = yes
+			}
 		}
 
-		cost = 25
+		cost = 50
 
 		fire_only_once = yes
-
+		
+		days_remove = 3
 
 		visible = {
 			original_tag = OPO
@@ -593,7 +1027,31 @@ OPO_trade_weapon_others = {
 		}
 
 		complete_effect = {
-			
+		EVD = { country_event = { id = opolchenie.113 days = 3 } }
+		custom_effect_tooltip = OPO_if_succesful_tt
+		effect_tooltip = {
+		EVD = {
+		send_equipment = {
+			equipment = infantry_equipment_0
+			amount = 250
+			target = OPO
+		}
+		}
+		EVD = {
+		send_equipment = {
+			equipment = mechanized_equipment_1
+			amount = 30
+			target = OPO
+		}
+		}
+		EVD = {
+		send_equipment = {
+			equipment = gw_armored_car_equipment
+			amount = 30
+			target = OPO
+		}
+		}
+		}
 		}
 	}
 	
@@ -608,9 +1066,17 @@ OPO_trade_weapon_others = {
 		available = {
 			country_exists = OPO
 			country_exists = JJK
+			JJK = {
+			is_in_faction = yes
+			}
+			JJK = {
+			is_faction_leader = yes
+			}
 		}
 
-		cost = 25
+		cost = 50
+		
+		days_remove = 3
 
 		fire_only_once = yes
 
@@ -622,7 +1088,31 @@ OPO_trade_weapon_others = {
 		}
 
 		complete_effect = {
-			
+		JJK = { country_event = { id = opolchenie.113 days = 3 } }
+		custom_effect_tooltip = OPO_if_succesful_tt
+		effect_tooltip = {
+		JJK = {
+		send_equipment = {
+			equipment = infantry_equipment_0
+			amount = 250
+			target = OPO
+		}
+		}
+		JJK = {
+		send_equipment = {
+			equipment = mechanized_equipment_1
+			amount = 30
+			target = OPO
+		}
+		}
+		JJK = {
+		send_equipment = {
+			equipment = gw_armored_car_equipment
+			amount = 30
+			target = OPO
+		}
+		}
+		}
 		}
 	}
 	
@@ -637,9 +1127,17 @@ OPO_trade_weapon_others = {
 		available = {
 			country_exists = OPO
 			country_exists = FAL
+			FAL = {
+			is_in_faction = yes
+			}
+			FAL = {
+			is_faction_leader = yes
+			}
 		}
 
-		cost = 25
+		cost = 50
+		
+		days_remove = 3
 
 		fire_only_once = yes
 
@@ -651,8 +1149,101 @@ OPO_trade_weapon_others = {
 		}
 
 		complete_effect = {
+		FAL = { country_event = { id = opolchenie.113 days = 3 } }
+		custom_effect_tooltip = OPO_if_succesful_tt
+		effect_tooltip = {
+		FAL = {
+		send_equipment = {
+			equipment = infantry_equipment_0
+			amount = 250
+			target = OPO
+		}
+		}
+		FAL = {
+		send_equipment = {
+			equipment = mechanized_equipment_1
+			amount = 30
+			target = OPO
+		}
+		}
+		FAL = {
+		send_equipment = {
+			equipment = gw_armored_car_equipment
+			amount = 30
+			target = OPO
+		}
+		}
+		}
+		}
+	}
+
+}
+
+OPO_ses_desicions = {
+ 
+OPO_declare_peoples_brotherhood = {
+	
+	icon = opo_buy_weapons
+	
+	allowed = {
+			original_tag = OPO
+		}
+
+		available = {
+			country_exists = OPO
+			country_exists = FAL
+		}
+
+		cost = 25
+
+		fire_only_once = yes 
+
+
+		visible = {
+			original_tag = OPO
+			has_country_flag = OPO_ses_war_start
+		}
+
+		complete_effect = {
 			
 		}
 	}
+	
+# OPO_state_declare_peoples_brotherhood = {
+#	
+#	icon = opo_buy_weapons
+#	
+#	allowed = {
+#			original_tag = OPO
+#		}
+#
+#		available = {
+#			country_exists = OPO
+#			country_exists = FAL
+#		}
+#
+#		cost = 25
+#
+#		fire_only_once = yes 
+#
+#		highlight_states = {
+#			highlight_state_targets = {
+#				state = 418
+#			}
+#			highlight_color_while_active = 3
+#			highlight_color_before_active = 3
+#		}
+#
+#		visible = {
+#			original_tag = OPO
+#			has_country_flag = OPO_ses_war_start
+#		}
+#
+#		complete_effect = {
+#			
+#		}
+#}
+	
+	
 
 }

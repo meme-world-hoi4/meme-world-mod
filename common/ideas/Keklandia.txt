@@ -1,0 +1,28 @@
+ideas = {
+
+	hidden_ideas = {
+		
+	}
+
+	# Special ones that can be applied on other countries through focus system.
+	country = {
+	
+	KEK_civil_war = {
+	picture = idea_ARG_no_gods_no_masters
+	allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				allowed = yes
+			}
+		removal_cost = -1
+		
+		modifier = {
+		army_speed_factor = -0.5
+		conscription_factor = 0.2
+		}
+	}
+	
+	}
+}

@@ -10943,4 +10943,32 @@ leader_traits = {
 			factor = 1
 		}
 	}
+	OPO_dpro_party_member = {
+		random = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	OPO_monarchists_party_member = {
+	random = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	OPO_znamya_kekina_party_member = {
+	random = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	OPO_utkinists_party_member = {
+	random = no
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
 }

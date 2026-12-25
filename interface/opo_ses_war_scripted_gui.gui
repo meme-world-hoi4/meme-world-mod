@@ -1,0 +1,77 @@
+@FACTION_TEXT_X = 55
+@LOYALTY_TEXT_X = 240
+@POPULARITY_TEXT_X = 380
+@FACTION_ICONS_X = 10
+@FACTION_NAMES_X = 55
+@HEADERS_Y = 0
+guiTypes = {
+
+	containerWindowType = {
+		name = "opo_ses_war_decision_ui_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height= 215 }
+
+		iconType = {
+			name = "ses_menu_background"
+			spriteType = "GFX_decision_category_opo_ses_war_ui"
+			position = { x= -4 y = -20 }
+		}
+		iconType = {
+			name = "submission_effect"
+			spriteType = "[get_gfx_decision_submission_effect]"
+		}
+		iconType = {
+			name = "opo_progressbar_submission"
+			spriteType = "GFX_decision_progressbar_submission"
+			position = { x= 252 y = 48 }
+		}
+		iconType = {
+			name = "threat_effect"
+			spriteType = "[get_gfx_decision_threat_effect]"
+		}
+		iconType = {
+			name = "opo_progressbar_threat"
+			spriteType = "GFX_decision_progressbar_threat"
+			position = { x= 372 y = 48 }
+		}
+		iconType = {
+			name = "status_text_threat"
+			spriteType = "GFX_decision_progressbar_threat_header"
+			position = { x= 368 y = 10 }
+		}
+		iconType = {
+			name = "status_text_submission"
+			spriteType = "GFX_decision_progressbar_submission_header"
+			position = { x= 252 y = 10 }
+		}
+		iconType = {
+			name = "ses_event_picture"
+			spriteType = "GFX_decision_ses_status"
+			position = { x = 6 y = -4 }
+		}
+		iconType = {
+			name = "ses_menu_poor_effect"
+			spriteType = "GFX_decision_category_opo_ses_war_poor_effect"
+			position = { x= -4 y = -20 }
+		}
+		instantTextBoxType = {
+			name ="seslam_threat_header"
+			position = { x = 330 y = 160 }
+			font = "hoi_24header"
+			text = "opoclehnie_seslam_threat"
+			format = center
+			maxHeight = 12
+		}
+		instantTextBoxType = {
+			name ="seslam_submission_header"
+			position = { x = 212 y = 160 }
+			font = "hoi_24header"
+			text = "opoclehnie_seslam_submission"
+			format = center
+			maxHeight = 12
+		}
+
+		
+
+	}
+}

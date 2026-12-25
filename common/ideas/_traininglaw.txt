@@ -7,7 +7,7 @@ ideas = {
 		no_base_training = {
 
 			cost = 200
-			removal_cost = -300
+			removal_cost = -1
 			level = 5
 
 			available = {
@@ -30,7 +30,7 @@ ideas = {
 		minimum_training  = {
 
 			cost = 150
-			removal_cost = -150
+			removal_cost = -1
 			level = 4
 
 			available = {
@@ -53,7 +53,7 @@ ideas = {
 		default_training = {
 
 			cost = 150
-			removal_cost = -150
+			removal_cost = -1
 			level = 3
 
 			available = {
@@ -89,7 +89,7 @@ ideas = {
 			}
 
 			cost = 150
-			removal_cost = -150
+			removal_cost = -1
 			level = 2
 			
 			ai_will_do = {
@@ -131,7 +131,7 @@ ideas = {
 			}
 
 			cost = 150
-			removal_cost = -150
+			removal_cost = -1
 			level = 1
 			
 			ai_will_do = {

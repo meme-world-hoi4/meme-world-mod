@@ -5148,4 +5148,332 @@ on_actions = {
 	}
 	}
 	
+	on_startup = {
+		effect = {
+	KEK = {
+		set_division_template_lock = {
+			division_template = "Strelkovaya Diviziya"
+			is_locked = yes
+		}
+		set_division_template_lock = {
+			division_template = "Maloe Voennoe Formirovanie"
+			is_locked = yes
+		}
+		set_division_template_lock = {
+			division_template = "Motostrelkovaya Diviziya"
+			is_locked = yes
+		}
+	}
+	}
+	}
+	
+	on_daily = {
+		effect = {
+		if = {
+			limit = {
+				OPO = {
+				OR = {
+				controls_province = 7643
+				controls_province = 4329 
+				controls_province = 15704
+				}
+				}
+				has_global_flag = KEK_check_this_strategy
+				NOT = { has_global_flag = KEK_do_not_trust_opo }
+				NOT = { has_global_flag = OPO_is_controling_already }
+			}
+		clr_global_flag = KEK_check_this_strategy
+		set_global_flag = KEK_do_not_trust_opo
+		OPO = { country_event = { id = opolchenie.100 } }
+		}
+	}
+	}
+	
+	on_daily = {
+		effect = {
+		if = {
+			limit = {
+				OPO = {
+				NOT = { controls_province = 7643 }
+				NOT = { controls_province = 4329 }
+				NOT = { controls_province = 15704 }
+			}
+				has_global_flag = OPO_is_controling_already
+				NOT = { has_global_flag = KEK_already_liberated }
+			}
+		clr_global_flag = OPO_is_controling_already
+		set_global_flag = KEK_check_this_strategy
+		set_global_flag = KEK_already_liberated
+		}
+	}
+	}
+	
+	on_startup = {
+		effect = {
+	SUK = {
+	set_cosmetic_tag = SUK_original_name
+	}
+	}
+	}
+	
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+				OPO = {
+					NOT = { has_completed_focus = OPO_vosvrashenie_prezidenta }
+				}
+				OPO = {
+					NOT = { has_country_flag = OPO_fucked_up_with_timings_president }
+				}
+				date > 2021.9.8
+				}
+			OPO = {
+				set_country_flag = OPO_fucked_up_with_timings_president
+			}
+			OPO = {
+				country_event = { id = opolchenie.1 days = 1 }
+			}
+			OPO = {
+			complete_national_focus = {
+				focus = OPO_vosvrashenie_prezidenta
+				use_side_message = yes
+			}
+			}
+		}
+	}
+	}
+	
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+				OPO = {
+					NOT = { has_completed_focus = OPO_vvesti_voiska }
+				}
+				OPO = {
+					NOT = { has_completed_focus = OPO_nedopusk_krov }
+				}
+				OPO = {
+					NOT = { has_country_flag = OPO_fucked_up_with_timings_aro }
+				}
+				date > 2021.9.17
+				}
+			OPO = {
+				set_country_flag = OPO_fucked_up_with_timings_aro
+			}
+			OPO = {
+				country_event = { id = opolchenie.112 days = 1 }
+			}
+			OPO = {
+			unlock_national_focus = OPO_krah_pod_kekzilendom
+			}
+		}
+	}
+	}
+	
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+				OPO = {
+					NOT = { has_completed_focus = OPO_parlament_election }
+				}
+				OPO = {
+					NOT = { has_country_flag = OPO_fucked_up_with_timings_elections_senate_first }
+				}
+				date > 2021.9.22
+				}
+			OPO = {
+				set_country_flag = OPO_fucked_up_with_timings_elections_senate_first
+			}
+			OPO = {
+			complete_national_focus = {
+				focus = OPO_parlament_election
+				use_side_message = yes
+			}
+			}
+		}
+	}
+	}
+	
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+				OPO = {
+					NOT = { has_completed_focus = OPO_parlament_election }
+				}
+				OPO = {
+					NOT = { has_country_flag = OPO_date_unknown_property_flag }
+				}
+				date > 2021.9.18
+				}
+			OPO = {
+				set_country_flag = OPO_date_unknown_property_flag
+			}
+			OPO = {
+				set_country_flag = date_not_declared_opo
+			}
+		}
+	}
+	}
+	
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+				any_country = {
+				has_idea = GAR_coalition_vs_vkbs
+				has_war_with = VKB
+				}
+				GAR = { NOT = { has_country_flag = we_declare_war_so_let_us_call_everyone } }
+				}
+			every_country = {
+				limit = {
+					NOT = { has_war_with = VKB }
+					has_idea = GAR_coalition_vs_vkbs
+					}
+				country_event = { id = gardernia.25 hours = 3 }
+				}
+				GAR = { set_country_flag = we_declare_war_so_let_us_call_everyone }
+			}
+		}
+	}
+	
+	on_daily = {
+		effect = {
+		if = {
+			limit = {
+			check_variable = {
+					var = current_opo_progressbar_threat
+					value = 1
+					compare = equals
+				}
+			}
+		set_variable = { current_opo_ses_threat_header = 1 }
+		}
+		else_if = {
+			limit = {
+			check_variable = {
+					var = current_opo_progressbar_threat
+					value = 1
+					compare = greater_than
+				}
+			check_variable = {
+					var = current_opo_progressbar_threat
+					value = 4
+					compare = less_than
+				}
+			}
+		set_variable = { current_opo_ses_threat_header = 2 }
+		}
+		else_if = {
+			limit = {
+			check_variable = {
+					var = current_opo_progressbar_threat
+					value = 4
+					compare = greater_than_or_equals
+				}
+			check_variable = {
+					var = current_opo_progressbar_threat
+					value = 5
+					compare = less_than
+				}
+			}
+		set_variable = { current_opo_ses_threat_header = 3 }
+		}
+		else_if = {
+			limit = {
+			check_variable = {
+					var = current_opo_progressbar_threat
+					value = 5
+					compare = greater_than_or_equals
+				}
+			check_variable = {
+					var = current_opo_progressbar_threat
+					value = 6
+					compare = less_than_or_equals
+				}
+			}
+		set_variable = { current_opo_ses_threat_header = 4 }
+		}
+		else_if = {
+			limit = {
+			check_variable = {
+					var = current_opo_progressbar_threat
+					value = 7
+					compare = greater_than_or_equals
+				}
+			check_variable = {
+					var = current_opo_progressbar_threat
+					value = 9
+					compare = less_than_or_equals
+				}
+			}
+		set_variable = { current_opo_ses_threat_header = 5 }
+		}
+	}
+	}
+	
+	on_daily = {
+		effect = {
+		if = {
+			limit = {
+			check_variable = {
+					var = current_opo_progressbar_submission
+					value = 1
+					compare = greater_than_or_equals
+				}
+			check_variable = {
+					var = current_opo_progressbar_submission
+					value = 4
+					compare = less_than
+				}
+			}
+		set_variable = { current_opo_ses_submission_header = 1 }
+		}
+		else_if = {
+			limit = {
+			check_variable = {
+					var = current_opo_progressbar_submission
+					value = 4
+					compare = greater_than_or_equals
+				}
+			check_variable = {
+					var = current_opo_progressbar_submission
+					value = 6
+					compare = less_than
+				}
+			}
+		set_variable = { current_opo_ses_submission_header = 2 }
+		}
+		else_if = {
+			limit = {
+			check_variable = {
+					var = current_opo_progressbar_submission
+					value = 7
+					compare = greater_than_or_equals
+				}
+			check_variable = {
+					var = current_opo_progressbar_submission
+					value = 8
+					compare = less_than_or_equals
+				}
+			}
+		set_variable = { current_opo_ses_submission_header = 3 }
+		}
+		else_if = {
+			limit = {
+			check_variable = {
+					var = current_opo_progressbar_submission
+					value = 9
+					compare = greater_than_or_equals
+				}
+			}
+		set_variable = { current_opo_ses_submission_header = 4 }
+		}
+	}
+	}
+	
 }

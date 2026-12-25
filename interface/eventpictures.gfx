@@ -3450,6 +3450,18 @@ spriteTypes = {
 		texturefile = "gfx/event_pictures/report_event_sersia_map.dds"
 	}
 	spriteType = {
+		name = "GFX_report_event_opolchenie_morbilization"
+		texturefile = "gfx/event_pictures/report_event_opolchenie_morbilization.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_opolchenie_elections"
+		texturefile = "gfx/event_pictures/report_event_opolchenie_elections.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_opolchenie_partia_partia_propaganda"
+		texturefile = "gfx/event_pictures/report_event_opolchenie_partia_partia_propaganda.dds"
+	}
+	spriteType = {
 		name = "GFX_memworld_news_event_001"
 		texturefile = "gfx/event_pictures/memworld_news_event_001.dds"
 	}
@@ -3497,4 +3509,7 @@ spriteTypes = {
 		name = "GFX_memworld_news_event_012"
 		texturefile = "gfx/event_pictures/memworld_news_event_012.dds"
 	}
-}
+	spriteType = {
+		name = "GFX_memworld_news_event_013"
+		texturefile = "gfx/event_pictures/memworld_news_event_013.dds"
+	}

@@ -1,0 +1,71 @@
+capital = 479
+set_capital = 19900
+
+oob = "CHR_2021"
+
+2021.1.1 = {
+
+set_research_slots = 2
+
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		basic_naval_mines = 1
+		submarine_mine_laying = 1
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		early_ship_hull_submarine = 1
+		basic_ship_hull_submarine = 1
+		basic_battery = 1
+		basic_light_battery = 1
+		basic_torpedo = 1
+		basic_depth_charges = 1
+		mtg_transport = 1
+		basic_dp_light_battery = 1
+	}
+}
+
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_submarine = 1
+		basic_submarine = 1
+		early_destroyer = 1
+		basic_destroyer = 1
+		transport = 1
+	}
+}
+
+set_politics = {
+	ruling_party = communism
+	#last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	communism = 60
+	democratic = 40
+}
+
+
+add_ideas = based_political_power
+add_ideas = command_economy_type
+add_ideas = monoparty
+add_ideas = oligarch
+add_ideas = parlament_republic
+add_ideas = comissioners_brigade
+add_ideas = no_base_training
+add_ideas = extensive_conscription
+
+create_country_leader = {
+    name = "Unknown Leader"
+    desc = ""
+    picture = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds"
+    expire = "2023.1.1"
+    ideology = marxism
+    traits = {
+        #
+    }
+}
+}

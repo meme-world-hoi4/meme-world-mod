@@ -5213,6 +5213,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/focus_generic_low_cost_housing.dds"
 	}
 	spriteType = {
+		name = "GFX_focus_repair_building_opo"
+		texturefile = "gfx/interface/goals/focus_repair_building_opo.dds"
+	}
+	spriteType = {
 		name = "GFX_focus_unity_opolchenie_land"
 		texturefile = "gfx/interface/goals/focus_unity_opolchenie_land.dds"
 	}
@@ -5245,8 +5249,8 @@ spriteTypes = {
 		texturefile = "gfx/interface/goals/focus_discuss_results.dds"
 	}
 	spriteType = {
-		name = "GFX_focus_OPO_return_president_status"
-		texturefile = "gfx/interface/goals/focus_OPO_return_president_status.dds"
+    name = "GFX_focus_OPO_return_president_status"
+    texturefile = "gfx/interface/goals/focus_OPO_return_president_status.dds"
 	}
 	spriteType = {
 		name = "GFX_focus_OPO_word_of_emperor"
@@ -5271,5 +5275,53 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_focus_OPO_mobilisation"
 		texturefile = "gfx/interface/goals/focus_OPO_mobilisation.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_outside_policy"
+		texturefile = "gfx/interface/goals/focus_OPO_outside_policy.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_open_international_industry"
+		texturefile = "gfx/interface/goals/focus_OPO_open_international_industry.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_open_diplomacy"
+		texturefile = "gfx/interface/goals/focus_OPO_open_diplomacy.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_our_national_territory"
+		texturefile = "gfx/interface/goals/focus_OPO_our_national_territory.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_morshu_national_territory"
+		texturefile = "gfx/interface/goals/focus_OPO_morshu_national_territory.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_dro_national_territory"
+		texturefile = "gfx/interface/goals/focus_OPO_dro_national_territory.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_zdo_national_territory"
+		texturefile = "gfx/interface/goals/focus_OPO_zdo_national_territory.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_war_status"
+		texturefile = "gfx/interface/goals/focus_OPO_war_status.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_parlament_election"
+		texturefile = "gfx/interface/goals/focus_OPO_parlament_election.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_the_fire_rises"
+		texturefile = "gfx/interface/goals/focus_OPO_the_fire_rises.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_OPO_view_to_south"
+		texturefile = "gfx/interface/goals/focus_OPO_view_to_south.dds"
+	}
+	spriteType = {
+		name = "GFX_focus_ARO_way_to_independence"
+		texturefile = "gfx/interface/goals/focus_ARO_way_to_independence.dds"
 	}
 }

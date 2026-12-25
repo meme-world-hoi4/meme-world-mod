@@ -243,7 +243,7 @@ country_event = {
 		custom_effect_tooltip = GAR_soon_will_open_gui_vkbs_destiny_tt
 		GAR = {
 		add_opinion_modifier = { 
-		target = GAR
+		target = FAL
 		modifier = GAR_falleland_wish_invite_us
 		}
 		}
@@ -283,7 +283,7 @@ country_event = {
 		custom_effect_tooltip = GAR_will_support_separatism_in_chernotsvetie_tt
 		GAR = {
 		add_opinion_modifier = { 
-		target = GAR
+		target = FAL
 		modifier = GAR_falleland_cancel_our_wishes
 		}
 		}
@@ -294,6 +294,581 @@ country_event = {
 		}
 		}
 		GAR = { country_event = { id = gardernia.16 hours = 2 } }
+	}
+}
+
+country_event = {
+	id = gardernia.14
+	title = gardernia.14.t
+	desc = gardernia.14.d
+	picture = GFX_report_event_001
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = gardernia.14.a
+	}
+}
+
+country_event = {
+	id = gardernia.17
+	title = gardernia.17.t
+	desc = gardernia.17.d
+	picture = GFX_report_event_baltic_entente_one
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = gardernia.17.a
+		ai_chance = { factor = 95 }
+		custom_effect_tooltip = SHL_leader_will_visit_gar
+		GAR = {
+		add_opinion_modifier = {
+		target = SHL
+		modifier = SHL_trade_domination
+		}
+		}
+		add_opinion_modifier = {
+		target = GAR
+		modifier = SHL_trade_domination
+		}
+		hidden_effect = {
+		GAR = { country_event = { id = gardernia.20 hours = 18 } }
+		}
+	}
+	
+	option = {
+		name = gardernia.17.b
+		ai_chance = { factor = 5 }
+		GAR = {
+		add_opinion_modifier = {
+		target = SHL
+		modifier = SHL_denied_diplomatic_visit
+		}
+		}
+		GAR = { country_event = { id = gardernia.19 hours = 12 } }
+	}
+}
+
+country_event = {
+	id = gardernia.18
+	title = gardernia.18.t
+	desc = gardernia.18.d
+	picture = GFX_report_event_001
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = gardernia.18.a
+	}
+}
+
+country_event = {
+	id = gardernia.19
+	title = gardernia.19.t
+	desc = gardernia.19.d
+	picture = GFX_report_event_001
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = gardernia.19.a
+	}
+}
+
+country_event = {
+	id = gardernia.20
+	title = gardernia.20.t
+	desc = gardernia.20.d
+	picture = GFX_report_event_second_vienna_award_pact
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.20.a
+	custom_effect_tooltip = gar_nizhniya_orhideya_place_tt
+	SHL = { country_event = { id = gardernia.21 hours = 16 } }
+	}
+}
+
+country_event = {
+	id = gardernia.21
+	title = gardernia.21.t
+	desc = gardernia.21.d
+	picture = GFX_report_event_second_vienna_award_pact
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.21.a
+	custom_effect_tooltip = shl_soon_leave_from_faction_pivo_tt
+	custom_effect_tooltip = shl_get_wargoals_tt
+	diplomatic_relation = {
+		country = GAR
+		relation = non_aggression_pact
+		active = yes
+	}
+	SHL = { add_ideas = GAR_coalition_vs_vkbs }
+	GAR = { country_event = { id = gardernia.22 hours = 3 } }
+	}
+}
+
+country_event = {
+	id = gardernia.22
+	title = gardernia.22.t
+	desc = gardernia.22.d
+	picture = GFX_report_event_second_vienna_award_pact
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.22.a
+	# custom_effect_tooltip = gar_nizhniya_orhideya_place_tt
+	diplomatic_relation = {
+		country = SHL
+		relation = guarantee
+		active = yes
+	}
+	JJK = {
+		add_opinion_modifier = {
+		target = GAR
+		modifier = GAR_destroy_our_faction
+		}
+	}
+	BAL = {
+		add_opinion_modifier = {
+		target = GAR
+		modifier = GAR_destroy_our_faction
+		}
+	}
+	add_political_power = 10
+	news_event = { hours = 12 id = news.8 }
+	}
+}
+
+##### предложение коалиции обычным странам
+country_event = {
+	id = gardernia.23
+	title = gardernia.23.t
+	desc = gardernia.23.d
+	picture = GFX_report_event_second_vienna_award_pact
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.23.a
+	effect_tooltip = {
+	add_ideas = GAR_coalition_vs_vkbs
+	diplomatic_relation = {
+		country = GAR
+		relation = military_access
+		active = yes
+	}
+	if = {
+		limit = {
+		ROOT = {
+		original_tag = AMG
+		}
+		}
+	BAL = {
+	add_opinion_modifier = {
+		target = AMG
+		modifier = GAR_dislike_our_coalition_membership
+		}
+	}
+	}
+	
+	}
+	GAR = { country_event = { id = gardernia.24 hours = 6 } }
+	}
+	
+	option = {
+	name = gardernia.23.b
+	GAR = {
+	add_opinion_modifier = {
+		target = ROOT
+		modifier = GAR_dislike_our_coalition_wishes
+		}
+	}
+	GAR = { country_event = { id = gardernia.26 hours = 8 } }
+	}
+}
+
+############## согласие вступить в коалицию
+country_event = {
+	id = gardernia.24
+	title = gardernia.24.t
+	desc = gardernia.24.d
+	picture = GFX_report_event_second_vienna_award_pact
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.24.a
+	FROM = {
+	add_ideas = GAR_coalition_vs_vkbs
+	}
+	FROM = {
+	diplomatic_relation = {
+		country = GAR
+		relation = military_access
+		active = yes
+	}
+	}
+	
+	hidden_effect = {
+	if = {
+		limit = {
+		FROM = {
+		original_tag = AMG
+		}
+		}
+	BAL = {
+	add_opinion_modifier = {
+		target = AMG
+		modifier = GAR_dislike_our_coalition_membership
+		}
+	}
+	}
+	else_if = {
+		limit = {
+		FROM = {
+		original_tag = ZEL
+		}
+		}
+	PAR = {
+	add_opinion_modifier = {
+		target = ZEL
+		modifier = GAR_dislike_our_coalition_membership
+		}
+	}
+	}
+	}
+	}
+}
+
+country_event = {
+	id = gardernia.25
+	title = gardernia.25.t
+	desc = gardernia.25.d
+	picture = GFX_report_event_second_vienna_award_pact
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.25.a
+	declare_war_on = {
+		target = VKB
+        type = annex_everything
+    }
+	}
+}
+
+######### отказ вступить в коалицию 
+country_event = {
+	id = gardernia.26
+	title = gardernia.26.t
+	desc = gardernia.26.d
+	picture = GFX_report_event_NOR_quisling_and_terboven
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.26.a
+	effect_tooltip = {
+	GAR = {
+	add_opinion_modifier = {
+		target = ROOT
+		modifier = GAR_dislike_our_coalition_wishes
+		}
+	}
+	}
+	}
+}
+
+########### предложение бульбастану вступить в коалицию
+country_event = {
+	id = gardernia.27
+	title = gardernia.27.t
+	desc = gardernia.27.d
+	picture = GFX_report_event_generic_conference
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.27.a
+	effect_tooltip = {
+	custom_effect_tooltip = GAR_if_gar_execute_that_tt
+	add_state_claim = 366
+	add_ideas = GAR_coalition_vs_vkbs
+	diplomatic_relation = {
+		country = GAR
+		relation = military_access
+		active = yes
+	}
+	diplomatic_relation = {
+		country = GAR
+		relation = docking_rights
+		active = yes
+	}
+	JJK = {
+	add_opinion_modifier = {
+		target = BST
+		modifier = GAR_betrayed_pivo_faction
+		}
+	}
+	BAL = {
+	add_opinion_modifier = {
+		target = BST
+		modifier = GAR_betrayed_pivo_faction
+		}
+	}
+	KIR = {
+	add_opinion_modifier = {
+		target = BST
+		modifier = GAR_betrayed_pivo_faction
+		}
+	}
+	JJG = {
+	add_opinion_modifier = {
+		target = BST
+		modifier = GAR_betrayed_pivo_faction
+		}
+	}
+	}
+	GAR = { country_event = { id = gardernia.28 hours = 12 } }
+	}
+	
+	option = {
+	name = gardernia.27.b
+	GAR = {
+	add_opinion_modifier = {
+		target = ROOT
+		modifier = GAR_dislike_our_coalition_wishes
+		}
+	}
+	GAR = { country_event = { id = gardernia.31 hours = 12 } }
+	}
+}
+
+######### от бульбастана поступили условия на вступление в коалицию
+country_event = {
+	id = gardernia.28
+	title = gardernia.28.t
+	desc = gardernia.28.d
+	picture = GFX_report_event_NOR_quisling_and_terboven
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.28.a
+	effect_tooltip = {
+	BST = { add_state_claim = 366 }
+	BST = { add_ideas = GAR_coalition_vs_vkbs }
+	BST = {
+	diplomatic_relation = {
+		country = GAR
+		relation = military_access
+		active = yes
+	}
+	}
+	BST = {
+	diplomatic_relation = {
+		country = GAR
+		relation = docking_rights
+		active = yes
+	}
+	}
+	}
+	BST = { country_event = { id = gardernia.30 hours = 8 } }
+	}
+	
+	option = {
+	name = gardernia.28.b
+	366 = {
+	custom_effect_tooltip = GAR_if_vkbs_will_defeated_territory_will_got_carry_tt
+	}
+	BST = { country_event = { id = gardernia.29 hours = 6 } }
+	}
+}
+
+######### отказ приглашать в коалицию
+country_event = {
+	id = gardernia.29
+	title = gardernia.29.t
+	desc = gardernia.29.d
+	picture = GFX_report_event_NOR_quisling_and_terboven
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.29.a
+	custom_effect_tooltip = BST_all_trades_will_broken_tt
+	}
+}
+
+######### бульбастан вступает в коалицию
+country_event = {
+	id = gardernia.30
+	title = gardernia.30.t
+	desc = gardernia.30.d
+	picture = GFX_report_event_NOR_quisling_and_terboven
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.30.a
+	add_state_claim = 366
+	add_ideas = GAR_coalition_vs_vkbs
+	diplomatic_relation = {
+		country = GAR
+		relation = military_access
+		active = yes
+	}
+	diplomatic_relation = {
+		country = GAR
+		relation = docking_rights
+		active = yes
+	}
+	country_event = { id = gardernia.32 hours = 6 }
+	}
+}
+
+######### отказ вступать в коалицию бульбастана
+country_event = {
+	id = gardernia.31
+	title = gardernia.31.t
+	desc = gardernia.31.d
+	picture = GFX_report_event_NOR_quisling_and_terboven
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.31.a
+	
+	}
+}
+
+######### положительный ивент от бульбастана
+country_event = {
+	id = gardernia.32
+	title = gardernia.32.t
+	desc = gardernia.32.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.32.a
+	effect_tooltip = {
+	BST = { add_ideas = GAR_coalition_vs_vkbs }
+	}
+	}
+}
+
+country_event = {
+	id = gardernia.33
+	title = gardernia.33.t
+	desc = gardernia.33.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.33.a
+	set_country_flag = jjk_its_time_support_vkb
+	}
+}
+
+country_event = {
+	id = gardernia.34
+	title = gardernia.34.t
+	desc = gardernia.34.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.34.a
+	JJK = {
+	add_to_faction = VKB
+	}
+	FAL = {
+	add_to_faction = SHL
+	}
+	FAL = {
+	add_to_faction = GAR
+	}
+	SHL = {
+	declare_war_on = {
+		target = VKB
+        type = annex_everything
+    }
+	}
+	GAR = {
+	declare_war_on = {
+		target = VKB
+        type = annex_everything
+    }
+	}
+	SHL = {
+	declare_war_on = {
+		target = JJK
+        type = annex_everything
+    }
+	}
+	set_global_flag = vkbs_war_will_be_soon
+	}
+}
+
+######### ивент кеку приглашение
+country_event = {
+	id = gardernia.35
+	title = gardernia.35.t
+	desc = gardernia.35.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.35.a
+	effect_tooltip = {
+	BST = { add_ideas = GAR_coalition_vs_vkbs }
+	}
+	}
+}
+
+######### ивент ополчению приглашение
+country_event = {
+	id = gardernia.41
+	title = gardernia.41.t
+	desc = gardernia.41.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.41.a
+	effect_tooltip = {
+	BST = { add_ideas = GAR_coalition_vs_vkbs }
+	}
+	}
+}
+
+######### ивент визит в Ловушкинск
+country_event = {
+	id = gardernia.46
+	title = gardernia.46.t
+	desc = gardernia.46.d
+	picture = GFX_report_event_british_artillery
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = gardernia.46.a
+	effect_tooltip = {
+	BST = { add_ideas = GAR_coalition_vs_vkbs }
+	}
 	}
 }
 

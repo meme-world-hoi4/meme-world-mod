@@ -2,8 +2,29 @@ state={
 	id=186
 	name="STATE_186"
 	provinces={
-		2821 14674 14680 
+		959 
 	}
-	manpower = 10000
-	state_category = rural
+	history = {
+		owner = BST
+		controller = BST
+		add_core_of = BST
+		
+	victory_points = {
+		959 15
+		}
+		
+	buildings = {
+			infrastructure = 4
+			industrial_complex = 1
+			arms_factory = 1
+			dockyard = 1
+		959 = {
+			naval_base = 4
+			}
+		}
+	}
+	manpower=980673
+	buildings_max_level_factor=1.000
+	state_category=city
+	local_supplies=0.000
 }

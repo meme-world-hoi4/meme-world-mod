@@ -13,6 +13,14 @@ characters={
 			id=-1
 		}
 	}
+	ARO_Joseph_Kekkels={
+		name="ARO_Joseph_Kekkels"
+		portraits={
+			civilian={
+				large=GFX_Portrait_DRO_Joseph_Kekkels
+			}
+		}
+	}
 	ARO_Antonio_Keklazar={
 		name="ARO_Antonio_Keklazar"
 		portraits={

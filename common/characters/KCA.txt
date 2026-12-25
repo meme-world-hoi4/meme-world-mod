@@ -1,0 +1,18 @@
+characters={
+	KCA_Administratin_Shield={
+		name="KCA_Administratin_Shield"
+		portraits={
+			civilian={
+				large=GFX_Portrait_Kekan_Colonial_Administration_Shield
+			}
+		}
+		country_leader={
+			ideology=moderatism
+			expire="2029.1.1.1"
+			id=-1
+		}
+	}
+	
+	
+	
+}

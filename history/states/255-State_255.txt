@@ -4,6 +4,18 @@ state={
 	provinces={
 		1711 1995 6740 9594 
 	}
+	history = {
+		owner = SLI
+		controller = SLI
+		add_core_of = SLI
+		
+		victory_points = {
+		}
+	buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+		}
+	}
 	manpower = 10000
 	state_category = rural
 }

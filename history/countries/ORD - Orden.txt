@@ -18,6 +18,17 @@ set_popularities = {
 	neutrality = 100
 }
 
+set_technology = {
+	infantry_weapons = 1
+	basic_machine_tools = 1
+	support_weapons = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	tech_support = 1
+	basic_train = 1
+	electronic_mechanical_engineering = 1
+}
+
 
 add_ideas = based_political_power
 add_ideas = capitalism_economy_type

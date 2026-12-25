@@ -12,12 +12,23 @@ focus_tree = {
 	
 	default = no
 
-	continuous_focus_position = { x = 2600 y = 50 }
+	continuous_focus_position = { x = 3150 y = 50 }
 	
 	focus = {
 		id = OPO_vosvrashenie_prezidenta
-		icon = GFX_focus_return_president_status
 		cost = 0.44
+		mutually_exclusive = {
+			focus = OPO_party_congress
+		}
+		prerequisite = {
+
+		}
+		
+		available = {
+		date > 2021.9.1
+		}
+		
+		icon = GFX_focus_OPO_return_president_status
 		x = 13
 		y = 0
 		completion_reward = {
@@ -83,6 +94,12 @@ focus_tree = {
 		}
 	add_ideas = oligarch
 	}
+	
+	add_to_variable = {
+    var = xopo_utkinists_points
+    value = 1
+	}
+	
 	}
 	}
 	focus = {
@@ -110,6 +127,12 @@ focus_tree = {
 		}
 	add_ideas = autorbur
 	}
+	
+	add_to_variable = {
+    var = xopo_monarchist_points
+    value = 1
+	}
+	
 	}
 
 	}
@@ -131,6 +154,10 @@ focus_tree = {
         has_country_flag = president_opo_has_been_arrested
 		}
 	}
+	}
+	
+	select_effect = {
+	country_event = arepublicopolchenia.15
 	}
 
 	completion_reward = {
@@ -159,7 +186,27 @@ focus_tree = {
     target = ARO
     modifier = OPO_start_non_loyal_leader
 	}
+	if = {
+		limit = {
+		OPO = {
+		divisions_in_state = {
+			type = infantry
+			size < 3
+			state = 215
+		}
+		}
+		OPO = {
+		divisions_in_state = {
+			unit = armored_car
+			size < 1
+			state = 215
+		}
+		}
+		}
+	OPO = { country_event = { id = opolchenie.111 days = 2 } }
 	}
+	}
+	
 	}
 	}
 	focus = {
@@ -190,12 +237,21 @@ focus_tree = {
 	country_event = opolchenie.13
 	add_stability = -0.3
 	add_war_support = -0.3
+	set_global_flag = ARO_full_free_state
+	add_to_variable = {
+    var = xopo_znamya_kekina_points
+    value = 1
 	}
+	hidden_effect = {
+	country_event = { id = opolchenie.34 days = 2 }
+	}
+	}
+	
 	}
 	
 	focus = {
 		id = OPO_repair_offense_result
-		icon = GFX_focus_generic_low_cost_housing
+		icon = GFX_focus_repair_building_opo
 		cost = 0.20
 		prerequisite = {
 			focus = OPO_krah_pod_kekzilendom
@@ -214,7 +270,7 @@ focus_tree = {
 	focus = {
 		id = OPO_repair_relationship_with_gardernia
 		icon = GFX_repair_relationship_with_gardernia
-		cost = 0.33
+		cost = 0.2
 		prerequisite = {
 			focus = OPO_nezavisivost
 		}
@@ -228,13 +284,18 @@ focus_tree = {
 	}
 	}
 	GAR = { country_event = { id = opolchenie.20 days = 1 } }
+	add_to_variable = {
+    var = xopo_monarchist_points
+    value = 1
 	}
+	}
+	
 	}
 	
 	focus = {
 		id = OPO_president_ukaz
 		icon = GFX_focus_OPO_president_ukaz
-		cost = 0.35
+		cost = 0.33
 		prerequisite = {
 			focus = OPO_destiny_dro
 		}
@@ -267,6 +328,12 @@ focus_tree = {
     modifier = KEK_end_occupation_dro
 	}
 	}
+	
+	add_to_variable = {
+    var = xopo_dpro_points
+    value = 1
+	}
+	
 	}
 	}
 	focus = {
@@ -392,6 +459,11 @@ focus_tree = {
 			}
 	add_ideas = limited_conscription
 	add_war_support = -0.1
+	
+	add_to_variable = {
+    var = xopo_znamya_kekina_points
+    value = 1
+	}
 	}
 	}
 	focus = {
@@ -410,7 +482,7 @@ focus_tree = {
 	}
 	}
 	completion_reward = {
-
+	custom_effect_tooltip = open_desicions_after_opo_focus_tt
 	}
 	}
 	
@@ -441,6 +513,10 @@ focus_tree = {
 	hidden_effect = {
 	set_country_flag = opo_war_with_great_nation_flag
 	}
+	add_to_variable = {
+    var = xopo_monarchist_points
+    value = 1
+	}
 	}
 	}
 	
@@ -457,6 +533,11 @@ focus_tree = {
 		}
 		x = 4
 		y = 7
+	available = {
+	OPO = {
+	has_war_with = KEK
+	}
+	}
 	completion_reward = {
 	custom_effect_tooltip = start_peace_dialoge_with_kek_tt
 	effect_tooltip = {
@@ -464,6 +545,10 @@ focus_tree = {
 	}
 	hidden_effect = {
 	set_country_flag = opo_peace_with_great_nation_flag
+	}
+	add_to_variable = {
+    var = xopo_dpro_points
+    value = 1
 	}
 	}
 	}
@@ -481,18 +566,28 @@ focus_tree = {
 		}
 		x = 6
 		y = 7
+	available = {
+	OPO = {
+	has_war = yes
+	}
+	}
 	completion_reward = {
 	custom_effect_tooltip = we_continiue_solo_war_tt
 	add_timed_idea = {
 				idea = opo_solo_war_idea
 				days = 28
 			}
+			
+		add_to_variable = {
+			var = xopo_utkinists_points
+			value = 1
+		}
 		}
 	}
 
 	focus = {
 		id = OPO_war_status
-		icon = GFX_focus_generic_provoke_border_clashes
+		icon = GFX_focus_OPO_war_status
 		cost = 0.44
 		prerequisite = {
 			focus = OPO_total_war
@@ -626,7 +721,22 @@ focus_tree = {
 	available = {
 	OPO = { exists = yes }
 	ARO = { exists = yes }
+	OPO = { 
+	NOT = { has_war_with = ARO }
 	}
+	}
+	
+	completion_reward = {
+	add_political_power = 50
+	add_ideas = OPO_opolchenie_commonwelth
+	give_market_access = ARO
+	ARO = {
+	add_ideas = OPO_opolchenie_commonwelth
+	give_market_access = OPO
+	}
+	country_event = { id = opolchenie.101 days = 1 }
+	}
+	
 	}
 	focus = {
 		id = OPO_protiv_vseh
@@ -649,11 +759,19 @@ focus_tree = {
 	add_war_support = 0.2
 	army_experience = 50
 	add_ideas = united_opolchenie
+	add_to_variable = {
+			var = xopo_utkinists_points
+			value = 1
+		}
+	add_to_variable = {
+			var = xopo_monarchist_points
+			value = 1
+		}
 	}
 	}
 	focus = {
 		id = OPO_parlament_election
-		icon = GFX_focus_NOR_restore_public_trust_in_the_storting
+		icon = GFX_focus_OPO_parlament_election
 		cost = 0.20
 		prerequisite = {
 			focus = OPO_protiv_vseh
@@ -661,43 +779,90 @@ focus_tree = {
 		}
 		x = 11
 		y = 8
-
+	completion_reward = {
+		custom_effect_tooltip = OPO_election_in_senat_will_be_very_soon_tt
+		custom_effect_tooltip = OPO_new_branch_of_focuses_one_tt
+		hidden_effect = {
+		country_event = { id = opolchenie.33 hours = 5 }
+		activate_mission = OPO_decision_senate_on_elections
+		clr_country_flag = date_not_declared_opo
+		}
+		# mark_focus_tree_layout_dirty = yes
 	}
+	}
+	
+	
+	
 	
 	focus = {
 		id = OPO_start_riots
-		icon = GFX_focus_BRA_utilize_security_law
-		cost = 1.00
-		x = 12
-		y = 10
+		icon = GFX_focus_OPO_the_fire_rises
+		cost = 0.44
+		x = 22
+		y = 6
 	available = {
-			date > 2021.12.1
+		has_completed_focus = OPO_parlament_election
 		}
+	#allow_branch = {
+    #        has_completed_focus = OPO_parlament_election
+    #}
+	completion_reward = {
+	if = {
+		limit = {
+		OPO = {
+		has_idea = OPO_national_riots
+		}
+		}
+	swap_ideas = {
+	remove_idea = OPO_national_riots
+	add_idea = OPO_national_riots_two
+	}
+	}
+	else = {
+	add_ideas = OPO_national_riots_two
+	}
+	}
 	}
 	focus = {
 		id = OPO_old_reform_path
 		icon = GFX_focus_opo_old_band
-		cost = 1.00
+		cost = 0.2
 		prerequisite = {
 			focus = OPO_start_riots
 		}
 		mutually_exclusive = {
 			focus = OPO_new_revolution_path
 		}
-		x = 11
-		y = 11
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = OPO_president_elected_tt	
+				OPO = {
+					has_country_flag = president_election_second_september_end
+				}
+			}
+		}
+		completion_reward = {
+			country_event = { id = opolchenie.116 hours = 2 }
+			custom_effect_tooltip = OPO_will_open_party_decisions_zero_tt
+			custom_effect_tooltip = OPO_will_open_party_decisions_tt
+			custom_effect_tooltip = OPO_will_open_party_decisions_second_tt
+		}
+		x = 20
+		y = 7
 
 	}
 	focus = {
 		id = OPO_old_band
 		icon = GFX_focus_opo_reform_path
-		cost = 1.00
+		cost = 0.2
 		prerequisite = {
 			focus = OPO_old_reform_path
 		}
-		x = 7
-		y = 12
-
+		x = 17
+		y = 8
+		completion_reward = {
+			custom_effect_tooltip = OPO_reform_path_style_tt
+		}
 	}
 	focus = {
 		id = OPO_reduce_party_influence
@@ -706,8 +871,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_old_band
 		}
-		x = 7
-		y = 13
+		x = 17
+		y = 9
 
 	}
 	focus = {
@@ -717,8 +882,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_old_band
 		}
-		x = 5
-		y = 13
+		x = 15
+		y = 9
 
 	}
 	focus = {
@@ -731,8 +896,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_powerup_police
 		}
-		x = 6
-		y = 14
+		x = 16
+		y = 10
 
 	}
 	focus = {
@@ -742,8 +907,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_call_help_others
 		}
-		x = 6
-		y = 15
+		x = 16
+		y = 11
 
 	}
 	focus = {
@@ -753,8 +918,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_old_band
 		}
-		x = 9
-		y = 13
+		x = 19
+		y = 9
 
 	}
 	focus = {
@@ -767,8 +932,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_reshuffle_command
 		}
-		x = 8
-		y = 14
+		x = 18
+		y = 10
 
 	}
 	focus = {
@@ -778,8 +943,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_reform_law
 		}
-		x = 8
-		y = 15
+		x = 18
+		y = 11
 
 	}
 	focus = {
@@ -792,35 +957,58 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_limit_radicals
 		}
-		x = 7
-		y = 16
+		x = 17
+		y = 12
 
 	}
 	focus = {
 		id = OPO_new_revolution_path
 		icon = GFX_focus_new_leader_opo
-		cost = 1.00
+		cost = 0.2
 		prerequisite = {
 			focus = OPO_start_riots
 		}
 		mutually_exclusive = {
 			focus = OPO_old_reform_path
 		}
-		x = 13
-		y = 11
-
+		x = 24
+		y = 7
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = OPO_president_elected_tt	
+				OPO = {
+					has_country_flag = president_election_second_september_end
+				}
+			}
+		}
+		completion_reward = {
+			country_event = { id = opolchenie.116 hours = 2 }
+			custom_effect_tooltip = OPO_will_open_party_decisions_zero_tt
+			custom_effect_tooltip = OPO_will_open_party_decisions_tt
+			custom_effect_tooltip = OPO_will_open_party_decisions_second_tt
+		}
 	}
 	focus = {
 		id = OPO_focus_on_riots
 		icon = GFX_opo_focus_on_riots
-		cost = 1.00
+		cost = 0.2
 		prerequisite = {
 			focus = OPO_old_reform_path
 			focus = OPO_new_revolution_path
 		}
-		x = 12
-		y = 12
-
+		x = 22
+		y = 8
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = OPO_president_elected_tt	
+				OPO = {
+					has_country_flag = president_election_second_september_end
+				}
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = OPO_will_open_decision_stability_gain_tt
+		}
 	}
 	focus = {
 		id = OPO_enter_army_opo
@@ -829,9 +1017,13 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_focus_on_riots
 		}
-		x = 11
-		y = 13
-
+		x = 21
+		y = 9
+		completion_reward = {
+		add_stability = 0.1
+		add_political_power = 15
+		add_command_power = -20
+		}
 	}
 	focus = {
 		id = OPO_enter_army_colony
@@ -840,8 +1032,13 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_focus_on_riots
 		}
-		x = 13
-		y = 13
+		x = 23
+		y = 9
+		completion_reward = {
+		add_stability = 0.05
+		add_political_power = 30
+		add_command_power = -20
+		}
 
 	}
 	focus = {
@@ -854,8 +1051,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_enter_army_opo
 		}
-		x = 12
-		y = 14
+		x = 22
+		y = 10
 
 	}
 	focus = {
@@ -868,8 +1065,8 @@ focus_tree = {
 		mutually_exclusive = {
 			focus = OPO_brutally_suppress
 		}
-		x = 11
-		y = 15
+		x = 21
+		y = 11
 
 	}
 	focus = {
@@ -882,8 +1079,8 @@ focus_tree = {
 		mutually_exclusive = {
 			focus = OPO_try_to_dialog
 		}
-		x = 13
-		y = 15
+		x = 23
+		y = 11
 
 	}
 	focus = {
@@ -894,20 +1091,24 @@ focus_tree = {
 			focus = OPO_try_to_dialog
 			focus = OPO_brutally_suppress
 		}
-		x = 12
-		y = 16
+		x = 22
+		y = 12
 
 	}
+	
+	############## путь геворгяна
 	focus = {
 		id = OPO_new_president
 		icon = GFX_focus_opo_radical_path
-		cost = 1.00
+		cost = 0.2
 		prerequisite = {
 			focus = OPO_new_revolution_path
 		}
-		x = 17
-		y = 12
-
+		x = 27
+		y = 8
+		completion_reward = {
+		custom_effect_tooltip = OPO_violence_path_style_tt
+		}
 	}
 	focus = {
 		id = OPO_high_command
@@ -916,8 +1117,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_new_president
 		}
-		x = 15
-		y = 13
+		x = 25
+		y = 9
 
 	}
 	focus = {
@@ -927,8 +1128,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_new_president
 		}
-		x = 17
-		y = 13
+		x = 27
+		y = 9
 
 	}
 	focus = {
@@ -941,8 +1142,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_new_religion
 		}
-		x = 16
-		y = 14
+		x = 26
+		y = 10
 
 	}
 	focus = {
@@ -952,8 +1153,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_high_purge
 		}
-		x = 16
-		y = 15
+		x = 26
+		y = 11
 
 	}
 	focus = {
@@ -963,8 +1164,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_new_president
 		}
-		x = 19
-		y = 13
+		x = 29
+		y = 9
 
 	}
 	focus = {
@@ -977,8 +1178,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_all_power_pres
 		}
-		x = 18
-		y = 14
+		x = 28
+		y = 10
 
 	}
 	focus = {
@@ -988,8 +1189,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_only_one_nation
 		}
-		x = 18
-		y = 15
+		x = 28
+		y = 11
 
 	}
 	focus = {
@@ -1002,8 +1203,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_gencide_others
 		}
-		x = 17
-		y = 16
+		x = 27
+		y = 12
 
 	}
 	focus = {
@@ -1017,8 +1218,8 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_disarm_rebels
 		}
-		x = 12
-		y = 17
+		x = 22
+		y = 13
 
 	}
 	
@@ -1026,8 +1227,13 @@ focus_tree = {
 		id = OPO_party_congress
 		icon = GFX_focus_party_congress
 		cost = 0.44
+		mutually_exclusive = {
+			focus = OPO_party_congress
+		}
+		prerequisite = {
 
-		x = 23
+		}
+		x = 29
 		y = 0
 	available = {
 			date > 2021.12.1
@@ -1047,7 +1253,7 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_party_congress
 		}
-		x = 22
+		x = 28
 		y = 1
 	completion_reward = {
 	country_event = { id = opolchenie.61 }
@@ -1062,7 +1268,7 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_party_congress
 		}
-		x = 24
+		x = 30
 		y = 1
 	completion_reward = {
 	country_event = { id = opolchenie.62 }
@@ -1078,7 +1284,7 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_discuss_useful
 		}
-		x = 23
+		x = 29
 		y = 2
 
 	}
@@ -1089,7 +1295,7 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_open_senate
 		}
-		x = 23
+		x = 29
 		y = 3
 
 	}
@@ -1100,7 +1306,7 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_new_benefits
 		}
-		x = 22
+		x = 28
 		y = 4
 
 	}
@@ -1111,7 +1317,7 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_visit_village
 		}
-		x = 22
+		x = 28
 		y = 5
 	completion_reward = {
 	country_event = { id = opolchenie.63 }
@@ -1125,7 +1331,7 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_new_benefits
 		}
-		x = 24
+		x = 30
 		y = 4
 	completion_reward = {
 	country_event = { id = opolchenie.65 }
@@ -1140,7 +1346,7 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_check_budget
 		}
-		x = 24
+		x = 30
 		y = 5
 	completion_reward = {
 	country_event = { id = opolchenie.64 }
@@ -1158,7 +1364,7 @@ focus_tree = {
 		prerequisite = {
 			focus = OPO_meeting_with_villagers
 		}
-		x = 23
+		x = 29
 		y = 6
 	
 	completion_reward = {
@@ -1177,7 +1383,9 @@ focus_tree = {
 		}
 		x = 24
 		y = 10
-
+		allow_branch = {
+            has_completed_focus = OPO_hard_times_coming
+    }
 	}
 	
 	focus = {
@@ -1316,6 +1524,315 @@ focus_tree = {
 		x = 27
 		y = 14
 
+	}
+	
+############# внешняя политика сентябрь - октябрь 2021
+########## план 1 фокус начало внешней политики 2 фокус наши нац территории (крайний левый в позиции) 3 фокус (под 2) нац территории дро 
+########## 4 фокус (под 2) нац территории западная даунская область 5 фокус (под 2) нац территории дро 6 фокус (под 2) нац территория абобская область 7 фокус (крайняя левая позиция и центр) саммит в репии
+	
+	focus = {
+		id = OPO_outside_policy
+		icon = GFX_focus_OPO_open_diplomacy
+		cost = 0.2
+		prerequisite = {
+			focus = OPO_vosvrashenie_prezidenta
+			focus = OPO_party_congress
+		}
+		available = {
+		OR = {
+		has_country_flag = OPO_can_execute_extra_focuses_first
+		if = {
+			limit = {
+			ARO = { exists = yes }
+			}
+		OPO = { has_war_with = ARO }
+		}
+		else_if = {
+			limit = {
+			KEK = { exists = yes }
+			}
+		OPO = { has_war_with = KEK }
+		}
+		else = {
+		limit = {
+			ARO = { exists = no }
+			KEK = { exists = no }
+			}
+		
+		}
+		}
+		}
+		x = 21
+		y = 1
+	completion_reward = {
+	add_political_power = 50
+	add_ideas = OPO_comeback_to_the_geopolitics
+	KEK = {
+	add_opinion_modifier = {
+    target = OPO
+    modifier = OPO_leave_from_isolation
+	}
+	}
+	}
+	}
+	
+	focus = {
+		id = OPO_our_national_territory
+		icon = GFX_focus_OPO_our_national_territory
+		cost = 0.35
+		prerequisite = {
+			focus = OPO_outside_policy
+		}
+		x = 25
+		y = 2
+		
+	available = {
+	OPO = { has_capitulated = no }
+	}
+	
+	bypass = {  
+	219 = {
+	is_owned_and_controlled_by = OPO
+	}
+	222 = {
+	is_owned_and_controlled_by = OPO
+	}
+	208 = {
+	is_owned_and_controlled_by = OPO
+	}
+	}
+	
+	completion_reward = {
+	
+	if = {
+		limit = {
+		OPO = {
+		NOT = { is_ally_with = ARO }
+		}
+		}
+		if = {
+			limit = {
+			OPO = {
+				NOT = { controls_state = 219 }
+			}
+			}
+			219 = {
+				add_claim_by = OPO
+			}
+		}
+	}
+	if = {
+		limit = {
+		OPO = {
+				is_ally_with = ARO
+			}
+		date < 2021.9.30
+		}
+	custom_effect_tooltip = OPO_will_be_added_claims_tt
+	}
+	if = {
+		limit = {
+		OPO = {
+		NOT = { is_ally_with = KEK }
+		}
+		}
+		if = {
+			limit = {
+			OPO = {
+				NOT = { controls_state = 222 }
+			}
+			}
+			222 = {
+				add_claim_by = OPO
+			}
+		}
+	}
+	if = {
+		limit = {
+		OPO = {
+		NOT = { is_ally_with = MOH }
+		}
+		}
+	if = {
+			limit = {
+			OPO = {
+				NOT = { controls_state = 208 }
+			}
+			}
+			208 = {
+				add_claim_by = OPO
+			}
+		}
+	}
+	
+	}
+
+	}
+	
+	focus = {
+		id = OPO_dro_national_territory
+		icon = GFX_focus_OPO_dro_national_territory
+		cost = 0.44
+		prerequisite = {
+			focus = OPO_our_national_territory
+		}
+		x = 23
+		y = 3
+	available = {
+	219 = {
+	is_fully_controlled_by = OPO
+	}
+	}
+	completion_reward = {
+	219 = {
+	add_core_of = OPO
+	}
+	}
+	}
+	
+	focus = {
+		id = OPO_morshu_national_territory
+		icon = GFX_focus_OPO_morshu_national_territory
+		cost = 0.44
+		prerequisite = {
+			focus = OPO_our_national_territory
+		}
+		x = 27
+		y = 3
+	available = {
+	208 = {
+	is_fully_controlled_by = OPO
+	}
+	}
+	completion_reward = {
+	208 = {
+	add_core_of = OPO
+	}
+	}
+	}
+	
+	focus = {
+		id = OPO_zdo_national_territory
+		icon = GFX_focus_OPO_zdo_national_territory
+		cost = 0.44
+		prerequisite = {
+			focus = OPO_our_national_territory
+		}
+		x = 25
+		y = 3
+	available = {
+	222 = {
+	is_fully_controlled_by = OPO
+	}
+	}
+	completion_reward = {
+	222 = {
+	add_core_of = OPO
+	}
+	}
+	}
+	
+	focus = {
+		id = OPO_open_diplomacy
+		icon = GFX_focus_OPO_outside_policy
+		cost = 0.35
+		prerequisite = {
+			focus = OPO_outside_policy
+		}
+		x = 19
+		y = 2
+	completion_reward = {
+	custom_effect_tooltip = OPO_OPO_factor_relation_gain_tt
+	}
+	}
+	
+	focus = {
+		id = OPO_trade_diplomacy
+		icon = GFX_goal_unknown
+		cost = 0.35
+		prerequisite = {
+			focus = OPO_open_diplomacy
+		}
+		x = 18
+		y = 3
+
+	}
+	
+	focus = {
+		id = OPO_open_international_industry
+		icon = GFX_focus_OPO_open_international_industry
+		cost = 0.44
+		prerequisite = {
+			focus = OPO_trade_diplomacy
+		}
+		x = 18
+		y = 4
+	completion_reward = {
+	custom_effect_tooltip = OPO_industy_agreement_extra_tt
+	custom_effect_tooltip = OPO_industy_agreement_tt
+	effect_tooltip = {
+	country_event = opolchenie.117
+	custom_effect_tooltip = OPO_if_succesful_tt
+	custom_effect_tooltip = OPO_will_be_next_result_tt
+	add_offsite_building = { type = industrial_complex level = 2 }
+	add_ideas = OPO_investion_in_our_economy_tooltip
+	}
+	}
+
+	}
+	
+	focus = {
+		id = OPO_political_diplomacy
+		icon = GFX_goal_unknown
+		cost = 0.35
+		prerequisite = {
+			focus = OPO_open_diplomacy
+		}
+		x = 21
+		y = 3
+	
+	}
+	
+	focus = {
+		id = OPO_restart_opo_kek_relations
+		icon = GFX_goal_unknown
+		cost = 0.35
+		prerequisite = {
+			focus = OPO_political_diplomacy
+		}
+		x = 20
+		y = 4
+	
+	}
+	
+	focus = {
+		id = OPO_view_to_south
+		icon = GFX_focus_OPO_view_to_south
+		cost = 0.35
+		prerequisite = {
+			focus = OPO_political_diplomacy
+		}
+		x = 22
+		y = 4
+	
+	}
+	
+	focus = {
+		id = OPO_develop_new_states
+		icon = GFX_goal_unknown
+		cost = 0.35
+		prerequisite = {
+			focus = OPO_dro_national_territory
+		}
+		prerequisite = {
+			focus = OPO_morshu_national_territory
+		}
+		prerequisite = {
+			focus = OPO_zdo_national_territory
+		}
+		x = 25
+		y = 4
+	
 	}
 	
 	

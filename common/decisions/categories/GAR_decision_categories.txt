@@ -14,3 +14,18 @@ GAR_create_coalition = {
 		country_exists = GAR
 	}
 }
+
+GAR_global_plans = {
+	
+	icon = GER_weltpolitik
+
+	allowed = {
+		original_tag = GAR
+	}
+
+	visible = {
+		country_exists = GAR
+	}
+	
+	scripted_gui = gar_global_plans_decision_decision_ui
+}

@@ -97,8 +97,17 @@ IZG_hard_walk_zone = {
 	
 	icon = GFX_modifier_hard_walk_zone
 	
+	army_speed_factor_for_controller = -0.8
+	
+	
+}
+
+ARO_danger_zone_kekziland = {
+	enable = { always = yes }
+	
+	icon = GFX_modifier_ARO_emergency
+	
 	army_speed_factor_for_controller = -0.5
-	enemy_army_speed_factor = -0.5
 	
 	
 }

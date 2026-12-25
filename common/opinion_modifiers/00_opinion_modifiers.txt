@@ -1343,4 +1343,57 @@ opinion_modifiers = {
 		value = -20
 		months = 2
 	}
+	OPO_declare_bloody_war = {
+		value = -20
+		months = 3
+	}
+	OPO_leave_from_isolation = {
+		value = -10
+		months = 1
+	}
+	OPO_occupation_of_our_ally = {
+		value = -20
+		months = 3
+	}
+	OPO_end_our_documents = {
+		value = -20
+		months = 1
+	}
+	OPO_they_seslam_terrorists = {
+		value = -80
+	}
+	OPO_seslam_terrorists = {
+		value = -80
+	}
+	SHL_denied_diplomatic_visit = {
+		value = -20
+		months = 2
+	}
+	SHL_trade_domination = {
+		value = 50
+		months = 2
+		trade = yes
+	}
+	GAR_destroy_our_faction = {
+		value = -50
+		months = 4
+		decay = 5
+	}
+	GAR_dislike_our_coalition_wishes = {
+		value = -10
+		months = 1
+	}
+	GAR_dislike_our_coalition_membership = {
+		value = -20
+		months = 1
+	}
+	GAR_betrayed_pivo_faction = {
+		value = -25
+		months = 2
+	}
+	GAR_betrayed_coalition = {
+		value = -50
+		months = 3
+		decay = 10
+	}
 }

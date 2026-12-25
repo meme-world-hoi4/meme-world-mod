@@ -8,9 +8,10 @@ state={
 		owner = IZG
 		controller = IZG
 		add_core_of = IZG
+		add_core_of = KHE
 		
 		victory_points = {
-		
+		8610 10
 		}
 	buildings = {
 			infrastructure = 1

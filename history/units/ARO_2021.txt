@@ -31,6 +31,29 @@ division_template = {
 	}
 	priority = 1
 }
+division_template = {
+	name = "Mehanizirovannaya Brigada"
+	division_names_group = OPO_MEH_01
+						
+	regiments = {
+		mechanized = { x = 0 y = 0 }
+		mechanized = { x = 0 y = 1 }
+		mechanized = { x = 1 y = 0 }
+		mechanized = { x = 1 y = 1 }
+	}
+}
+
+division_template = {
+	name = "Motostrelkovaya Brigada"
+	division_names_group = ARO_MOT_01
+						
+	regiments = {
+		armored_car = { x = 0 y = 0 }
+		armored_car = { x = 0 y = 1 }
+		armored_car = { x = 1 y = 0 }
+		armored_car = { x = 1 y = 1 }
+	}
+}
 
 division_template = {
 	name = "Kolonialniya Divizia"
@@ -47,6 +70,30 @@ division_template = {
 }
 
 units = {
+	division = {
+		#name = "1"
+		division_name = {    # New syntax for compatibility with name lists
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 15593
+		division_template = "Mehanizirovannaya Brigada"
+		start_equipment_factor = 0.6
+		start_experience_factor = 0.3
+
+	}
+	division = {
+		#name = "1"
+		division_name = {    # New syntax for compatibility with name lists
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 15593
+		division_template = "Motostrelkovaya Brigada"
+		start_equipment_factor = 0.35
+		start_experience_factor = 0.2
+
+	}
 	division = {
 		#name = "Strelkovaya Divizia 1"
 		division_name = { 
@@ -67,17 +114,6 @@ units = {
 		location = 15593
 		division_template = "Strelkovaya Divizia"
 		start_equipment_factor = 0.85
-		start_experience_factor = 0.15
-	}
-		division = {
-		#name = "Strelkovaya Divizia 3"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 3
-		}
-		location = 21566
-		division_template = "Strelkovaya Divizia"
-		start_equipment_factor = 0.8
 		start_experience_factor = 0.15
 	}
 		division = {

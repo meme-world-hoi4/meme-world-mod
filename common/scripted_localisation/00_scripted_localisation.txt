@@ -16,6 +16,7 @@ defined_text = { # Country
 			original_tag = OPO
 			date < 2021.09.17
 			NOT = { has_country_flag = enver_regime_has_established }
+			NOT = { has_country_flag = date_not_declared_opo }
 		}
 		localization_key = next_elections_in_opo_senate_sixteen_september
 	}
@@ -25,6 +26,7 @@ defined_text = { # Country
 			date > 2021.09.17
 			date < 2021.10.17
 			NOT = { has_country_flag = enver_regime_has_established }
+			NOT = { has_country_flag = date_not_declared_opo }
 		}
 		localization_key = next_elections_in_opo_senate_sixteen_october
 	}
@@ -33,8 +35,16 @@ defined_text = { # Country
 		original_tag = OPO
 		has_country_flag = enver_regime_has_established
 		date < 2021.10.01
+		NOT = { has_country_flag = date_not_declared_opo }
 		}
 		localization_key = next_elections_in_enver_opo_senate_first_october
+	}
+	text = {
+		trigger = {
+		original_tag = OPO
+		has_country_flag = date_not_declared_opo
+		}
+		localization_key = next_elections_not_declared
 	}
 	text = {
 		localization_key = next_elections_not_declared
@@ -148,5 +158,343 @@ defined_text = { # Country
 		localization_key = opo_senate_unionist_name_enver_election
 	}
 }
+
+################# грид
+
+defined_text = { # Country
+	name = script_opo_senate_result
+	text = {
+		trigger = {
+			original_tag = OPO
+			NOT = { has_country_flag = enver_regime_has_established }
+			has_country_flag = opo_first_election_passed
+			has_country_flag = opo_senate_result_one_win_communists
+		}
+		localization_key = opo_senate_first_elections_communists_result
+	}
+	text = {
+		trigger = {
+			original_tag = OPO
+			NOT = { has_country_flag = enver_regime_has_established }
+			has_country_flag = opo_first_election_passed
+			has_country_flag = opo_senate_result_one_win_fascist
+		}
+		localization_key = opo_senate_first_elections_fascists_result
+	}
+	text = {
+		trigger = {
+			original_tag = OPO
+			NOT = { has_country_flag = enver_regime_has_established }
+			has_country_flag = opo_first_election_passed
+			has_country_flag = opo_senate_result_one_win_democrats
+		}
+		localization_key = opo_senate_first_elections_democrats_result
+	}
+	text = {
+		trigger = {
+			original_tag = OPO
+			NOT = { has_country_flag = enver_regime_has_established }
+			has_country_flag = opo_first_election_passed
+			has_country_flag = opo_senate_result_one_win_monarchists
+		}
+		localization_key = opo_senate_first_elections_monarchists_result
+	}
+	text = {
+		trigger = {
+			original_tag = OPO
+			NOT = { has_country_flag = enver_regime_has_established }
+			has_country_flag = opo_first_election_passed
+			NOT = { has_country_flag = opo_senate_result_one_win_fascist }
+			NOT = { has_country_flag = opo_senate_result_one_win_communists }
+			NOT = { has_country_flag = opo_senate_result_one_win_democrats }
+			NOT = { has_country_flag = opo_senate_result_one_win_monarchists }
+			has_country_flag = opo_senate_result_one_draw
+		}
+		localization_key = opo_senate_first_elections_draw_result
+	}
+	text = {
+		trigger = {
+			original_tag = OPO
+			NOT = { has_country_flag = enver_regime_has_established }
+			NOT = { has_country_flag = date_not_declared_opo }
+			NOT = { has_country_flag = opo_first_election_passed }
+			NOT = { has_country_flag = opo_senate_result_one_win_communists }
+		}
+		localization_key = opo_senate_result_pre_elections
+	}
+	text = {
+		localization_key = opo_senate_result_pre_elections
+	}
+}
+
+####################### динамический вариант ответа
+defined_text = { # Country
+	name = opo_dynamic_variant_speech_emperor
+	text = {
+		trigger = {
+			original_tag = OPO
+			has_country_leader = {
+			character = OPO_Otto_Kerk
+			ruling_only = yes
+			}
+		}
+		localization_key = opo_dynamic_variant_otto_kerk
+	}
+	text = {
+		trigger = {
+			original_tag = OPO
+			has_country_leader = {
+			character = OPO_Emperor_Kekron
+			ruling_only = yes
+			}
+		}
+		localization_key = opo_dynamic_variant_kekron
+	}
+	text = {
+		trigger = {
+			original_tag = OPO
+			has_country_leader = {
+			character = OPO_Edward_Kekinesky
+			ruling_only = yes
+			}
+		}
+		localization_key = opo_dynamic_variant_kekinesky
+	}
+}
+
+####################### вариант ответа на запрос техники
+defined_text = {
+	name = opo_dynamic_variant_equipment
+	text = {
+		trigger = {
+			OR = {
+				has_equipment = {
+				infantry_equipment_0 > 250
+				}
+				has_equipment = {
+				infantry_equipment_1 > 250
+				}
+			}
+			has_equipment = {
+			mechanized_equipment_1 > 30
+			}
+			has_equipment = {
+			gw_armored_car_equipment > 30
+			}
+		}
+		localization_key = opo_dynamic_variant_has_equipment
+	}
+	text = {
+		trigger = {
+			OR = {
+				OR = {
+					has_equipment = {
+					infantry_equipment_0 < 250
+					}
+					has_equipment = {
+					infantry_equipment_1 < 250
+					}
+				}
+			has_equipment = {
+			mechanized_equipment_1 < 30
+			}
+			has_equipment = {
+			gw_armored_car_equipment < 30
+			}
+			}
+		}
+		localization_key = opo_dynamic_variant_has_not_equipment
+	}
+}
+
+####################### динамический вариант ответа ответ
+defined_text = {
+	name = opo_dynamic_variant_from_aliance
+	text = {
+		trigger = {
+			FROM = {
+			original_tag = EVD
+			}
+		}
+		localization_key = opo_dynamic_variant_from_ak
+	}
+	text = {
+		trigger = {
+			FROM = {
+			original_tag = JJK
+			}
+		}
+		localization_key = opo_dynamic_variant_from_pivo
+	}
+	text = {
+		trigger = {
+			FROM = {
+			original_tag = FAL
+			}
+		}
+		localization_key = opo_dynamic_variant_from_ssrmm
+	}
+}
+
+####################### динамический вариант возрождение альянса гардернии
+defined_text = {
+	name = dynamic_variant_gardernian_faction
+	text = {
+		trigger = {
+			GAR = {
+			has_country_flag = GAR_develop_own_faction
+			}
+		}
+		localization_key = gar_develop_own_faction_dynamic
+	}
+	text = {
+		trigger = {
+			GAR = {
+			has_country_flag = GAR_way_integration_with_ssrmm
+			}
+		}
+		localization_key = gar_ssrmm_way_dynamic
+	}
+	text = {
+		localization_key = gar_develop_own_faction_dynamic
+	}
+}
+
+####################### динамический вариант война с пивом
+defined_text = {
+	name = dynamic_variant_war_with_jjk
+	text = {
+		trigger = {
+		OR = {
+			JJK = {
+			is_faction_leader = yes
+			}
+			BAL = {
+			is_faction_leader = yes
+			}
+		}
+		}
+		localization_key = scripted_variant_war_with_pivo
+	}
+	text = {
+		localization_key = scripted_variant_war_with_jjk
+	}
+}
+
+####################### динамический вариант в ивенте договоренности с бульба
+defined_text = {
+	name = dynamic_variant_bst_deal
+	text = {
+		trigger = {
+		BST = {
+		has_country_flag = GAR_agree_with_our_cores
+		}
+		}
+		localization_key = scripted_variant_bst_positive_deal
+	}
+	text = {
+		localization_key = scripted_variant_bst_neutral_deal
+	}
+}
+
+################## динамическое изменение иконки сесвара
+defined_text = {
+	name = get_gfx_decision_threat_effect
+	text = {
+		trigger = {
+		check_variable = {
+			var = current_opo_progressbar_threat
+			value = 7
+			compare = greater_than_or_equals
+		}
+		}
+		localization_key = GFX_decision_threat_effect
+	}
+	text = {
+		localization_key = GFX_decision_threat_effect_nothing
+	}
+}
+defined_text = {
+	name = get_gfx_decision_submission_effect
+	text = {
+		trigger = {
+		check_variable = {
+			var = current_opo_progressbar_submission
+			value = 7
+			compare = greater_than_or_equals
+		}
+		}
+		localization_key = GFX_decision_submission_effect
+	}
+	text = {
+		localization_key = GFX_decision_threat_effect_nothing
+	}
+}
+
+###################### динамический вариант выбора партии лидеру ополчения первый
+defined_text = {
+	name = opo_dynamic_variant_leader_party
+	text = {
+		trigger = {
+		has_country_leader = {
+			character = OPO_Emperor_Kekron
+			ruling_only = yes
+		}
+		}
+		localization_key = opo_dynamic_variant_leader_party_monarchists
+	}
+	text = {
+		trigger = {
+		has_country_leader = {
+			character = OPO_Edward_Kekinesky
+			ruling_only = yes
+		}
+		}
+		localization_key = opo_dynamic_variant_leader_party_utkinists
+	}
+	text = {
+		trigger = {
+		has_country_leader = {
+			character = OPO_Otto_Kerk
+			ruling_only = yes
+		}
+		}
+		localization_key = opo_dynamic_variant_leader_party_dpro
+	}
+}
+
+###################### динамический вариант выбора партии лидеру ополчения второй
+defined_text = {
+	name = opo_dynamic_variant_leader_party_second
+	text = {
+		trigger = {
+		has_country_leader = {
+			character = OPO_Emperor_Kekron
+			ruling_only = yes
+		}
+		}
+		localization_key = opo_dynamic_variant_leader_party_communists_second
+	}
+	text = {
+		trigger = {
+		has_country_leader = {
+			character = OPO_Edward_Kekinesky
+			ruling_only = yes
+		}
+		}
+		localization_key = opo_dynamic_variant_leader_party_monarchists_second
+	}
+	text = {
+		trigger = {
+		has_country_leader = {
+			character = OPO_Otto_Kerk
+			ruling_only = yes
+		}
+		}
+		localization_key = opo_dynamic_variant_leader_party_monarchists_second_otto
+	}
+}
+
+
 
 

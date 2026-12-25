@@ -1,0 +1,46 @@
+
+2021.1.1 = {
+
+set_research_slots = 2
+
+set_technology = {
+	infantry_weapons = 1
+	support_weapons = 1
+	tech_trucks = 1
+	basic_train = 1
+}
+
+set_politics = {
+	ruling_party = neutrality
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 100
+}
+
+add_ideas = closed_economy
+add_ideas = small_education
+add_ideas = lack_of_health_care
+add_ideas = based_political_power
+add_ideas = no_party
+add_ideas = capitalism_economy_type
+add_ideas = paid_medicine
+add_ideas = theo
+add_ideas = parlament_republic
+add_ideas = default_training
+add_ideas = limited_conscription
+add_ideas = default_control_army_laws
+
+create_country_leader = {
+    name = "Unknown Leader"
+    desc = ""
+    picture = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds"
+   expire = "2023.1.1"
+    ideology = oligarchism 
+    traits = {
+        #
+    }
+}
+}

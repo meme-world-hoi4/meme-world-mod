@@ -11,8 +11,7 @@ state={
 		}
 buildings = {
 			infrastructure = 3
-			arms_factory = 1
-			industrial_complex = 2
+			industrial_complex = 1
 			20051 = {
 			naval_base = 2
 			}
@@ -27,9 +26,9 @@ buildings = {
 	}
 resources={
 		rubber = 18
-		steel = 24
+		steel = 20
 	}
-	manpower=529200
+	manpower=389200
 	buildings_max_level_factor=1.000
 	state_category=town
 	local_supplies=0.000

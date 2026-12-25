@@ -244,6 +244,20 @@ focus_tree = {
 		y = 2
 		completion_reward = {
 		custom_effect_tooltip = communism_grows_tt
+		hidden_effect = {
+		set_division_template_lock = {
+			division_template = "Strelkovaya Diviziya"
+			is_locked = no
+		}
+		set_division_template_lock = {
+			division_template = "Maloe Voennoe Formirovanie"
+			is_locked = no
+		}
+		set_division_template_lock = {
+			division_template = "Motostrelkovaya Diviziya"
+			is_locked = no
+		}
+		}
 		}
 	}
 	focus = {
@@ -445,6 +459,20 @@ focus_tree = {
 		y = 2
 		completion_reward = {
 		custom_effect_tooltip = liberals_grows_tt
+		hidden_effect = {
+		set_division_template_lock = {
+			division_template = "Strelkovaya Diviziya"
+			is_locked = no
+		}
+		set_division_template_lock = {
+			division_template = "Maloe Voennoe Formirovanie"
+			is_locked = no
+		}
+		set_division_template_lock = {
+			division_template = "Motostrelkovaya Diviziya"
+			is_locked = no
+		}
+		}
 		}
 	}
 	focus = {
@@ -807,6 +835,20 @@ focus_tree = {
 		y = 2
 		completion_reward = {
 		custom_effect_tooltip = personal_power_grows_tt
+		hidden_effect = {
+		set_division_template_lock = {
+			division_template = "Strelkovaya Diviziya"
+			is_locked = no
+		}
+		set_division_template_lock = {
+			division_template = "Maloe Voennoe Formirovanie"
+			is_locked = no
+		}
+		set_division_template_lock = {
+			division_template = "Motostrelkovaya Diviziya"
+			is_locked = no
+		}
+		}
 		}
 	}
 	focus = {

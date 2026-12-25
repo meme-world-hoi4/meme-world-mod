@@ -2,8 +2,25 @@ state={
 	id=359
 	name="STATE_359"
 	provinces={
-		6904 17885 17948 
+		1542 2498 4726 19596 19606 19643 19761 21712 21713 
 	}
-	manpower = 10000
-	state_category = rural
+	history={
+		owner = OBE
+		controller = OBE
+		add_core_of = OBE
+		add_core_of = PAR
+
+	victory_points = {
+
+		}
+
+	buildings = {
+			infrastructure = 1
+			industrial_complex = 1
+	}
+	}
+	manpower=387900
+	buildings_max_level_factor=1.000
+	state_category=town
+	local_supplies=0.000
 }

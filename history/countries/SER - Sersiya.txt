@@ -7,6 +7,13 @@ oob = "SER_2021"
 
 set_research_slots = 2
 
+set_technology = {
+	infantry_weapons = 1
+	support_weapons = 1
+	tech_trucks = 1
+	basic_train = 1
+}
+
 set_politics = {
 	ruling_party = democratic
 	election_frequency = 48
@@ -40,4 +47,5 @@ add_ideas = lack_of_control_army_laws
 #    }
 #}
 recruit_character = SER_Sersislav_Sersolev
+set_convoys = 30
 }

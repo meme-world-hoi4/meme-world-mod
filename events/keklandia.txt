@@ -265,5 +265,318 @@ country_event = {
 				on_cancel = keklandia.668
 			}
 		}
+		if = {
+			limit = {
+			OPO = {
+			has_country_flag = OPO_used_emergency_in_kekziland
+			}
+			}
+		 	remove_dynamic_modifier = { modifier = ARO_danger_zone_kekziland }
+		}
+}
+}
+
+
+
+
+
+
+country_event = {
+	id = keklandia.100
+	title = keklandia.100.t
+	desc = keklandia.100.d
+	picture = GFX_report_event_generic_parliament
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = keklandia.100.a
+		hidden_effect = {
+		
+			delete_unit_template_and_units = {
+				division_template = "Strelkovaya Diviziya"
+				disband = yes
+			}
+			
+			
+			start_civil_war = {
+				ideology = fascism
+				size = 0.5
+				capital = 223
+				states = {
+				223 238 246 307
+				}
+				keep_unit_leaders = {
+				2
+				}
+				set_country_flag = KEK_nationalist_revolution_started
+				set_cosmetic_tag = KEK_national_soviet
+				load_oob = KNS_2021
+				set_popularities = {
+				neutrality = 35
+				fascism = 55
+				communism = 10
+				}
+			delete_unit_template_and_units = {
+				division_template = "Maloe Voennoe Formirovanie"
+				disband = yes
+			}
+			delete_unit_template_and_units = {
+				division_template = "Kolonialniya Diviziya"
+				disband = no
+			}
+			add_ideas = KEK_civil_war
+			223 = {
+			add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			}
+			
+			
+			
+			KEK = {
+			set_popularities = {
+				neutrality = 30
+				fascism = 5
+				communism = 25
+				democratic = 40
+			}
+			}
+			
+			KEK = {
+			diplomatic_relation = {
+				country = ARO
+				relation = guarantee
+				active = no
+			}
+			}
+			
+			KEK = {
+			load_oob = KEK_civil_war_2021
+			}
+			
+			KEK = { set_cosmetic_tag = KEK_legit_government }
+			
+			KEK = {
+			add_ideas = KEK_civil_war
+			}
+		
+		KNS = {		
+		change_tag_from = KEK
+		}
+			
+		}
+}
+
+
+	option = {
+		name = keklandia.100.b
+		hidden_effect = {
+		
+			delete_unit_template_and_units = {
+				division_template = "Strelkovaya Diviziya"
+				disband = yes
+			}
+			
+			
+			start_civil_war = {
+				ideology = fascism
+				size = 0.5
+				capital = 223
+				states = {
+				223 238 246 307
+				}
+				keep_unit_leaders = {
+				2
+				}
+				set_country_flag = KEK_nationalist_revolution_started
+				set_cosmetic_tag = KEK_national_soviet
+				load_oob = KNS_2021
+				set_popularities = {
+				neutrality = 35
+				fascism = 55
+				communism = 10
+				}
+			add_ideas = KEK_civil_war
+			delete_unit_template_and_units = {
+				division_template = "Maloe Voennoe Formirovanie"
+				disband = yes
+			}
+			delete_unit_template_and_units = {
+				division_template = "Kolonialniya Diviziya"
+				disband = no
+			}
+			
+			223 = {
+			add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			}
+			
+			KEK = {
+			set_popularities = {
+				neutrality = 30
+				fascism = 5
+				communism = 25
+				democratic = 40
+			}
+			}
+			
+			KEK = {
+			diplomatic_relation = {
+				country = ARO
+				relation = guarantee
+				active = no
+			}
+			}
+			
+			KEK = {
+			load_oob = KEK_civil_war_2021
+			}
+			
+			KEK = { set_cosmetic_tag = KEK_legit_government }
+			
+			KEK = {
+			add_ideas = KEK_civil_war
+			}
+			
+		}
+	}
+}
+
+country_event = {
+	id = keklandia.101
+	title = keklandia.101.t
+	desc = keklandia.101.d
+	picture = GFX_report_event_generic_parliament
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = keklandia.101.a
+		ZEK = {
+		add_state_core = 240
+		}
+		ZEK = {
+		transfer_state = 240
+		}
+}
+}
+
+country_event = {
+	id = keklandia.102
+	title = keklandia.102.t
+	desc = keklandia.102.d
+	picture = GFX_report_event_generic_parliament
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = keklandia.102.a
+		KCA = {
+		transfer_state = 282
+		}
+		KCA = {
+		transfer_state = 304
+		}
+		KCA = {
+		transfer_state = 315
+		}
+		KCA = {
+		transfer_state = 294
+		}
+		KCA = {
+		transfer_state = 607
+		}
+		KCA = {
+		transfer_state = 407
+		}
+		KCA = {
+		transfer_state = 142
+		}
+		KCA = {
+		transfer_state = 71
+		}
+		KEK = {
+		delete_unit_template_and_units = {
+				division_template = "Kolonialniya Diviziya"
+				disband = no
+			}
+		}
+}
+}
+
+country_event = {
+	id = keklandia.103
+	title = keklandia.103.t
+	desc = keklandia.103.d
+	picture = GFX_report_event_generic_parliament
+	
+	is_triggered_only = yes
+	
+	option = {
+	name = keklandia.103.a
+	KRN = {
+	transfer_state = 523
+	declare_war_on = {
+    target = IZG
+    type = independence_wargoal
+	}
+	load_oob = KRN_civil_war_2021
+	}
+	KHE = {
+	transfer_state = 520
+	declare_war_on = {
+    target = IZG
+    type = independence_wargoal
+	}
+	load_oob = KHE_civil_war_2021
+	}
+	KET = {
+	transfer_state = 516
+	declare_war_on = {
+    target = IZG
+    type = independence_wargoal
+	}
+	load_oob = KET_civil_war_2021
+	}
+	MIN = {
+	transfer_state = 519
+	declare_war_on = {
+    target = IZG
+    type = independence_wargoal
+	}
+	load_oob = MIN_civil_war_2021
+	}
+	IZG = {
+	set_province_controller = 15669
+	set_province_controller = 15610
+	set_province_controller = 6364	
+	set_province_controller = 15622
+	set_province_controller = 15686
+	set_province_controller = 15568
+	set_province_controller = 1964
+	set_province_controller = 15594
+	set_province_controller = 15603
+	set_province_controller = 15558
+	set_province_controller = 3873
+	set_province_controller = 15808
+	set_province_controller = 15740
+	set_province_controller = 15794
+	set_province_controller = 15861
+	set_province_controller = 15906
+	delete_unit = {}
+	load_oob = IZG_civil_war_2021
+	}
+	news_event = { hours = 12 id = news.12 }
+	set_global_flag = izgoi_has_divided_by_minor_nations
 }
 }

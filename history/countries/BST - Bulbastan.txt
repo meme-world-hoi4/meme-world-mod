@@ -1,5 +1,5 @@
 capital = 323
-set_capital = 9333
+set_capital = 1678
 
 oob = "BST_2021"
 set_naval_oob = "BST_2021_naval_mtg"
@@ -25,7 +25,6 @@ if = {
 		basic_depth_charges = 1
 		basic_cruiser_armor_scheme = 1
 		mtg_transport = 1
-		basic_dp_light_battery = 1
 	}
 }
 
@@ -41,6 +40,20 @@ if = {
 	}
 }
 
+set_technology = {
+	infantry_weapons = 1
+	basic_machine_tools = 1
+	support_weapons = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	fuel_silos = 1
+	armored_car1 = 1
+	tech_support = 1
+	basic_train = 1
+	gw_artillery = 1
+	electronic_mechanical_engineering = 1
+}
+
 set_research_slots = 2
 
 set_politics = {
@@ -51,8 +64,9 @@ set_politics = {
 }
 
 set_popularities = {
-	democratic = 20 
-	neutrality = 70
+	democratic = 20
+	fascism = 25
+	neutrality = 45
 	communism = 10
 }
 
@@ -76,7 +90,12 @@ give_market_access = MOH
 give_market_access = KIR
 give_market_access = REZ
 give_market_access = PAR
-give_market_access = EVD
+
+set_truce = {
+    target = OMH
+    days = 15
+}
+
 
 create_equipment_variant = {
 		name = "Destroyer Type A"
@@ -113,5 +132,5 @@ create_equipment_variant = {
 		}
 		obsolete = yes
 	}
-	set_convoys = 300
+	set_convoys = 40
 }

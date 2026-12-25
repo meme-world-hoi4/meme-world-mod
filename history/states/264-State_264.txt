@@ -2,8 +2,22 @@ state={
 	id=264
 	name="STATE_264"
 	provinces={
-		16301 
+		256 1166 1300 16301 
 	}
-	manpower = 10000
-	state_category = rural
+	history = {
+		owner = VLK
+		controller = VLK
+		add_core_of = VLK
+		
+		victory_points = {
+		}
+	buildings = {
+			infrastructure = 3
+			industrial_complex = 1
+		}
+	}
+	manpower=10000
+	buildings_max_level_factor=1.000
+	state_category=rural
+	local_supplies=0.000
 }

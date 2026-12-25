@@ -51,12 +51,47 @@ if = {
 	}
 }
 
+set_technology = {
+	infantry_weapons = 1
+	basic_machine_tools = 1
+	fuel_silos = 1
+	fuel_refining = 1
+	construction1 = 1
+	armored_car1 = 1
+	support_weapons = 1
+	infantry_weapons2 = 1
+	mechanised_infantry = 1
+	infantry_weapons1 = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	marines = 1
+	paratroopers = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_military_police = 1
+	basic_train = 1
+	gw_artillery = 1
+	radio = 1
+	electronic_mechanical_engineering = 1
+	gwtank_chassis = 1
+	bba_early_transport_plane = 1
+	iw_small_airframe = 1
+	aa_lmg = 1
+	engines_1 = 1
+	interwar_antiair = 1
+	basic_light_tank_chassis = 1
+	iw_small_airframe = 1
+	iw_medium_airframe = 1
+	iw_large_airframe = 1
+	early_bombs = 1
+}
+
 create_faction = PIVO
 add_to_faction = JJK
 add_to_faction = BAL
 add_to_faction = KIR
 add_to_faction = ORD
-add_to_faction = PAR
 add_to_faction = SHL
 add_to_faction = JJG
 
@@ -208,4 +243,8 @@ give_market_access = BAL
 give_market_access = KIR
 give_market_access = KEZ
 give_market_access = PAR
+
+country_event = { id = gardernia.33 hours = 72 }
+
+
 }

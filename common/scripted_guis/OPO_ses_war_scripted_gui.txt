@@ -1,0 +1,37 @@
+scripted_gui = {
+
+	opo_ses_war_decision_decision_ui = {
+		context_type = decision_category
+		window_name = "opo_ses_war_decision_ui_window"
+		
+	properties = {
+			status_text_submission = {
+			frame = current_opo_ses_submission_header
+			}
+			status_text_threat = {
+			frame = current_opo_ses_threat_header
+			}
+			opo_progressbar_submission = {
+			frame = current_opo_progressbar_submission
+			}
+			opo_progressbar_threat = {
+			frame = current_opo_progressbar_threat
+			}
+			ses_event_picture = {
+			frame = current_opo_ses_event_status
+			}
+			threat_effect = {
+			image = "[get_gfx_decision_threat_effect]"
+			x = 346
+			y = 20
+			}
+			submission_effect = {
+			image = "[get_gfx_decision_submission_effect]"
+			x = 226
+			y = 20
+			}
+		}
+	}
+	
+}
+

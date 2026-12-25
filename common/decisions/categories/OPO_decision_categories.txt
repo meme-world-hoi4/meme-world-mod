@@ -31,3 +31,14 @@ OPO_trade_weapon_others = {
 
 	priority = 50
 }
+
+OPO_ses_desicions = {
+	icon = generic_arms_trade
+	allowed = {
+		original_tag = OPO
+		has_country_flag = OPO_ses_war_start
+	}
+	scripted_gui = opo_ses_war_decision_decision_ui
+
+	priority = 55
+}

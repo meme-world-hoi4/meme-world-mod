@@ -2,8 +2,10 @@ state={
 	id=372
 	name="STATE_372"
 	provinces={
-		895 5145 18012 18036 18078 18087 18118 18125 
+		895 5145 6904 6960 17885 17918 17948 18012 18036 18078 18087 18118 18125 
 	}
-	manpower = 10000
-	state_category = rural
+	manpower=10000
+	buildings_max_level_factor=1.000
+	state_category=rural
+	local_supplies=0.000
 }

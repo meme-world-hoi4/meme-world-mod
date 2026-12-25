@@ -10,6 +10,7 @@ history={
 		add_core_of = IZG
 		
 		victory_points = {
+		15660 5
 		}
 	buildings = {
 			infrastructure = 1

@@ -1,0 +1,33 @@
+spriteTypes = {
+ spriteType = { name = "GFX_Portrait_SMK_kes" texturefile = "gfx/leaders/SMK/kes.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_kes2" texturefile = "gfx/leaders/SMK/kes2.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_ren" texturefile = "gfx/leaders/SMK/ren.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_ren2" texturefile = "gfx/leaders/SMK/ren2.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_kor" texturefile = "gfx/leaders/SMK/kor.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_loc" texturefile = "gfx/leaders/SMK/loc.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_loc2" texturefile = "gfx/leaders/SMK/loc2.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_sey" texturefile = "gfx/leaders/SMK/sey.dds" }
+ spriteType = { name = "GFX_idea_SMK_sey" texturefile = "gfx/interface/ideas/SMK/sey.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_sey2" texturefile = "gfx/leaders/SMK/sey2.dds" }
+ spriteType = { name = "GFX_idea_SMK_sey2" texturefile = "gfx/interface/ideas/SMK/sey2.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_tra" texturefile = "gfx/leaders/SMK/tra.dds" }
+ spriteType = { name = "GFX_idea_SMK_tra" texturefile = "gfx/interface/ideas/SMK/tra.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_tra2" texturefile = "gfx/leaders/SMK/tra2.dds" }
+ spriteType = { name = "GFX_idea_SMK_tra2" texturefile = "gfx/interface/ideas/SMK/tra2.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_blo" texturefile = "gfx/leaders/SMK/blo.dds" }
+ spriteType = { name = "GFX_idea_SMK_blo" texturefile = "gfx/interface/ideas/SMK/blo.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_blo2" texturefile = "gfx/leaders/SMK/blo2.dds" }
+ spriteType = { name = "GFX_idea_SMK_blo2" texturefile = "gfx/interface/ideas/SMK/blo2.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_gro" texturefile = "gfx/leaders/SMK/gro.dds" }
+ spriteType = { name = "GFX_idea_SMK_gro" texturefile = "gfx/interface/ideas/SMK/gro.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_mel" texturefile = "gfx/leaders/SMK/mel.dds" }
+ spriteType = { name = "GFX_idea_SMK_mel" texturefile = "gfx/interface/ideas/SMK/mel.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_kal" texturefile = "gfx/leaders/SMK/kal.dds" }
+ spriteType = { name = "GFX_idea_SMK_kal" texturefile = "gfx/interface/ideas/SMK/kal.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_vor" texturefile = "gfx/leaders/SMK/vor.dds" }
+ spriteType = { name = "GFX_idea_SMK_vor" texturefile = "gfx/interface/ideas/SMK/vor.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_lys" texturefile = "gfx/leaders/SMK/lys.dds" }
+ spriteType = { name = "GFX_idea_SMK_lys" texturefile = "gfx/interface/ideas/SMK/lys.dds" }
+ spriteType = { name = "GFX_Portrait_SMK_esk" texturefile = "gfx/leaders/SMK/esk.dds" }
+ spriteType = { name = "GFX_idea_SMK_esk" texturefile = "gfx/interface/ideas/SMK/esk.dds" }
+}

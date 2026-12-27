@@ -1,0 +1,16 @@
+ideas = {
+ country = {
+  GAR_operation_in_opolchenie = {
+   picture = generic_reserve_divisions
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { planning_speed = 0.10 army_org_factor = 0.03 }
+  }
+  democratic_end_focus = {
+   picture = democ
+   allowed = { always = no }
+   removal_cost = -1
+   modifier = { stability_weekly = 0.05 offensive_war_stability_factor = 0.25 }
+  }
+ }
+}

@@ -23,7 +23,7 @@ country_event = {
 	id = arepublicopolchenia.2
 	title = arepublicopolchenia.2.t
 	desc = arepublicopolchenia.2.d
-	picture = GFXreport_event_generic_military_parade
+	picture = GFX_report_event_generic_military_parade
 	
 	is_triggered_only = yes
 	
@@ -248,7 +248,7 @@ country_event = {
 	25 = {
 	OPO = {
 	add_timed_idea = {
-	idea = aro_godness_win_buff_for_end
+	idea = aro_ai_godness_win_buff_for_end
 	days = 10
 	}
 	# country_event = { id = arepublicopolchenia.11 days = 3 }
@@ -261,6 +261,7 @@ country_event = {
 
 country_event = {
 	id = arepublicopolchenia.15
+	trigger = { OPO = { NOT = { has_completed_focus = OPO_party_congress } } }
 	title = arepublicopolchenia.15.t
 	desc = arepublicopolchenia.15.d
 	picture = GFX_report_event_generic_riot

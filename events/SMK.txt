@@ -1,0 +1,554 @@
+add_namespace = smk
+country_event = {
+	id = smk.1
+	title = smk.1.t
+	desc = smk.1.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.1.option_a
+		trigger = {
+			has_idea = SMK_access
+		}
+		ai_chance = { factor = 4 }
+		SMK_open = yes add_political_power = -20
+	}
+	option = {
+		name = smk.1.option_b
+		ai_chance = { factor = 1 }
+		add_stability = -0.02 add_political_power = 40
+	}
+}
+country_event = {
+	id = smk.2
+	title = smk.2.t
+	desc = smk.2.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	immediate = {
+		set_country_flag = SMK_sealed
+	}
+	option = {
+		name = smk.2.option_a
+		trigger = {
+			SMK_voice = yes has_idea = SMK_assembly
+		}
+		ai_chance = { factor = 5 }
+		country_event = { id = smk.3 }
+	}
+	option = {
+		name = smk.2.option_b
+		trigger = {
+			has_war = no
+		}
+		ai_chance = { factor = 2 }
+		country_event = { id = smk.4 }
+	}
+	option = {
+		name = smk.2.option_c
+		ai_chance = { factor = 3 }
+		country_event = { id = smk.5 } add_ideas = monoparty
+	}
+}
+country_event = {
+	id = smk.3
+	title = smk.3.t
+	desc = smk.3.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.3.option_a
+		trigger = {
+			SMK_voice_loc = yes
+		}
+		ai_chance = { factor = 3 }
+		SMK_choose_loc = yes add_stability = 0.05 news_event = { id = smknews.6 hours = 6 }
+	}
+	option = {
+		name = smk.3.option_b
+		trigger = {
+			SMK_voice_ren = yes
+		}
+		ai_chance = { factor = 3 }
+		SMK_choose_ren = yes add_stability = 0.05 news_event = { id = smknews.6 hours = 6 }
+	}
+	option = {
+		name = smk.3.option_c
+		trigger = {
+			SMK_voice_blo = yes
+		}
+		ai_chance = { factor = 3 }
+		SMK_choose_blo = yes add_stability = 0.05 news_event = { id = smknews.6 hours = 6 }
+	}
+	option = {
+		name = smk.3.option_d
+		trigger = {
+			SMK_voice_tra = yes
+		}
+		ai_chance = { factor = 3 }
+		SMK_choose_tra = yes add_stability = 0.05 news_event = { id = smknews.6 hours = 6 }
+	}
+	option = {
+		name = smk.3.option_e
+		trigger = {
+			NOT = { SMK_voice = yes }
+		}
+		ai_chance = { factor = 1 }
+		SMK_choose_sey = yes
+	}
+}
+country_event = {
+	id = smk.4
+	title = smk.4.t
+	desc = smk.4.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.4.option_a
+		ai_chance = { factor = 5 }
+		SMK_choose_sey = yes SMK_war_fascism = yes
+	}
+	option = {
+		name = smk.4.option_b
+		ai_chance = { factor = 4 }
+		country_event = { id = smk.6 }
+	}
+	option = {
+		name = smk.4.option_c
+		trigger = {
+			has_country_flag = SMK_marshal
+		}
+		ai_chance = { factor = 2 }
+		SMK_choose_blo = yes SMK_war_neutrality = yes
+	}
+	option = {
+		name = smk.4.option_d
+		ai_chance = { factor = 2 }
+		SMK_choose_ren = yes SMK_war_neutrality = yes
+	}
+}
+country_event = {
+	id = smk.5
+	title = smk.5.t
+	desc = smk.5.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.5.option_a
+		ai_chance = { factor = 4 }
+		SMK_choose_sey = yes add_stability = 0.03
+	}
+	option = {
+		name = smk.5.option_b
+		ai_chance = { factor = 3 }
+		SMK_choose_kes = yes news_event = { id = smknews.6 hours = 6 }
+	}
+	option = {
+		name = smk.5.option_c
+		ai_chance = { factor = 3 }
+		set_country_flag = SMK_exile add_ideas = SMK_rumour set_variable = { SMK_cult_power = 10 } country_event = { id = smk.7 }
+	}
+}
+country_event = {
+	id = smk.6
+	title = smk.6.t
+	desc = smk.6.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.6.option_a
+		ai_chance = { factor = 4 }
+		SMK_choose_loc = yes SMK_war_neutrality = yes
+	}
+	option = {
+		name = smk.6.option_b
+		trigger = {
+			has_country_flag = SMK_marshal
+		}
+		ai_chance = { factor = 1 }
+		SMK_choose_blo = yes SMK_war_neutrality = yes
+	}
+	option = {
+		name = smk.6.option_c
+		ai_chance = { factor = 1 }
+		SMK_choose_ren = yes SMK_war_neutrality = yes
+	}
+}
+country_event = {
+	id = smk.7
+	title = smk.7.t
+	desc = smk.7.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.7.option_a
+		ai_chance = { factor = 1 }
+		add_political_power = 15
+	}
+}
+country_event = {
+	id = smk.8
+	title = smk.8.t
+	desc = smk.8.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	immediate = {
+		remove_ideas = SMK_rumour
+	}
+	option = {
+		name = smk.8.option_a
+		ai_chance = { factor = 2 }
+		SMK_choose_kor = yes add_stability = -0.1 news_event = { id = smknews.3 hours = 4 }
+	}
+	option = {
+		name = smk.8.option_b
+		ai_chance = { factor = 3 }
+		SMK_choose_sey = yes add_stability = -0.04 army_experience = 12
+	}
+}
+country_event = {
+	id = smk.9
+	title = smk.9.t
+	desc = smk.9.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.9.option_a
+		ai_chance = { factor = 1 }
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = smk.10
+	title = smk.10.t
+	desc = smk.10.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.10.option_a
+		ai_chance = { factor = 1 }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = SMK } add_political_power = -25
+	}
+	option = {
+		name = smk.10.option_b
+		ai_chance = { factor = 1 }
+		add_stability = 0.03 add_political_power = 15
+	}
+}
+country_event = {
+	id = smk.11
+	title = smk.11.t
+	desc = smk.11.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.11.option_a
+		ai_chance = { factor = 1 }
+		add_stability = 0.04
+	}
+	option = {
+		name = smk.11.option_b
+		ai_chance = { factor = 1 }
+		army_experience = 15 add_war_support = 0.02
+	}
+}
+country_event = {
+	id = smk.12
+	title = smk.12.t
+	desc = smk.12.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.12.option_a
+		ai_chance = { factor = 1 }
+		add_popularity = { ideology = fascism popularity = 0.08 }
+	}
+	option = {
+		name = smk.12.option_b
+		ai_chance = { factor = 1 }
+		add_popularity = { ideology = democratic popularity = 0.08 }
+	}
+	option = {
+		name = smk.12.option_c
+		ai_chance = { factor = 1 }
+		add_popularity = { ideology = communism popularity = 0.08 }
+	}
+	option = {
+		name = smk.12.option_d
+		trigger = {
+			check_variable = { SMK_mandates < 2 }
+		}
+		ai_chance = { factor = 1 }
+		add_to_variable = { SMK_mandates = 1 }
+	}
+}
+country_event = {
+	id = smk.13
+	title = smk.13.t
+	desc = smk.13.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.13.option_a
+		ai_chance = { factor = 1 }
+		add_political_power = 40
+	}
+	option = {
+		name = smk.13.option_b
+		ai_chance = { factor = 1 }
+		add_stability = 0.03
+	}
+}
+country_event = {
+	id = smk.14
+	title = smk.14.t
+	desc = smk.14.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.14.option_a
+		ai_chance = { factor = 1 }
+		add_stability = 0.03 add_war_support = 0.03
+	}
+}
+country_event = {
+	id = smk.20
+	title = smk.20.t
+	desc = smk.20.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.20.option_a
+		trigger = {
+			SMK = { is_subject = no has_war = no has_civil_war = no tag = SMK } is_subject = no has_war = no has_civil_war = no is_in_faction = no
+		}
+		ai_chance = { factor = 7 }
+		SMK = { clr_country_flag = SMK_pending_bst set_country_flag = SMK_yes_bst country_event = { id = smk.22 days = 1 } }
+	}
+	option = {
+		name = smk.20.option_b
+		ai_chance = { factor = 3 }
+		SMK = { clr_country_flag = SMK_pending_bst set_country_flag = SMK_refused_bst country_event = { id = smk.13 } }
+	}
+}
+country_event = {
+	id = smk.22
+	title = smk.22.t
+	desc = smk.22.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.22.option_a
+		trigger = {
+			is_subject = no has_war = no has_civil_war = no BST = { is_subject = no has_war = no has_civil_war = no is_in_faction = no has_capitulated = no } country_exists = BST has_country_flag = SMK_yes_bst
+		}
+		ai_chance = { factor = 10 }
+		annex_country = { target = BST transfer_troops = yes } add_stability = 0.02
+	}
+	option = {
+		name = smk.22.option_b
+		ai_chance = { factor = 0 }
+		add_political_power = 25
+	}
+}
+country_event = {
+	id = smk.21
+	title = smk.21.t
+	desc = smk.21.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.21.option_a
+		trigger = {
+			SMK = { is_subject = no has_war = no has_civil_war = no tag = SMK } is_subject = no has_war = no has_civil_war = no is_in_faction = no
+		}
+		ai_chance = { factor = 7 }
+		SMK = { clr_country_flag = SMK_pending_per set_country_flag = SMK_yes_per country_event = { id = smk.23 days = 1 } }
+	}
+	option = {
+		name = smk.21.option_b
+		ai_chance = { factor = 3 }
+		SMK = { clr_country_flag = SMK_pending_per set_country_flag = SMK_refused_per country_event = { id = smk.13 } }
+	}
+}
+country_event = {
+	id = smk.23
+	title = smk.23.t
+	desc = smk.23.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = smk.23.option_a
+		trigger = {
+			is_subject = no has_war = no has_civil_war = no PER = { is_subject = no has_war = no has_civil_war = no is_in_faction = no has_capitulated = no } country_exists = PER has_country_flag = SMK_yes_per
+		}
+		ai_chance = { factor = 10 }
+		annex_country = { target = PER transfer_troops = yes } add_stability = 0.02
+	}
+	option = {
+		name = smk.23.option_b
+		ai_chance = { factor = 0 }
+		add_political_power = 25
+	}
+}
+
+add_namespace = smknews
+news_event = {
+	id = smknews.1
+	title = smknews.1.t
+	desc = smknews.1.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = smknews.1.option_a
+		ai_chance = { factor = 1 }
+	}
+}
+news_event = {
+	id = smknews.2
+	title = smknews.2.t
+	desc = smknews.2.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = smknews.2.option_a
+		ai_chance = { factor = 1 }
+	}
+}
+news_event = {
+	id = smknews.3
+	title = smknews.3.t
+	desc = smknews.3.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = smknews.3.option_a
+		ai_chance = { factor = 1 }
+	}
+}
+news_event = {
+	id = smknews.4
+	title = smknews.4.t
+	desc = smknews.4.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = smknews.4.option_a
+		ai_chance = { factor = 1 }
+	}
+}
+news_event = {
+	id = smknews.5
+	title = smknews.5.t
+	desc = smknews.5.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = smknews.5.option_a
+		ai_chance = { factor = 1 }
+	}
+}
+news_event = {
+	id = smknews.6
+	title = smknews.6.t
+	desc = smknews.6.d
+	picture = GFX_news_event_generic_sign_treaty1
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = smknews.6.option_a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+ id = smk.31
+ title = smk.31.t
+ desc = smk.31.d
+ picture = GFX_report_event_generic_military_parade
+ is_triggered_only = yes
+ trigger = { tag = SMK has_capitulated = no }
+ immediate = { news_event = { id = smknews.31 hours = 6 } }
+ option = {
+  name = smk.31.a
+  ai_chance = { factor = 3 }
+  add_timed_idea = { idea = SMK_windows days = 90 }
+ }
+ option = {
+  name = smk.31.b
+  ai_chance = { factor = 2 }
+  add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = SMK }
+ }
+}
+news_event = {
+ id = smknews.31
+ title = smknews.31.t
+ desc = smknews.31.d
+ picture = GFX_news_event_generic_sign_treaty1
+ major = yes
+ is_triggered_only = yes
+ option = { name = smknews.31.a }
+}
+
+country_event = {
+ id = smk.32
+ title = smk.32.t
+ desc = smk.32.d
+ picture = GFX_report_event_generic_military_parade
+ is_triggered_only = yes
+ trigger = { tag = SMK has_capitulated = no }
+ immediate = { news_event = { id = smknews.32 hours = 6 } }
+ option = {
+  name = smk.32.a
+  ai_chance = { factor = 3 }
+  add_timed_idea = { idea = SMK_ether days = 90 }
+ }
+ option = {
+  name = smk.32.b
+  ai_chance = { factor = 2 }
+  navy_experience = 20 air_experience = 10
+ }
+}
+news_event = {
+ id = smknews.32
+ title = smknews.32.t
+ desc = smknews.32.d
+ picture = GFX_news_event_generic_sign_treaty1
+ major = yes
+ is_triggered_only = yes
+ option = { name = smknews.32.a }
+}
+
+country_event = {
+ id = smk.33
+ title = smk.33.t
+ desc = smk.33.d
+ picture = GFX_report_event_generic_military_parade
+ is_triggered_only = yes
+ trigger = { tag = SMK has_capitulated = no }
+ immediate = { news_event = { id = smknews.33 hours = 6 } }
+ option = {
+  name = smk.33.a
+  ai_chance = { factor = 3 }
+  add_timed_idea = { idea = SMK_book days = 90 }
+ }
+ option = {
+  name = smk.33.b
+  ai_chance = { factor = 2 }
+  add_manpower = 8500 add_stability = 0.02
+ }
+}
+news_event = {
+ id = smknews.33
+ title = smknews.33.t
+ desc = smknews.33.d
+ picture = GFX_news_event_generic_sign_treaty1
+ major = yes
+ is_triggered_only = yes
+ option = { name = smknews.33.a }
+}

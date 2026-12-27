@@ -1,0 +1,15 @@
+SMK_votes = {
+	icon = generic_political_actions
+	allowed = { original_tag = SMK }
+	visible = { tag = SMK always = yes }
+}
+SMK_vaults = {
+	icon = generic_crisis
+	allowed = { original_tag = SMK }
+	visible = { tag = SMK SMK_cult_active = yes }
+}
+SMK_border = {
+	icon = generic_foreign_policy
+	allowed = { original_tag = SMK }
+	visible = { tag = SMK has_completed_focus = SMK_contacts }
+}

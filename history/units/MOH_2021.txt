@@ -1,7 +1,7 @@
 ﻿division_template = {
 	name = "Narodnoe Voisko"
 
-	division_names_group = MOH_NAR_01
+
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -31,7 +31,7 @@
 division_template = {
 	name = "Chyornaya Gvardiya"
 
-	division_names_group = MOH_GVR_01
+
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -112,10 +112,7 @@ units = {
 	}
 		division = {
 		#name = "Chyornaya Gvardiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1. Chyornaya Gvardiya"
 		location = 7300
 		division_template = "Chyornaya Gvardiya"
 		start_equipment_factor = 0.9
@@ -124,10 +121,7 @@ units = {
 	}
 		division = {
 		#name = "Chyornaya Gvardiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "2. Chyornaya Gvardiya"
 		location = 489
 		division_template = "Chyornaya Gvardiya"
 		start_equipment_factor = 0.85
@@ -135,10 +129,7 @@ units = {
 	}
 	division = {
 		#name = "Chyornaya Gvardiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 3
-		}
+		name = "3. Chyornaya Gvardiya"
 		location = 489
 		division_template = "Chyornaya Gvardiya"
 		start_equipment_factor = 0.85
@@ -146,10 +137,7 @@ units = {
 	}
 		division = {
 		#name = "Chyornaya Gvardiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "4. Chyornaya Gvardiya"
 		location = 4839
 		division_template = "Chyornaya Gvardiya"
 		start_equipment_factor = 0.85
@@ -157,10 +145,7 @@ units = {
 	}
 		division = {
 		#name = "Chyornaya Gvardiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 5
-		}
+		name = "5. Chyornaya Gvardiya"
 		location = 4839
 		division_template = "Chyornaya Gvardiya"
 		start_equipment_factor = 0.85
@@ -168,10 +153,7 @@ units = {
 	}
 	division = {
 		#name = "Chyornaya Gvardiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 6
-		}
+		name = "6. Chyornaya Gvardiya"
 		location = 7038
 		division_template = "Chyornaya Gvardiya"
 		start_equipment_factor = 0.9

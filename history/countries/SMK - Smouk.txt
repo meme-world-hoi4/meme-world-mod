@@ -1,0 +1,62 @@
+capital = 313
+oob = "SMK_2021"
+2021.1.1 = {
+ set_research_slots = 3
+ set_stability = 0.53
+ set_war_support = 0.36
+ set_convoys = 24
+ set_politics = { ruling_party = neutrality elections_allowed = no }
+ set_popularities = { neutrality = 60 fascism = 20 democratic = 13 communism = 7 }
+ set_technology = {
+  infantry_weapons = 1 infantry_weapons1 = 1 support_weapons = 1
+  basic_machine_tools = 1 construction1 = 1 electronic_mechanical_engineering = 1
+  radio = 1 tech_support = 1 tech_engineers = 1 basic_train = 1 gw_artillery = 1
+  tech_trucks = 1 motorised_infantry = 1
+ }
+ if = { limit = { has_dlc = "Man the Guns" } set_technology = { early_ship_hull_light = 1 basic_battery = 1 basic_light_battery = 1 mtg_transport = 1 } }
+ if = { limit = { NOT = { has_dlc = "Man the Guns" } } set_technology = { early_destroyer = 1 transport = 1 } }
+ set_variable = { SMK_cult_power = 0 }
+ set_variable = { SMK_mandates = 0 }
+ add_ideas = volunteer_only
+ add_ideas = limited_exports
+ add_ideas = isolation
+ add_ideas = based_political_power
+ add_ideas = command_economy_type
+ add_ideas = middle_education
+ add_ideas = paid_medicine
+ add_ideas = particular_social_care
+ add_ideas = controlled_opposition
+ add_ideas = parlament_republic
+ add_ideas = theo
+ add_ideas = default_training
+ add_ideas = default_control_army_laws
+ add_ideas = SMK_veil
+ add_ideas = SMK_access
+ add_ideas = SMK_algorithm
+ add_ideas = SMK_council
+ add_ideas = SMK_fire
+ add_ideas = SMK_shadow
+ add_ideas = SMK_sync
+ add_ideas = SMK_iso
+ add_ideas = SMK_recycle
+ recruit_character = SMK_sey
+ recruit_character = SMK_blo
+ recruit_character = SMK_kes
+ recruit_character = SMK_ren
+ recruit_character = SMK_kor
+ recruit_character = SMK_loc
+ recruit_character = SMK_tra
+ recruit_character = SMK_gro
+ recruit_character = SMK_mel
+ recruit_character = SMK_kal
+ recruit_character = SMK_vor
+ recruit_character = SMK_lys
+ recruit_character = SMK_esk
+ promote_character = SMK_sey
+ add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 900 producer = SMK }
+ add_equipment_to_stockpile = { type = train_equipment_1 amount = 15 producer = SMK }
+ add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = SMK }
+ country_event = { id = smk.31 days = 95 }
+ country_event = { id = smk.32 days = 279 }
+ country_event = { id = smk.33 days = 520 }
+}

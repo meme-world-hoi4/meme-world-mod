@@ -1,0 +1,1195 @@
+focus_tree = {
+	id = SMK_tree
+	country = { factor = 0 modifier = { add = 100 tag = SMK } }
+	default = no
+	reset_on_civilwar = no
+	continuous_focus_position = { x = 4500 y = 50 }
+	focus = {
+		id = SMK_arbiter
+		icon = GFX_goal_generic_neutrality_focus
+		x = 20
+		y = 0
+		cost = 1
+		ai_will_do = { factor = 100 }
+		completion_reward = {
+			add_political_power = 45 add_stability = 0.02
+		}
+	}
+	focus = {
+		id = SMK_register
+		icon = GFX_goal_generic_propaganda
+		x = 20
+		y = 1
+		cost = 1
+		ai_will_do = { factor = 10 }
+		prerequisite = { focus = SMK_arbiter }
+		completion_reward = {
+			if = { limit = { SMK_debate = yes } country_event = { id = smk.12 } } add_manpower = 3500
+			if = { limit = { has_idea = SMK_access } country_event = { id = smk.1 days = 2 } }
+		}
+	}
+	focus = {
+		id = SMK_unlock
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 20
+		y = 2
+		cost = 1
+		ai_will_do = { factor = 10 }
+		prerequisite = { focus = SMK_register }
+		completion_reward = {
+			SMK_open = yes add_stability = 0.02 add_political_power = 30
+		}
+	}
+	focus = {
+		id = SMK_verdict
+		icon = GFX_goal_generic_political_pressure
+		x = 20
+		y = 3
+		cost = 1
+		ai_will_do = { factor = 8 }
+		prerequisite = { focus = SMK_unlock }
+		available = {
+			SMK_debate = yes
+		}
+		bypass = {
+			has_country_flag = SMK_sealed
+		}
+		completion_reward = {
+			country_event = { id = smk.2 }
+		}
+	}
+	focus = {
+		id = SMK_aftermath
+		icon = GFX_focus_generic_home_defense
+		x = 20
+		y = 4
+		cost = 1
+		ai_will_do = { factor = 15 }
+		prerequisite = { focus = SMK_verdict }
+		available = {
+			has_country_flag = SMK_settled SMK_quiet = yes
+		}
+		completion_reward = {
+			if = { limit = { has_country_flag = SMK_conflict } remove_ideas = SMK_split set_country_flag = SMK_won country_event = { id = smk.9 } news_event = { id = smknews.2 hours = 4 } if = { limit = { has_country_flag = SMK_route_sey } set_portraits = { character = SMK_sey civilian = { large = GFX_Portrait_SMK_sey2 } } } } add_stability = 0.04 add_political_power = 35
+		}
+	}
+	focus = {
+		id = SMK_shops
+		icon = GFX_focus_generic_industry_1
+		x = 16
+		y = 1
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_arbiter }
+		available = {
+			owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			313 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } country_event = { id = smk.10 }
+		}
+	}
+	focus = {
+		id = SMK_press
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 16
+		y = 2
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_shops }
+		available = {
+			owns_state = 302 controls_state = 302
+		}
+		completion_reward = {
+			302 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = SMK_lab
+		icon = GFX_focus_generic_socialist_science
+		x = 16
+		y = 3
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_press }
+		completion_reward = {
+			add_tech_bonus = { name = SMK_lab bonus = 0.5 uses = 1 category = industry } add_political_power = 15
+		}
+	}
+	focus = {
+		id = SMK_quay
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 24
+		y = 1
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_arbiter }
+		available = {
+			owns_state = 349 controls_state = 349
+		}
+		completion_reward = {
+			349 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } navy_experience = 8
+		}
+	}
+	focus = {
+		id = SMK_signal
+		icon = GFX_focus_generic_coastal_fort
+		x = 24
+		y = 2
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_quay }
+		available = {
+			owns_state = 259 controls_state = 259
+		}
+		completion_reward = {
+			259 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } navy_experience = 12
+		}
+	}
+	focus = {
+		id = SMK_mines
+		icon = GFX_focus_generic_tungsten
+		x = 24
+		y = 3
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_signal }
+		available = {
+			owns_state = 287 controls_state = 287
+		}
+		completion_reward = {
+			287 = { add_resource = { type = tungsten amount = 8 } } 287 = { add_resource = { type = steel amount = 12 } }
+		}
+	}
+	focus = {
+		id = SMK_survey
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 16
+		y = 4
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_lab }
+		available = {
+			owns_state = 302 controls_state = 302
+		}
+		completion_reward = {
+			302 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } add_equipment_to_stockpile = { type = train_equipment_1 amount = 20 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_shipyard
+		icon = GFX_focus_generic_destroyer
+		x = 24
+		y = 4
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_mines }
+		available = {
+			owns_state = 385 controls_state = 385
+		}
+		completion_reward = {
+			385 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } } add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_ledger
+		icon = GFX_focus_generic_industry_2
+		x = 16
+		y = 5
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_survey }
+		available = {
+			owns_state = 321 controls_state = 321
+		}
+		completion_reward = {
+			321 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } remove_ideas = SMK_recycle
+		}
+	}
+	focus = {
+		id = SMK_chain
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 24
+		y = 5
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_shipyard }
+		available = {
+			owns_state = 259 controls_state = 259
+		}
+		completion_reward = {
+			259 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } navy_experience = 10
+		}
+	}
+	focus = {
+		id = SMK_eagle
+		icon = GFX_focus_generic_self_management
+		x = 20
+		y = 5
+		cost = 1
+		ai_will_do = { factor = 8 }
+		prerequisite = { focus = SMK_aftermath }
+		available = {
+			SMK_ready = yes
+		}
+		completion_reward = {
+			add_stability = 0.03 army_experience = 12 add_political_power = 35
+		}
+	}
+	focus = {
+		id = SMK_thaw
+		icon = GFX_focus_generic_industry_3
+		x = 20
+		y = 6
+		cost = 3
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_ledger }
+		prerequisite = { focus = SMK_eagle }
+		prerequisite = { focus = SMK_chain }
+		available = {
+			SMK_ready = yes
+		}
+		completion_reward = {
+			remove_ideas = SMK_iso add_research_slot = 1 add_ideas = civilian_economy add_stability = 0.03
+		}
+	}
+	focus = {
+		id = SMK_watch
+		icon = GFX_goal_generic_defence
+		x = 7
+		y = 0
+		cost = 1
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			army_experience = 10 add_war_support = 0.02
+		}
+	}
+	focus = {
+		id = SMK_posts
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 4
+		y = 1
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_watch }
+		available = {
+			owns_state = 312 controls_state = 312
+		}
+		completion_reward = {
+			312 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 180 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_school
+		icon = GFX_focus_generic_military_academy
+		x = 10
+		y = 1
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_watch }
+		completion_reward = {
+			army_experience = 20 add_manpower = 2000
+		}
+	}
+	focus = {
+		id = SMK_guns
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 2
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_posts }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 96 producer = SMK } army_experience = 8
+		}
+	}
+	focus = {
+		id = SMK_depots
+		icon = GFX_goal_generic_army_motorized
+		x = 6
+		y = 2
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_posts }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 140 producer = SMK } add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_rangers
+		icon = GFX_goal_generic_army_doctrines
+		x = 10
+		y = 2
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_school }
+		completion_reward = {
+			add_tech_bonus = { name = SMK_rangers bonus = 0.5 uses = 1 category = infantry_weapons } add_manpower = 4500
+		}
+	}
+	focus = {
+		id = SMK_engineers
+		icon = GFX_focus_generic_home_defense
+		x = 4
+		y = 3
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_guns }
+		prerequisite = { focus = SMK_depots }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 120 producer = SMK } army_experience = 12
+		}
+	}
+	focus = {
+		id = SMK_drill
+		icon = GFX_goal_generic_army_doctrines
+		x = 10
+		y = 3
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_rangers }
+		completion_reward = {
+			army_experience = 25 add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = SMK_night
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 7
+		y = 4
+		cost = 3
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_engineers }
+		prerequisite = { focus = SMK_drill }
+		completion_reward = {
+			remove_ideas = SMK_shadow add_ideas = SMK_reserve country_event = { id = smk.11 }
+		}
+	}
+	focus = {
+		id = SMK_convoy
+		icon = GFX_goal_generic_army_motorized
+		x = 4
+		y = 5
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_night }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 240 producer = SMK } add_stability = 0.02
+		}
+	}
+	focus = {
+		id = SMK_line
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 10
+		y = 5
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_night }
+		available = {
+			owns_state = 287 controls_state = 287
+		}
+		completion_reward = {
+			287 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_shield
+		icon = GFX_goal_generic_defence
+		x = 7
+		y = 6
+		cost = 3
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_convoy }
+		prerequisite = { focus = SMK_line }
+		completion_reward = {
+			add_war_support = 0.05 add_manpower = 7000 army_experience = 20
+		}
+	}
+	focus = {
+		id = SMK_radio
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 33
+		y = 0
+		cost = 1
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_political_power = 25 air_experience = 10
+		}
+	}
+	focus = {
+		id = SMK_tower
+		icon = GFX_focus_generic_air_defense
+		x = 30
+		y = 1
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_radio }
+		available = {
+			owns_state = 287 controls_state = 287
+		}
+		completion_reward = {
+			287 = { add_building_construction = { type = air_base level = 2 instant_build = yes } } air_experience = 10
+		}
+	}
+	focus = {
+		id = SMK_code
+		icon = GFX_focus_generic_cryptologic_bomb
+		x = 36
+		y = 1
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_radio }
+		completion_reward = {
+			add_tech_bonus = { name = SMK_code bonus = 0.5 uses = 1 category = electronics } add_stability = 0.01
+		}
+	}
+	focus = {
+		id = SMK_wings
+		icon = GFX_goal_generic_air_doctrine
+		x = 30
+		y = 2
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_tower }
+		completion_reward = {
+			add_tech_bonus = { name = SMK_wings bonus = 0.5 uses = 1 category = light_air } air_experience = 15
+		}
+	}
+	focus = {
+		id = SMK_ledger2
+		icon = GFX_goal_generic_improve_relations
+		x = 36
+		y = 2
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_code }
+		completion_reward = {
+			add_stability = 0.03 add_manpower = 2000
+		}
+	}
+	focus = {
+		id = SMK_aviation
+		icon = GFX_focus_generic_air_defense
+		x = 33
+		y = 3
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_wings }
+		prerequisite = { focus = SMK_ledger2 }
+		available = {
+			owns_state = 363 controls_state = 363
+		}
+		completion_reward = {
+			air_experience = 15 navy_experience = 15 363 = { add_building_construction = { type = air_base level = 2 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = SMK_contacts
+		icon = GFX_goal_generic_improve_relations
+		x = 33
+		y = 4
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_aviation }
+		available = {
+			SMK_ready = yes
+		}
+		completion_reward = {
+			add_stability = 0.03 add_political_power = 40
+		}
+	}
+	focus = {
+		id = SMK_embassy_bst
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 30
+		y = 5
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_contacts }
+		available = {
+			owns_state = 363 controls_state = 363
+		}
+		completion_reward = {
+			if = { limit = { country_exists = BST } BST = { add_opinion_modifier = { target = SMK modifier = SMK_joint_school } } } 363 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = SMK_embassy_per
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 36
+		y = 5
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_contacts }
+		available = {
+			owns_state = 349 controls_state = 349
+		}
+		completion_reward = {
+			if = { limit = { country_exists = PER } PER = { add_opinion_modifier = { target = SMK modifier = SMK_joint_school } } } 349 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = SMK_treaty
+		icon = GFX_focus_generic_treaty
+		x = 33
+		y = 6
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_embassy_bst }
+		prerequisite = { focus = SMK_embassy_per }
+		available = {
+			SMK_ready = yes
+		}
+		completion_reward = {
+			add_ideas = SMK_compact add_political_power = 80
+		}
+	}
+	focus = {
+		id = SMK_frontier
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 37
+		y = 7
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_treaty }
+		available = {
+			owns_state = 329 controls_state = 329
+		}
+		completion_reward = {
+			329 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } add_stability = 0.02
+		}
+	}
+	focus = {
+		id = SMK_registry
+		icon = GFX_goal_generic_improve_relations
+		x = 37
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_frontier }
+		completion_reward = {
+			add_manpower = 6500 add_political_power = 30
+		}
+	}
+	focus = {
+		id = SMK_border_train
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 37
+		y = 9
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_registry }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 25 producer = SMK } country_event = { id = smk.14 }
+		}
+	}
+	focus = {
+		id = SMK_kes_first
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 8
+		y = 7
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_aftermath }
+		available = {
+			has_country_flag = SMK_route_kes SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_political_power = 65
+		}
+	}
+	focus = {
+		id = SMK_kes_a
+		icon = GFX_goal_generic_propaganda
+		x = 7
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_kes_first }
+		available = {
+			has_country_flag = SMK_route_kes SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_tech_bonus = { name = SMK_kes_a bonus = 0.5 uses = 1 category = electronics } add_stability = 0.02
+		}
+	}
+	focus = {
+		id = SMK_kes_b
+		icon = GFX_goal_generic_defence
+		x = 9
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_kes_first }
+		available = {
+			has_country_flag = SMK_route_kes SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			army_experience = 16 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_kes_act
+		icon = GFX_goal_generic_neutrality_focus
+		x = 8
+		y = 9
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_kes_a }
+		prerequisite = { focus = SMK_kes_b }
+		available = {
+			has_country_flag = SMK_route_kes SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_manpower = 6500 add_war_support = 0.03 add_ideas = SMK_law_kes
+		}
+	}
+	focus = {
+		id = SMK_kes_end
+		icon = GFX_goal_generic_major_alliance
+		x = 8
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_kes_act }
+		available = {
+			has_country_flag = SMK_route_kes SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_stability = 0.05 add_political_power = 55
+		}
+	}
+	focus = {
+		id = SMK_ren_first
+		icon = GFX_goal_generic_propaganda
+		x = 12
+		y = 7
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_aftermath }
+		available = {
+			has_country_flag = SMK_route_ren SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_political_power = 50 add_stability = 0.02
+		}
+	}
+	focus = {
+		id = SMK_ren_a
+		icon = GFX_goal_generic_improve_relations
+		x = 11
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_ren_first }
+		available = {
+			has_country_flag = SMK_route_ren SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_manpower = 8500
+		}
+	}
+	focus = {
+		id = SMK_ren_b
+		icon = GFX_focus_generic_military_academy
+		x = 13
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_ren_first }
+		available = {
+			has_country_flag = SMK_route_ren SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			army_experience = 22 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 450 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_ren_act
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 12
+		y = 9
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_ren_a }
+		prerequisite = { focus = SMK_ren_b }
+		available = {
+			has_country_flag = SMK_route_ren SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			313 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } add_stability = 0.03 add_ideas = SMK_law_ren
+		}
+	}
+	focus = {
+		id = SMK_ren_end
+		icon = GFX_goal_generic_demand_territory
+		x = 12
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_ren_act }
+		available = {
+			has_country_flag = SMK_route_ren SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_war_support = 0.06 army_experience = 20
+		}
+	}
+	focus = {
+		id = SMK_loc_first
+		icon = GFX_goal_generic_political_pressure
+		x = 16
+		y = 7
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_aftermath }
+		available = {
+			has_country_flag = SMK_route_loc SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			army_experience = 12 add_political_power = 40
+		}
+	}
+	focus = {
+		id = SMK_loc_a
+		icon = GFX_focus_generic_tank_production
+		x = 15
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_loc_first }
+		available = {
+			has_country_flag = SMK_route_loc SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			313 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } army_experience = 8
+		}
+	}
+	focus = {
+		id = SMK_loc_b
+		icon = GFX_focus_generic_military_academy
+		x = 17
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_loc_first }
+		available = {
+			has_country_flag = SMK_route_loc SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 650 producer = SMK } add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = SMK_loc_act
+		icon = GFX_goal_generic_army_motorized
+		x = 16
+		y = 9
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_loc_a }
+		prerequisite = { focus = SMK_loc_b }
+		available = {
+			has_country_flag = SMK_route_loc SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 200 producer = SMK } army_experience = 15 add_ideas = SMK_law_loc
+		}
+	}
+	focus = {
+		id = SMK_loc_end
+		icon = GFX_goal_generic_army_doctrines
+		x = 16
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_loc_act }
+		available = {
+			has_country_flag = SMK_route_loc SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_war_support = 0.06 add_manpower = 5000
+		}
+	}
+	focus = {
+		id = SMK_sey_first
+		icon = GFX_goal_generic_neutrality_focus
+		x = 20
+		y = 7
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_aftermath }
+		available = {
+			has_country_flag = SMK_route_sey SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_stability = 0.04
+		}
+	}
+	focus = {
+		id = SMK_sey_a
+		icon = GFX_focus_generic_cryptologic_bomb
+		x = 19
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_sey_first }
+		available = {
+			has_country_flag = SMK_route_sey SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_tech_bonus = { name = SMK_sey_a bonus = 0.5 uses = 1 category = electronics } 313 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+	focus = {
+		id = SMK_sey_b
+		icon = GFX_focus_generic_self_management
+		x = 21
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_sey_first }
+		available = {
+			has_country_flag = SMK_route_sey SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_political_power = 55 add_stability = 0.03
+		}
+	}
+	focus = {
+		id = SMK_sey_act
+		icon = GFX_focus_generic_socialist_science
+		x = 20
+		y = 9
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_sey_a }
+		prerequisite = { focus = SMK_sey_b }
+		available = {
+			has_country_flag = SMK_route_sey SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			SMK_tech_reform = yes news_event = { id = smknews.5 hours = 5 } add_ideas = SMK_law_sey
+		}
+	}
+	focus = {
+		id = SMK_sey_end
+		icon = GFX_focus_generic_industry_3
+		x = 20
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_sey_act }
+		available = {
+			has_country_flag = SMK_route_sey SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_tech_bonus = { name = SMK_sey_end bonus = 0.5 uses = 1 category = industry } add_stability = 0.03
+		}
+	}
+	focus = {
+		id = SMK_tra_first
+		icon = GFX_goal_generic_improve_relations
+		x = 24
+		y = 7
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_aftermath }
+		available = {
+			has_country_flag = SMK_route_tra SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_stability = 0.06
+		}
+	}
+	focus = {
+		id = SMK_tra_a
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 23
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_tra_first }
+		available = {
+			has_country_flag = SMK_route_tra SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_manpower = 5500 add_political_power = 25
+		}
+	}
+	focus = {
+		id = SMK_tra_b
+		icon = GFX_focus_generic_self_management
+		x = 25
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_tra_first }
+		available = {
+			has_country_flag = SMK_route_tra SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			313 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } add_stability = 0.02
+		}
+	}
+	focus = {
+		id = SMK_tra_act
+		icon = GFX_goal_generic_propaganda
+		x = 24
+		y = 9
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_tra_a }
+		prerequisite = { focus = SMK_tra_b }
+		available = {
+			has_country_flag = SMK_route_tra SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			set_portraits = { character = SMK_tra civilian = { large = GFX_Portrait_SMK_tra2 } } add_stability = 0.04 add_ideas = SMK_law_tra
+		}
+	}
+	focus = {
+		id = SMK_tra_end
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 24
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_tra_act }
+		available = {
+			has_country_flag = SMK_route_tra SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 16 producer = SMK } add_political_power = 70
+		}
+	}
+	focus = {
+		id = SMK_blo_first
+		icon = GFX_goal_generic_improve_relations
+		x = 28
+		y = 7
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_aftermath }
+		available = {
+			has_country_flag = SMK_route_blo SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_political_power = 50 add_stability = 0.03
+		}
+	}
+	focus = {
+		id = SMK_blo_a
+		icon = GFX_focus_generic_self_management
+		x = 27
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_blo_first }
+		available = {
+			has_country_flag = SMK_route_blo SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_stability = 0.04 add_manpower = 3000
+		}
+	}
+	focus = {
+		id = SMK_blo_b
+		icon = GFX_focus_generic_military_academy
+		x = 29
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_blo_first }
+		available = {
+			has_country_flag = SMK_route_blo SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			army_experience = 25 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 450 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_blo_act
+		icon = GFX_goal_generic_propaganda
+		x = 28
+		y = 9
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_blo_a }
+		prerequisite = { focus = SMK_blo_b }
+		available = {
+			has_country_flag = SMK_route_blo SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_ideas = parlament_republic add_popularity = { ideology = democratic popularity = 0.15 } add_stability = 0.03 add_ideas = SMK_law_blo
+		}
+	}
+	focus = {
+		id = SMK_blo_end
+		icon = GFX_focus_generic_treaty
+		x = 28
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_blo_act }
+		available = {
+			has_country_flag = SMK_route_blo SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes election_frequency = 48 } add_political_power = 60
+		}
+	}
+	focus = {
+		id = SMK_kor_first
+		icon = GFX_goal_generic_neutrality_focus
+		x = 32
+		y = 7
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_aftermath }
+		available = {
+			has_country_flag = SMK_route_kor SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_political_power = 60 add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = SMK_kor_a
+		icon = GFX_goal_generic_propaganda
+		x = 31
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_kor_first }
+		available = {
+			has_country_flag = SMK_route_kor SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_manpower = 5000 add_stability = 0.03
+		}
+	}
+	focus = {
+		id = SMK_kor_b
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 33
+		y = 8
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_kor_first }
+		available = {
+			has_country_flag = SMK_route_kor SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			313 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 200 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_kor_act
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 32
+		y = 9
+		cost = 2
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_kor_a }
+		prerequisite = { focus = SMK_kor_b }
+		available = {
+			has_country_flag = SMK_route_kor SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_war_support = 0.04 army_experience = 18 add_ideas = SMK_law_kor
+		}
+	}
+	focus = {
+		id = SMK_kor_end
+		icon = GFX_focus_generic_home_defense
+		x = 32
+		y = 10
+		cost = 3
+		ai_will_do = { factor = 7 }
+		prerequisite = { focus = SMK_kor_act }
+		available = {
+			has_country_flag = SMK_route_kor SMK_ready = yes owns_state = 313 controls_state = 313
+		}
+		completion_reward = {
+			add_stability = 0.06 add_manpower = 3000
+		}
+	}
+	focus = {
+		id = SMK_seals
+		icon = GFX_focus_generic_treaty
+		x = 20
+		y = 11
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_sey_end focus = SMK_kes_end focus = SMK_ren_end focus = SMK_kor_end focus = SMK_loc_end focus = SMK_tra_end focus = SMK_blo_end }
+		available = {
+			SMK_ready = yes
+		}
+		completion_reward = {
+			add_political_power = 100 add_stability = 0.02
+		}
+	}
+	focus = {
+		id = SMK_union
+		icon = GFX_goal_generic_major_alliance
+		x = 20
+		y = 12
+		cost = 3
+		ai_will_do = { factor = 20 }
+		prerequisite = { focus = SMK_seals }
+		prerequisite = { focus = SMK_thaw }
+		prerequisite = { focus = SMK_treaty }
+		available = {
+			SMK_ready = yes SMK_union_possible = yes
+		}
+		completion_reward = {
+			SMK_unify = yes add_ideas = SMK_joined remove_ideas = SMK_compact add_state_core = 323 add_state_core = 69 add_state_core = 80 add_state_core = 73 add_state_core = 186 add_state_core = 377 add_state_core = 384 add_state_core = 394 add_state_core = 408 news_event = { id = smknews.4 hours = 1 }
+		}
+	}
+	focus = {
+		id = SMK_halls
+		icon = GFX_focus_generic_self_management
+		x = 18
+		y = 13
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_union }
+		available = {
+			owns_state = 394 controls_state = 394
+		}
+		completion_reward = {
+			394 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } add_stability = 0.05
+		}
+	}
+	focus = {
+		id = SMK_bridges
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 22
+		y = 13
+		cost = 2
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_union }
+		available = {
+			owns_state = 323 controls_state = 323
+		}
+		completion_reward = {
+			323 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } add_equipment_to_stockpile = { type = train_equipment_1 amount = 30 producer = SMK }
+		}
+	}
+	focus = {
+		id = SMK_future
+		icon = GFX_focus_generic_industry_3
+		x = 20
+		y = 14
+		cost = 3
+		ai_will_do = { factor = 3 }
+		prerequisite = { focus = SMK_halls }
+		prerequisite = { focus = SMK_bridges }
+		available = {
+			SMK_ready = yes
+		}
+		completion_reward = {
+			add_stability = 0.04 add_political_power = 80 add_research_slot = 1
+		}
+	}
+}

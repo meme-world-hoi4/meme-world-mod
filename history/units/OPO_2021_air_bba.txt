@@ -1,0 +1,1 @@
+air_wings = { 215 = { small_plane_airframe_0 = { owner = "OPO" version_name = "OPO I-21" amount = 20 } } }

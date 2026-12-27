@@ -1,7 +1,7 @@
 ﻿division_template = {
 	name = "Strelkovaya Divizia"
 
-	division_names_group = ARO_ARM_01
+
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -19,7 +19,7 @@
 division_template = {
 	name = "Maloe Voennoe Formirovanie"
 
-	division_names_group = ARO_MVF_01
+
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -33,7 +33,7 @@ division_template = {
 }
 division_template = {
 	name = "Mehanizirovannaya Brigada"
-	division_names_group = OPO_MEH_01
+
 						
 	regiments = {
 		mechanized = { x = 0 y = 0 }
@@ -45,7 +45,7 @@ division_template = {
 
 division_template = {
 	name = "Motostrelkovaya Brigada"
-	division_names_group = ARO_MOT_01
+
 						
 	regiments = {
 		armored_car = { x = 0 y = 0 }
@@ -58,7 +58,7 @@ division_template = {
 division_template = {
 	name = "Kolonialniya Divizia"
 
-	division_names_group = ARO_GAR_01
+
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -72,10 +72,7 @@ division_template = {
 units = {
 	division = {
 		#name = "1"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1. Mehanizirovannaya Brigada"
 		location = 15593
 		division_template = "Mehanizirovannaya Brigada"
 		start_equipment_factor = 0.6
@@ -84,10 +81,7 @@ units = {
 	}
 	division = {
 		#name = "1"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1. Motostrelkovaya Brigada"
 		location = 15593
 		division_template = "Motostrelkovaya Brigada"
 		start_equipment_factor = 0.35
@@ -96,10 +90,7 @@ units = {
 	}
 	division = {
 		#name = "Strelkovaya Divizia 1"
-		division_name = { 
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1. Strelkovaya Divizia"
 		location = 15593
 		division_template = "Strelkovaya Divizia"
 		start_equipment_factor = 0.9
@@ -107,10 +98,7 @@ units = {
 	}
 	division = {
 		#name = "Strelkovaya Divizia 2"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "2. Strelkovaya Divizia"
 		location = 15593
 		division_template = "Strelkovaya Divizia"
 		start_equipment_factor = 0.85
@@ -118,10 +106,7 @@ units = {
 	}
 		division = {
 		#name = "1"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1. Maloe Voennoe Formirovanie"
 		location = 21577
 		division_template = "Maloe Voennoe Formirovanie"
 		start_equipment_factor = 0.7
@@ -130,10 +115,7 @@ units = {
 		
 		division = {
 		#name = "2"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "2. Maloe Voennoe Formirovanie"
 		location = 21566
 		division_template = "Maloe Voennoe Formirovanie"
 		start_equipment_factor = 0.65
@@ -141,10 +123,7 @@ units = {
 	}
 		division = {
 		#name = "Kolonialniya Divizia 1"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1. Kolonialniya Divizia"
 		location = 2396
 		division_template = "Kolonialniya Divizia"
 		start_equipment_factor = 0.6
@@ -152,10 +131,7 @@ units = {
 	}
 		division = {
 		#name = "Kolonialniya Divizia 2"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "2. Kolonialniya Divizia"
 		location = 15332
 		division_template = "Kolonialniya Divizia"
 		start_equipment_factor = 0.5
@@ -163,10 +139,7 @@ units = {
 	}
 		division = {
 		#name = "Kolonialniya Divizia 3"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 3
-		}
+		name = "3. Kolonialniya Divizia"
 		location = 6988
 		division_template = "Kolonialniya Divizia"
 		start_equipment_factor = 0.5

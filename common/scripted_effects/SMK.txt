@@ -1,0 +1,114 @@
+SMK_choose_sey = {
+	set_country_flag = SMK_route_sey
+	set_country_flag = SMK_settled
+	remove_ideas = SMK_algorithm
+}
+SMK_choose_kes = {
+	set_country_flag = SMK_route_kes
+	set_country_flag = SMK_settled
+	remove_ideas = SMK_algorithm
+	add_country_leader_role = { character = SMK_kes promote_leader = yes country_leader = { ideology = smk_school_kes desc = SMK_bio_kes expire = "2070.1.1" traits = { SMK_leader_kes } } }
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_party_name = { ideology = neutrality name = SMK_party_kes long_name = SMK_party_kes }
+	set_cosmetic_tag = SMK_GOV_KES
+	add_popularity = { ideology = neutrality popularity = 0.15 }
+}
+SMK_choose_ren = {
+	set_country_flag = SMK_route_ren
+	set_country_flag = SMK_settled
+	remove_ideas = SMK_algorithm
+	add_country_leader_role = { character = SMK_ren promote_leader = yes country_leader = { ideology = smk_school_ren desc = SMK_bio_ren expire = "2070.1.1" traits = { SMK_leader_ren } } }
+	set_politics = { ruling_party = communism elections_allowed = no }
+	set_party_name = { ideology = communism name = SMK_party_ren long_name = SMK_party_ren }
+	set_cosmetic_tag = SMK_GOV_REN
+	add_popularity = { ideology = communism popularity = 0.15 }
+}
+SMK_choose_kor = {
+	set_country_flag = SMK_route_kor
+	set_country_flag = SMK_settled
+	remove_ideas = SMK_algorithm
+	add_country_leader_role = { character = SMK_kor promote_leader = yes country_leader = { ideology = smk_school_kor desc = SMK_bio_kor expire = "2070.1.1" traits = { SMK_leader_kor } } }
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	set_party_name = { ideology = fascism name = SMK_party_kor long_name = SMK_party_kor }
+	set_cosmetic_tag = SMK_GOV_KOR
+	add_popularity = { ideology = fascism popularity = 0.15 }
+	add_ideas = theo
+	add_ideas = monoparty
+	retire_character = SMK_sey
+}
+SMK_choose_loc = {
+	set_country_flag = SMK_route_loc
+	set_country_flag = SMK_settled
+	remove_ideas = SMK_algorithm
+	add_country_leader_role = { character = SMK_loc promote_leader = yes country_leader = { ideology = smk_school_loc desc = SMK_bio_loc expire = "2070.1.1" traits = { SMK_leader_loc } } }
+	set_politics = { ruling_party = fascism elections_allowed = no }
+	set_party_name = { ideology = fascism name = SMK_party_loc long_name = SMK_party_loc }
+	set_cosmetic_tag = SMK_GOV_LOC
+	add_popularity = { ideology = fascism popularity = 0.15 }
+	add_ideas = totalit
+	add_ideas = monoparty
+}
+SMK_choose_tra = {
+	set_country_flag = SMK_route_tra
+	set_country_flag = SMK_settled
+	remove_ideas = SMK_algorithm
+	add_country_leader_role = { character = SMK_tra promote_leader = yes country_leader = { ideology = smk_school_tra desc = SMK_bio_tra expire = "2070.1.1" traits = { SMK_leader_tra } } }
+	set_politics = { ruling_party = neutrality elections_allowed = no }
+	set_party_name = { ideology = neutrality name = SMK_party_tra long_name = SMK_party_tra }
+	set_cosmetic_tag = SMK_GOV_TRA
+	add_popularity = { ideology = neutrality popularity = 0.15 }
+	add_ideas = multiparty
+}
+SMK_choose_blo = {
+	set_country_flag = SMK_route_blo
+	set_country_flag = SMK_settled
+	remove_ideas = SMK_algorithm
+	add_country_leader_role = { character = SMK_blo promote_leader = yes country_leader = { ideology = smk_school_blo desc = SMK_bio_blo expire = "2070.1.1" traits = { SMK_leader_blo } } }
+	set_politics = { ruling_party = democratic elections_allowed = no }
+	set_party_name = { ideology = democratic name = SMK_party_blo long_name = SMK_party_blo }
+	set_cosmetic_tag = SMK_GOV_BLO
+	add_popularity = { ideology = democratic popularity = 0.15 }
+	add_ideas = democ
+	add_ideas = multiparty
+}
+SMK_tech_reform = {
+	set_country_leader_ideology = smk_technocracy
+	set_party_name = { ideology = neutrality name = SMK_party_sey long_name = SMK_party_sey }
+	set_cosmetic_tag = SMK_GOV_SEY
+	add_ideas = autorbur
+}
+SMK_open = {
+	if = { limit = { has_idea = SMK_access } remove_ideas = SMK_access add_stability = 0.02 }
+}
+SMK_marshal = {
+	set_country_flag = SMK_marshal
+	add_field_marshal_role = {
+		character = SMK_blo
+		traits = { offensive_doctrine } skill = 4 attack_skill = 5 defense_skill = 3 planning_skill = 4 logistics_skill = 3
+	}
+}
+SMK_unify = {
+	if = { limit = { has_country_flag = SMK_route_sey } set_cosmetic_tag = SMK_GOV_SEY_U  }
+	if = { limit = { has_country_flag = SMK_route_kes } set_cosmetic_tag = SMK_GOV_KES_U set_portraits = { character = SMK_kes civilian = { large = GFX_Portrait_SMK_kes2 } } }
+	if = { limit = { has_country_flag = SMK_route_ren } set_cosmetic_tag = SMK_GOV_REN_U set_portraits = { character = SMK_ren civilian = { large = GFX_Portrait_SMK_ren2 } } }
+	if = { limit = { has_country_flag = SMK_route_kor } set_cosmetic_tag = SMK_GOV_KOR_U  }
+	if = { limit = { has_country_flag = SMK_route_loc } set_cosmetic_tag = SMK_GOV_LOC_U set_portraits = { character = SMK_loc civilian = { large = GFX_Portrait_SMK_loc2 } } }
+	if = { limit = { has_country_flag = SMK_route_tra } set_cosmetic_tag = SMK_GOV_TRA_U  }
+	if = { limit = { has_country_flag = SMK_route_blo } set_cosmetic_tag = SMK_GOV_BLO_U set_portraits = { character = SMK_blo civilian = { large = GFX_Portrait_SMK_blo2 small = GFX_idea_SMK_blo2 } army = { large = GFX_Portrait_SMK_blo2 small = GFX_idea_SMK_blo2 } } }
+}
+SMK_war_neutrality = {
+	set_country_flag = SMK_conflict
+	add_ideas = SMK_split
+	add_stability = -0.09
+	add_war_support = 0.1
+	start_civil_war = { ideology = neutrality size = 0.36 army_ratio = 0.36 states = { 267 271 273 274 286 287 301 305 312 316 } keep_all_characters = yes }
+	news_event = { id = smknews.1 hours = 8 }
+}
+SMK_war_fascism = {
+	set_country_flag = SMK_conflict
+	add_ideas = SMK_split
+	add_stability = -0.09
+	add_war_support = 0.1
+	start_civil_war = { ideology = fascism size = 0.36 army_ratio = 0.36 states = { 267 271 273 274 286 287 301 305 312 316 } keep_all_characters = yes }
+	news_event = { id = smknews.1 hours = 8 }
+}

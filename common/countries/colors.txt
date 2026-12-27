@@ -539,3 +539,4 @@ XXX = {
 }
 
 ### Наша группа: https://vk.com/club223272462
+SMK = { color = rgb { 82 105 145 } color_ui = rgb { 119 154 192 } }

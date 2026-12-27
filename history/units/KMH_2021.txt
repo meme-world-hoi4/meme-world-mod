@@ -1,7 +1,7 @@
 ﻿division_template = {
 	name = "Krasnaya Armiya"
 
-	division_names_group = MOH_NAR_01
+
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -30,60 +30,42 @@
 units = {
 	division = {
 		#name = "Krasnaya Armiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1. Krasnaya Armiya"
 		location = 1040
 		division_template = "Krasnaya Armiya"
 		start_equipment_factor = 0.7
 	}
 	division = {
 		#name = "Krasnaya Armiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "2. Krasnaya Armiya"
 		location = 8504
 		division_template = "Krasnaya Armiya"
 		start_equipment_factor = 0.7
 	}
 		division = {
 		#name = "Krasnaya Armiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "3. Krasnaya Armiya"
 		location = 8868
 		division_template = "Krasnaya Armiya"
 		start_equipment_factor = 0.7
 	}
 		division = {
 		#name = "Krasnaya Armiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 5
-		}
+		name = "4. Krasnaya Armiya"
 		location = 3794
 		division_template = "Krasnaya Armiya"
 		start_equipment_factor = 0.7
 	}
 	division = {
 		#name = "Krasnaya Armiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "5. Krasnaya Armiya"
 		location = 5244
 		division_template = "Krasnaya Armiya"
 		start_equipment_factor = 0.7
 	}
 	division = {
 		#name = "Krasnaya Armiya"
-		division_name = {
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "6. Krasnaya Armiya"
 		location = 8134
 		division_template = "Krasnaya Armiya"
 		start_equipment_factor = 0.7

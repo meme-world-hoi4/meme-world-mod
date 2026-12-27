@@ -1,0 +1,58 @@
+leader_traits = {
+	SMK_leader_sey = {
+		random = no
+		stability_factor = 0.04 research_speed_factor = 0.03
+	}
+	SMK_leader_kes = {
+		random = no
+		political_power_factor = 0.12 enemy_operative_detection_chance_factor = 0.15
+	}
+	SMK_leader_ren = {
+		random = no
+		war_support_factor = 0.07 army_core_defence_factor = 0.07
+	}
+	SMK_leader_kor = {
+		random = no
+		army_morale_factor = 0.10 stability_factor = -0.04
+	}
+	SMK_leader_loc = {
+		random = no
+		industrial_capacity_factory = 0.07 army_org_factor = 0.04
+	}
+	SMK_leader_tra = {
+		random = no
+		monthly_population = 0.10 consumer_goods_factor = -0.04
+	}
+	SMK_leader_blo = {
+		random = no
+		army_attack_factor = 0.05 planning_speed = 0.10
+	}
+	SMK_staff_blo = {
+		random = no
+		army_attack_factor = 0.10
+	}
+	SMK_staff_gro = {
+		random = no
+		industrial_capacity_factory = 0.05
+	}
+	SMK_staff_mel = {
+		random = no
+		army_org_factor = 0.15
+	}
+	SMK_staff_kal = {
+		random = no
+		political_power_factor = 0.15
+	}
+	SMK_staff_vor = {
+		random = no
+		supply_consumption_factor = -0.08
+	}
+	SMK_staff_lys = {
+		random = no
+		enemy_operative_detection_chance_factor = 0.15 civilian_intel_to_others = -0.08
+	}
+	SMK_staff_esk = {
+		random = no
+		industrial_capacity_dockyard = 0.10 naval_speed_factor = 0.04
+	}
+}

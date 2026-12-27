@@ -1,0 +1,4 @@
+opinion_modifiers = {
+	SMK_trade = { value = 45 days = 360 }
+	SMK_joint_school = { value = 20 days = 240 }
+}

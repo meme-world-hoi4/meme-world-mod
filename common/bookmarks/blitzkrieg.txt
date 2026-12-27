@@ -83,7 +83,18 @@ bookmarks = {
 
 		"OPO" = {
 			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
+			history = "OPO_mw_intro"
+			ideology = democratic
+			ideas = { agrarian_paradise kekin_gift idea_kek_union }
+			focuses = { OPO_party_congress OPO_american_bridge OPO_weak_union }
+		}
+
+		"SMK" = {
+			minor = yes
+			history = "SMK_intro"
+			ideology = neutrality
+			ideas = { SMK_veil SMK_access SMK_council }
+			focuses = { SMK_arbiter SMK_unlock SMK_union }
 		}
 
 		"ARO" = {

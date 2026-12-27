@@ -1,0 +1,1 @@
+characters = { JJG_Jokolai_Second = { name = JJG_Jokolai_Second portraits = { civilian = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_4.dds" } } country_leader = { ideology = despotism expire = "2050.1.1" } } }

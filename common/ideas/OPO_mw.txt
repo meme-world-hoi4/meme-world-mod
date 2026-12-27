@@ -1,0 +1,252 @@
+ideas = {
+	country = {
+		OPO_mw_peasant = {
+			picture = agrarian_paradise
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.15
+			}
+		}
+
+		OPO_mw_corruption = {
+			picture = strong_old_regime
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.05
+				political_power_gain = -0.5
+				communism_drift = -0.01
+			}
+		}
+
+		OPO_mw_pressure = {
+			picture = controlled_opposition
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.1
+				political_power_gain = -0.2
+				stability_weekly = -0.002
+			}
+		}
+
+		OPO_mw_village = {
+			picture = social_care
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.05
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		OPO_mw_bridge = {
+			picture = kekin_gift
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				supply_consumption_factor = -0.05
+			}
+		}
+
+		OPO_mw_relief = {
+			picture = particular_social_care
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.075
+				industry_repair_factor = 0.1
+			}
+		}
+
+		OPO_mw_reform = {
+			picture = parlament_republic
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+				political_power_factor = 0.05
+			}
+		}
+
+		OPO_mw_directorate = {
+			picture = president_republic
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				command_power_gain_mult = 0.1
+				army_org_factor = 0.04
+				stability_factor = -0.04
+			}
+		}
+
+		OPO_mw_emergency = {
+			picture = war_junta_regime
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.05
+				industrial_capacity_factory = -0.05
+			}
+		}
+
+		OPO_mw_retraining = {
+			picture = default_training
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				training_time_factor = 0.1
+				experience_gain_army = -0.05
+			}
+		}
+
+		OPO_mw_border = {
+			picture = default_control_army_laws
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = -0.10
+				monthly_population = 0.10
+				command_power_gain = 0.25
+			}
+		}
+
+		OPO_mw_sovereign = {
+			picture = kekin_gift
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.5
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.1
+			}
+		}
+
+		OPO_mw_credit = {
+			picture = capitalism_command_economy_type
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = -0.2
+				stability_weekly = -0.002
+				production_factory_efficiency_gain_factor = 0.15
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.05
+				production_speed_buildings_factor = 0.10
+			}
+		}
+
+		OPO_mw_investment = {
+			picture = free_trade
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.1
+				trade_opinion_factor = 0.2
+				opinion_gain_monthly_factor = 0.05
+				production_speed_industrial_complex_factor = 0.2
+				industry_repair_factor = -0.05
+				local_resources_factor = 0.1
+			}
+		}
+
+		OPO_mw_scholars = {
+			picture = higher_education
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.10
+				command_power_gain = 0.1
+			}
+		}
+
+		OPO_mw_market = {
+			picture = kek_union
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			cancel = { OPO_mw_union_intact = no }
+			modifier = {
+				industrial_capacity_factory = 0.06
+				production_speed_industrial_complex_factor = 0.07
+			}
+		}
+
+		OPO_mw_closed = {
+			picture = controlled_opposition
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = -0.5
+				political_power_factor = -0.30
+				stability_weekly = 0.005
+				monthly_population = 0.20
+				command_power_gain = 0.3
+				war_support_factor = 0.15
+			}
+		}
+
+		OPO_mw_ports = {
+			picture = free_trade
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			cancel = { is_in_faction = yes }
+			modifier = {
+				industrial_capacity_dockyard = 0.08
+				trade_opinion_factor = 0.15
+			}
+		}
+
+		OPO_mw_union_research = {
+			picture = higher_education
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			cancel = { NOT = { is_in_faction_with = FAL } }
+			modifier = {
+				research_speed_factor = 0.05
+				army_org_factor = 0.03
+			}
+		}
+
+		OPO_mw_exchange = {
+			picture = higher_education
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.10
+			}
+		}
+
+		OPO_mw_observers = {
+			picture = middle_education
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.03
+			}
+		}
+	}
+}

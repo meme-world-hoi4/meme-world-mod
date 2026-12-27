@@ -5,6 +5,7 @@ state={
 
 	history={
 		owner = PAR
+		victory_points = { 19440 5 }
 		controller = PAR
 		victory_points = {
 		6069 15

@@ -1,0 +1,105 @@
+﻿division_template = {
+	name = "Стража Завесы"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+division_template = {
+	name = "Караул заставы"
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+	}
+}
+units = {
+	division = {
+		name = "1-й округ «Эвенгард»"
+		location = 3072
+		division_template = "Стража Завесы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "2-й округ «Ренн»"
+		location = 9561
+		division_template = "Стража Завесы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "3-й округ «Врата Адептов»"
+		location = 18156
+		division_template = "Стража Завесы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "4-й округ «Гавань Гротха»"
+		location = 18101
+		division_template = "Стража Завесы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "5-й округ «Дождеводский узел»"
+		location = 7838
+		division_template = "Стража Завесы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "6-й округ «Приют»"
+		location = 18555
+		division_template = "Стража Завесы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "7-й округ «Застава»"
+		location = 5197
+		division_template = "Стража Завесы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "8-й округ «Северный створ»"
+		location = 9100
+		division_template = "Караул заставы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "9-й округ «Южный рейд»"
+		location = 8011
+		division_template = "Караул заставы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "10-й округ «Форт Сейрон»"
+		location = 3443
+		division_template = "Караул заставы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "11-й округ «Кольцевой пост»"
+		location = 3082
+		division_template = "Караул заставы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "12-й округ «Тихий берег»"
+		location = 5973
+		division_template = "Караул заставы"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+}

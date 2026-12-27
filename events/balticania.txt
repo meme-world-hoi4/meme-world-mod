@@ -126,9 +126,7 @@ country_event = {
 		SER = {
 		division_template = {
 			name = "Sersiya Militia"
-			division_names_group = SER_INF_01
 			priority = 0
-			template_counter = GFX_div_templ_7_large
 			regiments = {
 				infantry = { x = 0 y = 0 }
 				infantry = { x = 0 y = 1 }
@@ -318,3 +316,5 @@ country_event = {
 }
 }
 
+
+country_event = { id = balticania.9 title = balticania.9.t desc = balticania.9.d is_triggered_only = yes picture = GFX_report_event_generic_military_parade option = { name = balticania.9.a } }

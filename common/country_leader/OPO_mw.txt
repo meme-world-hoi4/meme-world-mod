@@ -1,0 +1,7 @@
+leader_traits = {
+	OPO_mw_second_president = {
+		random = no
+		stability_factor = 0.10
+		political_power_factor = -0.005
+	}
+}

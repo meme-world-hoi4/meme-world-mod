@@ -1,0 +1,1 @@
+characters = { KAL_Kalinia_Second = { name = KAL_Kalinia_Second portraits = { civilian = { large = "gfx/leaders/Europe/Portrait_Europe_Generic_3.dds" } } country_leader = { ideology = conservatism expire = "2050.1.1" } } }

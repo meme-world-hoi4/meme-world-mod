@@ -11,7 +11,7 @@ country_event = {
 	id = stability.3
 	title = stability.3.t	
 	desc = stability.3.desc	#
-	picture = GFX_					# 
+	picture = GFX_report_event_generic_military_parade
 	
 	hidden = yes
 
@@ -1227,7 +1227,7 @@ country_event = {
 	id = mutiny_event.1
 	title = mutiny_event.1.t	
 	desc = mutiny_event.1.desc	#
-	picture = GFX_report_event_japanese_soldiers					# 
+	picture = GFX_report_event_japanese_soldiers_01
 		
 	is_triggered_only = yes
 	
@@ -1290,7 +1290,7 @@ country_event = {
 	id = mutiny_event.4
 	title = mutiny_event.4.t	
 	desc = mutiny_event.4.desc	#
-	picture = GFX_report_event_czech_soldier_01					# 
+	picture = GFX_report_event_czech_soldiers_01
 		
 	is_triggered_only = yes
 	
@@ -1354,7 +1354,7 @@ country_event = {
 	id = mutiny_event.7
 	title = mutiny_event.7.t	
 	desc = mutiny_event.7.desc	#
-	picture = GFX_report_event_nra_march					# 
+	picture = GFX_report_event_generic_military_parade
 		
 	is_triggered_only = yes
 	

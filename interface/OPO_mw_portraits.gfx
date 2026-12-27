@@ -1,0 +1,214 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_gestat"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_gestat.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_hatakin_alt"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_hatakin_alt.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekinesky_civ"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekinesky_civ.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekocchi"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekocchi.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_maestro"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_maestro.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_american"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_american.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_kekotsky"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_kekotsky.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_bashar"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_bashar.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_gestat"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_gestat.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_donbassovich"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_donbassovich.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_kekowsky"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_kekowsky.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_kekinesky"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_kekinesky.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_hatakin"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_hatakin.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_soserman"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_soserman.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_bashar"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_bashar.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekmmel"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekmmel.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekotsky"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekotsky.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekano"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekano.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekinesky"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekinesky.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekmmel_alt"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekmmel_alt.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_dergunov_alt"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_dergunov_alt.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekotsky_alt"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekotsky_alt.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekano_civ"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekano_civ.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kolmyk"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kolmyk.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_kolmyk"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_kolmyk.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kolmyk_alt"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kolmyk_alt.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_kekano"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_kekano.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_kekelman"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_kekelman.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_kekmmel"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_kekmmel.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_kekvitsky"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_kekvitsky.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_keyuzfavich"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_keyuzfavich.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_hatakin"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_hatakin.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_rarshich"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_rarshich.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_soserman"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_soserman.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekowsky"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekowsky.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_keyuzfavich"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_keyuzfavich.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_american"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_american.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekvitsky"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekvitsky.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekelman"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekelman.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_novik"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_novik.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_donbassovich"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_donbassovich.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_shvetsov"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_shvetsov.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_OPO_mw_shvetsov"
+		texturefile = "gfx/interface/ideas/OPO/idea_OPO_mw_shvetsov.dds"
+	}
+	spriteType = {
+		name = "GFX_Portrait_OPO_mw_kekir"
+		texturefile = "gfx/leaders/OPO/album/Portrait_OPO_mw_kekir.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OPO_mw_opomw_1"
+		texturefile = "gfx/event_pictures/OPO/opomw_1.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OPO_mw_opomw_4"
+		texturefile = "gfx/event_pictures/OPO/opomw_4.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OPO_mw_opomw_8"
+		texturefile = "gfx/event_pictures/OPO/opomw_8.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OPO_mw_opomw_10"
+		texturefile = "gfx/event_pictures/OPO/opomw_10.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OPO_mw_opolchenie_60"
+		texturefile = "gfx/event_pictures/OPO/opolchenie_60.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OPO_mw_opolchenie_62"
+		texturefile = "gfx/event_pictures/OPO/opolchenie_62.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OPO_mw_opolchenie_63"
+		texturefile = "gfx/event_pictures/OPO/opolchenie_63.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OPO_mw_opolchenie_64"
+		texturefile = "gfx/event_pictures/OPO/opolchenie_64.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_OPO_mw_opolchenie_65"
+		texturefile = "gfx/event_pictures/OPO/opolchenie_65.dds"
+	}
+}

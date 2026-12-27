@@ -1,0 +1,45 @@
+OPO_mw_reset_vote = {
+	clr_country_flag = opo_mw_call_vote
+	clr_country_flag = opo_mw_lobby_1
+	clr_country_flag = opo_mw_lobby_2
+	clr_country_flag = opo_mw_lobby_3
+	clr_country_flag = opo_mw_lobby_4
+	clr_country_flag = opo_mw_lobby_5
+}
+
+OPO_mw_resolve_vote = {
+	if = {
+		limit = { has_country_flag = opo_mw_benefit_vote }
+		clr_country_flag = opo_mw_benefit_vote
+		set_country_flag = opo_mw_benefit_done
+		if = {
+			limit = { check_variable = { opo_mw_votes > 10 } }
+			set_country_flag = opo_mw_benefit_pass
+			add_popularity = { ideology = communism popularity = 0.015 }
+			country_event = { id = opomw.2 }
+		}
+		else = {
+			add_political_power = -10
+			country_event = { id = opomw.3 }
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = opo_mw_exit_vote }
+		clr_country_flag = opo_mw_exit_vote
+		set_country_flag = opo_mw_union_done
+		if = {
+			limit = { OPO_mw_union_intact = no }
+			set_country_flag = opo_mw_leave
+			country_event = { id = opomw.7 }
+		}
+		else_if = {
+			limit = { check_variable = { opo_mw_votes > 10 } }
+			set_country_flag = opo_mw_leave
+			country_event = { id = opomw.5 }
+		}
+		else = {
+			country_event = { id = opomw.6 }
+		}
+	}
+	OPO_mw_reset_vote = yes
+}

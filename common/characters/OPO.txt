@@ -28,13 +28,14 @@ characters={
 	
 	OPO_Mark_Kekano={
 	name=OPO_Mark_Kekano
-	portraits={
-			army={
-				large="GFX_Portrait_Opolchenie_Mark_Kekano"
+		portraits = {
+			army = {
+				large = GFX_Portrait_OPO_mw_kekano
+				small = GFX_idea_OPO_mw_kekano
 			}
-			civilian={
-				large=GFX_Portrait_Opolchenie_Mark_Kekano_Civilwar
-				small=GFX_idea_opolchenie_mark_kekano
+			civilian = {
+				large = GFX_Portrait_OPO_mw_kekano_civ
+				small = GFX_idea_OPO_mw_kekano
 			}
 		}
 
@@ -58,9 +59,10 @@ characters={
 	
 	OPO_Erwin_Kekmmel={
 	name=OPO_Erwin_Kekmmel
-	portraits={
-			army={
-				large="GFX_Portrait_Opolchenie_Erwin Kekmmel"
+		portraits = {
+			army = {
+				large = GFX_Portrait_OPO_mw_kekmmel
+				small = GFX_idea_OPO_mw_kekmmel
 			}
 		}
 
@@ -93,7 +95,6 @@ characters={
 		advisor = {
             slot = political_advisor
             idea_token = emperor_kekron
-            ledger = political_advisor
             traits = { member_emperor_family }
         }
 	}
@@ -102,13 +103,14 @@ characters={
 
 	OPO_Edward_Kekinesky={
 	name=OPO_Edward_Kekinesky
-	portraits={
-			army={
-				large="GFX_Portrait_Opolchenie_Edward_Kekinesky"
+		portraits = {
+			army = {
+				large = GFX_Portrait_OPO_mw_kekinesky
+				small = GFX_idea_OPO_mw_kekinesky
 			}
-			civilian={
-				large=GFX_Portrait_Opolchenie_Edward_Kekinesky
-				small=GFX_idea_opolchenie_edward_kekinesky
+			civilian = {
+				large = GFX_Portrait_OPO_mw_kekinesky_civ
+				small = GFX_idea_OPO_mw_kekinesky
 			}
 		}
 
@@ -137,17 +139,16 @@ characters={
 	
 	OPO_Andrew_American={
 		name="OPO_Andrew_American"
-		portraits={
-			civilian={
-				large=GFX_Portrait_Opolchenie_Andrew_American
-				small=GFX_idea_opolchenie_andrew_american
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_OPO_mw_american
+				small = GFX_idea_OPO_mw_american
 			}
 		}
 		
 		advisor = {
             slot = political_advisor
             idea_token = andrew_american
-            ledger = political_advisor
             traits = { people_love_target }
         }
 	}
@@ -156,10 +157,10 @@ characters={
 	
 	OPO_Ernst_Kekelman={
 		name="OPO_Ernst_Kekelman"
-		portraits={
-			civilian={
-				large=GFX_Portrait_Opolchenie_Ernst_Kekelman
-				small=GFX_idea_opolchenie_ernst_kekelman
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_OPO_mw_kekelman
+				small = GFX_idea_OPO_mw_kekelman
 			}
 		}
 		country_leader={
@@ -170,25 +171,25 @@ characters={
 		advisor = {
             slot = political_advisor
             idea_token = ernst_kekelman
-            ledger = political_advisor
             traits = { labour_union_leader }
         }
 	}
 	
 		OPO_Enver_Kekir={
 		name="OPO_Enver_Kekir"
-		portraits={
-			civilian={
-				large=GFX_Portrait_Opolchenie_Enver_Kekir
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_OPO_mw_kekir
 			}
 		}
 	}
 	
 	OPO_Lev_Kekotsky={
 	name=OPO_Lev_Kekotsky
-	portraits={
-			army={
-				large="GFX_Portrait_Opolchenie_Lev_Kekotsky"
+		portraits = {
+			army = {
+				large = GFX_Portrait_OPO_mw_kekotsky
+				small = GFX_idea_OPO_mw_kekotsky
 			}
 		}
 
@@ -207,64 +208,64 @@ characters={
 	
 	OPO_Keklian_Keyuzfavich={
 		name="OPO_Keklian_Keyuzfavich"
-		portraits={
-			civilian={
-				small=GFX_idea_opolchenie_keklian_keyuzfavich
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_OPO_mw_keyuzfavich
+				small = GFX_idea_OPO_mw_keyuzfavich
 			}
 		}
 		
 		advisor = {
             slot = political_advisor
             idea_token = keklian_keyuzfavich
-            ledger = political_advisor
             traits = { first_class_economist }
         }
 	}
 	
 	OPO_Kek_Donsbassovich={
 		name="OPO_Kek_Donsbassovich"
-		portraits={
-			civilian={
-				small=GFX_idea_opolchenie_kek_donbassovich
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_OPO_mw_donbassovich
+				small = GFX_idea_OPO_mw_donbassovich
 			}
 		}
 		
 		advisor = {
             slot = political_advisor
             idea_token = kek_donbassovich
-            ledger = political_advisor
             traits = { trade_diplomat }
         }
 	}
 	
 	OPO_Kekashi_Hatakin={
 		name="OPO_Kekashi_Hatakin"
-		portraits={
-			civilian={
-				small=GFX_idea_opolchenie_kekashi_hatakin
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_OPO_mw_hatakin
+				small = GFX_idea_OPO_mw_hatakin
 			}
 		}
 		
 		advisor = {
             slot = political_advisor
             idea_token = kekashi_hatakin
-            ledger = political_advisor
             traits = { socialist_scientist }
         }
 	}
 	
 	OPO_Joseph_Kekowsky={
 		name="OPO_Joseph_Kekowsky"
-		portraits={
-			civilian={
-				small=GFX_idea_opolchenie_joseph_kekowsky
+		portraits = {
+			civilian = {
+				large = GFX_Portrait_OPO_mw_kekowsky
+				small = GFX_idea_OPO_mw_kekowsky
 			}
 		}
 		
 		advisor = {
             slot = political_advisor
             idea_token = joseph_kekowsky
-            ledger = political_advisor
             traits = { head_of_intelligence }
 			allowed = {
 				original_tag = OPO
@@ -275,9 +276,10 @@ characters={
 	
 	OPO_Sesailo_Soserman={
 		name="OPO_Sesailo_Soserman"
-		portraits={
-			army={
-				large=GFX_Portrait_Opolchenie_Sesailo_Soserman
+		portraits = {
+			army = {
+				large = GFX_Portrait_OPO_mw_soserman
+				small = GFX_idea_OPO_mw_soserman
 			}
 		}
 		

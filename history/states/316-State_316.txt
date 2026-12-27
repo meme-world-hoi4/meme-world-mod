@@ -1,9 +1,15 @@
-state={
-	id=316
-	name="STATE_316"
-	provinces={
-		35 1282 5585 5799 9185 17170 
-	}
-	manpower = 10000
+state = {
+	id = 316
+	name = "STATE_316"
+	manpower = 32500
 	state_category = rural
+	provinces = { 35 1282 5585 5799 9185 17170 }
+	history = {
+		owner = SMK
+		controller = SMK
+		add_core_of = SMK
+		buildings = {
+			infrastructure = 1
+		}
+	}
 }

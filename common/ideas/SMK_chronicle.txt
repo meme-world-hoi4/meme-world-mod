@@ -1,0 +1,7 @@
+ideas = {
+ country = {
+  SMK_windows = { picture = particular_social_care allowed = { always = no } allowed_civil_war = { always = yes } removal_cost = -1 modifier = { monthly_population = 0.12 stability_factor = 0.03 } }
+  SMK_ether = { picture = middle_education allowed = { always = no } allowed_civil_war = { always = yes } removal_cost = -1 modifier = { research_speed_factor = 0.04 civilian_intel_to_others = 0.05 } }
+  SMK_book = { picture = parlament_republic allowed = { always = no } allowed_civil_war = { always = yes } removal_cost = -1 modifier = { stability_factor = 0.04 political_power_factor = 0.08 } }
+ }
+}

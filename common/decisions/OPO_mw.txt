@@ -1,0 +1,71 @@
+OPO_mw_contacts = {
+	OPO_mw_loan = {
+		icon = generic_industry
+		priority = 60
+		allowed = { original_tag = OPO }
+		visible = { has_completed_focus = OPO_visit_kekan_city }
+		available = { has_capitulated = no OPO_mw_union_intact = yes }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { base = 1 }
+		complete_effect = {
+			add_timed_idea = { idea = OPO_mw_credit days = 10 }
+		}
+	}
+	OPO_mw_capital = {
+		icon = generic_construction
+		priority = 60
+		allowed = { original_tag = OPO }
+		visible = { has_completed_focus = OPO_visit_kekan_city }
+		available = { has_capitulated = no OPO_mw_union_intact = yes }
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { base = 1 }
+		complete_effect = {
+			add_timed_idea = { idea = OPO_mw_investment days = 10 }
+		}
+	}
+	OPO_mw_purchase = {
+		icon = generic_army_support
+		priority = 60
+		allowed = { original_tag = OPO }
+		visible = { has_completed_focus = OPO_visit_kekan_city }
+		available = { has_capitulated = no OPO_mw_union_intact = yes }
+		cost = 35
+		fire_only_once = yes
+		ai_will_do = { base = 1 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = OPO }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 100 producer = OPO }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 20 producer = OPO }
+		}
+	}
+	OPO_mw_advisers = {
+		icon = generic_army_support
+		priority = 60
+		allowed = { original_tag = OPO }
+		visible = { has_completed_focus = OPO_visit_kekan_city }
+		available = { has_capitulated = no OPO_mw_union_intact = yes }
+		cost = 35
+		fire_only_once = yes
+		ai_will_do = { base = 1 }
+		complete_effect = {
+			army_experience = 10
+			navy_experience = 10
+			air_experience = 10
+		}
+	}
+	OPO_mw_science = {
+		icon = generic_civil_support
+		priority = 60
+		allowed = { original_tag = OPO }
+		visible = { has_completed_focus = OPO_visit_kekan_city }
+		available = { has_capitulated = no OPO_mw_union_intact = yes }
+		cost = 40
+		fire_only_once = yes
+		ai_will_do = { base = 1 }
+		complete_effect = {
+			add_timed_idea = { idea = OPO_mw_scholars days = 10 }
+		}
+	}
+}

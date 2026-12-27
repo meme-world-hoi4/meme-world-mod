@@ -4,12 +4,12 @@
 
 
 
-#low stability selector event, hidden
+add_namespace = memevent
 country_event = {
 	id = memevent.1
 	title = memevent.1.t
 	desc = memevent.1.desc	#
-	picture = GFX_			# 
+	picture = GFX_report_event_generic_military_parade
 	
 	hidden = no
 	

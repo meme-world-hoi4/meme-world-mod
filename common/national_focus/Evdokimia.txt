@@ -201,7 +201,7 @@ focus_tree = {
 	}
 	focus = {
 		id = EVD_revision_law
-		icon = GFX_focus_renounce_the_treaty_of_triannon
+		icon = GFX_focus_renounce_the_treaty_of_trianon
 		cost = 1
 		prerequisite = {
 			focus = EVD_administrator
@@ -230,7 +230,7 @@ focus_tree = {
 	}
 	focus = {
 		id = EVD_support_commie
-		icon = GFX_focus_yug_pan_slavic_congress
+		icon = GFX_focus_YUG_pan_slavic_congress
 		cost = 1
 		prerequisite = {
 			focus = EVD_policy_focuses
@@ -1405,9 +1405,7 @@ random_owned_controlled_state = {
 						}
 					}
 				}
-				random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 1
-				}
 				add_building_construction = {
 					type = industrial_complex
 					level = 1
@@ -1503,9 +1501,7 @@ random_owned_controlled_state = {
 					level = 1
 					instant_build = yes
 				}
-				random_owned_controlled_state = {
 				add_extra_state_shared_building_slots = 1
-				}
 			}
 			random_owned_controlled_state = {
 				limit = {
@@ -2087,7 +2083,7 @@ hidden_effect = {
 				name = cr_bonus
 				bonus = 1.0
 				uses = 1
-				category = cl_tech
+				category = mio_cat_tech_all_cruiser_and_modules
 			}
 		}
 	}
@@ -2385,7 +2381,7 @@ hidden_effect = {
 	}
 	focus = {
 		id = EVD_rights_for_migrants
-		icon = GFX_focus_cze_german_puppet
+		icon = GFX_focus_CZE_german_puppet
 		cost = 1
 		prerequisite = {
 			focus = EVD_nationalisation_fascismm

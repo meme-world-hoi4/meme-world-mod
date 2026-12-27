@@ -3,6 +3,7 @@ ideologies = {
 	democratic = {
 
 		types = {
+			smk_school_blo = { can_be_randomly_selected = no }
 
 			conservatism = {
 			}
@@ -71,6 +72,7 @@ ideologies = {
 	communism = {
 
 		types = {
+			smk_school_ren = { can_be_randomly_selected = no }
 
 			marxism = {
 			}
@@ -132,6 +134,8 @@ ideologies = {
 	fascism = {
 
 		types = {
+			smk_school_kor = { can_be_randomly_selected = no }
+			smk_school_loc = { can_be_randomly_selected = no }
 
 			nazism = {
 			}
@@ -188,6 +192,10 @@ ideologies = {
 	neutrality = {
 
 		types = {
+			smk_school_sey = { can_be_randomly_selected = no }
+			smk_school_kes = { can_be_randomly_selected = no }
+			smk_school_tra = { can_be_randomly_selected = no }
+			smk_technocracy = { can_be_randomly_selected = no }
 
 			despotism  = {
 			}

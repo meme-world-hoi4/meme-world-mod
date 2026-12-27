@@ -1,0 +1,198 @@
+SMK_votes = {
+	SMK_recall = {
+		icon = generic_military
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK NOT = { has_country_flag = SMK_marshal } }
+		available = { SMK_quiet = yes }
+		cost = 200
+		fire_only_once = yes
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			SMK_marshal = yes
+		}
+	}
+	SMK_reform = {
+		icon = generic_civil_support
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK SMK_debate = yes has_idea = SMK_access }
+		available = { always = yes }
+		cost = 60
+		fire_only_once = yes
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			SMK_open = yes
+		}
+	}
+	SMK_public = {
+		icon = generic_speech
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK SMK_debate = yes }
+		available = { NOT = { has_idea = SMK_access } }
+		cost = 40
+		fire_only_once = yes
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			add_ideas = SMK_assembly
+		}
+	}
+	SMK_campaign_loc = {
+		icon = generic_political_rally
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK SMK_debate = yes }
+		available = { always = yes }
+		cost = 35
+		days_re_enable = 8
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			add_popularity = { ideology = fascism popularity = 0.12 } if = { limit = { has_idea = SMK_cab_gro } add_popularity = { ideology = fascism popularity = 0.05 } }
+		}
+	}
+	SMK_campaign_blo = {
+		icon = generic_political_rally
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK SMK_debate = yes }
+		available = { has_country_flag = SMK_marshal }
+		cost = 35
+		days_re_enable = 8
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			add_popularity = { ideology = democratic popularity = 0.12 } if = { limit = { has_idea = SMK_cab_kal } add_popularity = { ideology = democratic popularity = 0.05 } }
+		}
+	}
+	SMK_campaign_ren = {
+		icon = generic_political_rally
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK SMK_debate = yes }
+		available = { always = yes }
+		cost = 35
+		days_re_enable = 8
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			add_popularity = { ideology = communism popularity = 0.12 } if = { limit = { has_idea = SMK_cab_lys } add_popularity = { ideology = communism popularity = 0.05 } }
+		}
+	}
+	SMK_mandate = {
+		icon = generic_civil_support
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK SMK_debate = yes check_variable = { SMK_mandates < 2 } }
+		available = { always = yes }
+		cost = 45
+		days_re_enable = 7
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			add_to_variable = { SMK_mandates = 1 } add_stability = 0.01
+		}
+	}
+	SMK_ban = {
+		icon = generic_police_action
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK SMK_debate = yes }
+		available = { has_completed_focus = SMK_register NOT = { focus_progress = { focus = SMK_verdict progress > 0 } } }
+		cost = 80
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_country_flag = SMK_sealed add_ideas = monoparty country_event = { id = smk.5 }
+		}
+	}
+}
+SMK_vaults = {
+	SMK_cult = {
+		icon = generic_political_rally
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK SMK_cult_active = yes }
+		available = { always = yes }
+		cost = 25
+		days_re_enable = 5
+		ai_will_do = { base = 5 }
+		complete_effect = {
+			add_to_variable = { SMK_cult_power = 10 } add_stability = -0.01 if = { limit = { check_variable = { SMK_cult_power > 49 } } set_country_flag = SMK_riot country_event = { id = smk.8 } }
+		}
+	}
+	SMK_purge = {
+		icon = generic_arrest
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK SMK_cult_active = yes }
+		available = { always = yes }
+		cost = 80
+		fire_only_once = yes
+		ai_will_do = { base = 1 }
+		complete_effect = {
+			remove_ideas = SMK_rumour SMK_choose_sey = yes add_stability = 0.03 set_variable = { SMK_cult_power = 0 }
+		}
+	}
+}
+SMK_border = {
+	SMK_gift_bst = {
+		icon = generic_industry
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK has_completed_focus = SMK_embassy_bst country_exists = BST }
+		available = { is_subject = no has_war = no has_civil_war = no BST = { is_subject = no has_war = no has_civil_war = no is_in_faction = no has_capitulated = no } }
+		cost = 60
+		fire_only_once = yes
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			BST = { add_opinion_modifier = { target = SMK modifier = SMK_trade } } set_country_flag = SMK_gift_bst
+		}
+	}
+	SMK_offer_bst = {
+		icon = generic_form_nation
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK has_completed_focus = SMK_embassy_bst country_exists = BST has_completed_focus = SMK_treaty }
+		available = { has_country_flag = SMK_gift_bst is_subject = no has_war = no has_civil_war = no BST = { is_subject = no has_war = no has_civil_war = no is_in_faction = no has_capitulated = no } NOT = { has_country_flag = SMK_pending_bst } }
+		cost = 110
+		days_re_enable = 45
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			set_country_flag = { flag = SMK_pending_bst days = 15 } BST = { country_event = { id = smk.20 } }
+		}
+	}
+	SMK_ult_bst = {
+		icon = generic_break_treaty
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK has_completed_focus = SMK_embassy_bst country_exists = BST has_country_flag = SMK_refused_bst }
+		available = { is_subject = no has_war = no has_civil_war = no BST = { is_subject = no has_war = no has_civil_war = no is_in_faction = no has_capitulated = no } NOT = { has_country_flag = SMK_pending_bst } }
+		cost = 100
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			create_wargoal = { type = annex_everything target = BST } add_stability = -0.04
+		}
+	}
+	SMK_gift_per = {
+		icon = generic_industry
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK has_completed_focus = SMK_embassy_per country_exists = PER }
+		available = { is_subject = no has_war = no has_civil_war = no PER = { is_subject = no has_war = no has_civil_war = no is_in_faction = no has_capitulated = no } }
+		cost = 60
+		fire_only_once = yes
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			PER = { add_opinion_modifier = { target = SMK modifier = SMK_trade } } set_country_flag = SMK_gift_per
+		}
+	}
+	SMK_offer_per = {
+		icon = generic_form_nation
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK has_completed_focus = SMK_embassy_per country_exists = PER has_completed_focus = SMK_treaty }
+		available = { has_country_flag = SMK_gift_per is_subject = no has_war = no has_civil_war = no PER = { is_subject = no has_war = no has_civil_war = no is_in_faction = no has_capitulated = no } NOT = { has_country_flag = SMK_pending_per } }
+		cost = 110
+		days_re_enable = 45
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			set_country_flag = { flag = SMK_pending_per days = 15 } PER = { country_event = { id = smk.21 } }
+		}
+	}
+	SMK_ult_per = {
+		icon = generic_break_treaty
+		allowed = { original_tag = SMK }
+		visible = { tag = SMK has_completed_focus = SMK_embassy_per country_exists = PER has_country_flag = SMK_refused_per }
+		available = { is_subject = no has_war = no has_civil_war = no PER = { is_subject = no has_war = no has_civil_war = no is_in_faction = no has_capitulated = no } NOT = { has_country_flag = SMK_pending_per } }
+		cost = 100
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			create_wargoal = { type = annex_everything target = PER } add_stability = -0.04
+		}
+	}
+}

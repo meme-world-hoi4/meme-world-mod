@@ -3513,3 +3513,5 @@ spriteTypes = {
 		name = "GFX_memworld_news_event_013"
 		texturefile = "gfx/event_pictures/memworld_news_event_013.dds"
 	}
+
+}

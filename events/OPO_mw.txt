@@ -1,0 +1,249 @@
+add_namespace = opomw
+
+country_event = {
+	id = opomw.1
+	title = opomw.1.t
+	desc = opomw.1.d
+	picture = GFX_report_event_OPO_mw_opomw_1
+	is_triggered_only = yes
+	option = {
+		name = opomw.1.a
+		ai_chance = { factor = 75 }
+		OPO_mw_reset_vote = yes
+		set_variable = { opo_mw_votes = 14 }
+		set_country_flag = opo_mw_benefit_vote
+		add_political_power = -10
+	}
+	option = {
+		name = opomw.1.b
+		ai_chance = { factor = 25 }
+		OPO_mw_reset_vote = yes
+		set_variable = { opo_mw_votes = 10 }
+		set_country_flag = opo_mw_benefit_vote
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = opomw.2
+	title = opomw.2.t
+	desc = opomw.2.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	option = {
+		name = opomw.2.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = opomw.3
+	title = opomw.3.t
+	desc = opomw.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = opomw.3.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = opomw.4
+	title = opomw.4.t
+	desc = opomw.4.d
+	picture = GFX_report_event_OPO_mw_opomw_4
+	is_triggered_only = yes
+	option = {
+		name = opomw.4.a
+		ai_chance = { factor = 48 }
+		OPO_mw_reset_vote = yes
+		set_variable = { opo_mw_votes = 9 }
+		set_country_flag = opo_mw_exit_vote
+		add_political_power = -10
+	}
+	option = {
+		name = opomw.4.b
+		ai_chance = { factor = 52 }
+		OPO_mw_reset_vote = yes
+		set_variable = { opo_mw_votes = 5 }
+		set_country_flag = opo_mw_exit_vote
+	}
+}
+
+country_event = {
+	id = opomw.5
+	title = opomw.5.t
+	desc = opomw.5.d
+	picture = GFX_report_event_election_vote
+	is_triggered_only = yes
+	option = {
+		name = opomw.5.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = opomw.6
+	title = opomw.6.t
+	desc = opomw.6.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = opomw.6.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = opomw.7
+	title = opomw.7.t
+	desc = opomw.7.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = opomw.7.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = opomw.8
+	title = opomw.8.t
+	desc = opomw.8.d
+	picture = GFX_report_event_OPO_mw_opomw_8
+	is_triggered_only = yes
+	option = {
+		name = opomw.8.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = opomw.9
+	title = opomw.9.t
+	desc = opomw.9.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = opomw.9.a
+		ai_chance = { factor = 40 }
+		add_timed_idea = { idea = OPO_mw_investment days = 30 }
+	}
+	option = {
+		name = opomw.9.b
+		ai_chance = { factor = 35 }
+		add_timed_idea = { idea = OPO_mw_credit days = 30 }
+	}
+	option = {
+		name = opomw.9.c
+		ai_chance = { factor = 25 }
+		army_experience = 15
+		add_command_power = 10
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = opomw.10
+	title = opomw.10.t
+	desc = opomw.10.d
+	picture = GFX_report_event_OPO_mw_opomw_10
+	is_triggered_only = yes
+	trigger = { tag = FAL OPO = { has_country_flag = opo_mw_application } }
+	option = {
+		name = opomw.10.a
+		trigger = { is_faction_leader = yes OPO = { OPO_mw_can_apply = yes } }
+		ai_chance = { factor = 75 }
+		add_to_faction = OPO
+		OPO = {
+			clr_country_flag = opo_mw_application
+			country_event = { id = opomw.11 }
+		}
+	}
+	option = {
+		name = opomw.10.b
+		ai_chance = { factor = 25 }
+		OPO = { clr_country_flag = opo_mw_application country_event = { id = opomw.12 } }
+	}
+}
+
+country_event = {
+	id = opomw.11
+	title = opomw.11.t
+	desc = opomw.11.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = opomw.11.a
+		ai_chance = { factor = 1 }
+		add_political_power = 20
+	}
+}
+
+country_event = {
+	id = opomw.12
+	title = opomw.12.t
+	desc = opomw.12.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = opomw.12.a
+		ai_chance = { factor = 1 }
+		add_political_power = 10
+	}
+}
+
+country_event = {
+	id = opomw.13
+	title = opomw.13.t
+	desc = opomw.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = opomw.13.a
+		ai_chance = { factor = 55 }
+		add_political_power = -15
+		add_stability = 0.025
+		if = { limit = { country_exists = KEK } KEK = { add_opinion_modifier = { target = OPO modifier = OPO_mw_talks_op } } }
+	}
+	option = {
+		name = opomw.13.b
+		ai_chance = { factor = 45 }
+		add_political_power = 15
+		add_stability = -0.025
+		if = { limit = { country_exists = KEK } KEK = { add_opinion_modifier = { target = OPO modifier = OPO_mw_refusal_op } } }
+	}
+}
+
+country_event = {
+	id = opomw.14
+	title = opomw.14.t
+	desc = opomw.14.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = opomw.14.a
+		ai_chance = { factor = 55 }
+		add_political_power = -35
+		add_offsite_building = { type = industrial_complex level = 2 }
+	}
+	option = {
+		name = opomw.14.b
+		ai_chance = { factor = 45 }
+		add_timed_idea = { idea = OPO_investion_in_our_economy_tooltip days = 90 }
+	}
+}
+
+country_event = {
+	id = opomw.15
+	title = opomw.15.t
+	desc = opomw.15.d
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	option = {
+		name = opomw.15.a
+		ai_chance = { factor = 1 }
+		add_war_support = 0.02
+	}
+}

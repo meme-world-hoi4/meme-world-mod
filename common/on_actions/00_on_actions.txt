@@ -871,7 +871,7 @@ on_actions = {
 			limit = {
 				NOT = { has_idea = need_new_extra_slot_education_3 }
 			}
-			country_event = { id = genericc.3 }
+
 			add_ideas = need_new_extra_slot_education_3
 			remove_ideas = need_new_extra_slot_education_2
 		}
@@ -1100,14 +1100,13 @@ on_actions = {
 				}
 				OPO = {
 					NOT = { has_country_flag = OPO_fucked_up_with_timings_president }
+					NOT = { has_completed_focus = OPO_party_congress }
+					NOT = { focus_progress = { focus = OPO_party_congress progress > 0 } }
 				}
 				date > 2021.9.8
 				}
 			OPO = {
 				set_country_flag = OPO_fucked_up_with_timings_president
-			}
-			OPO = {
-				country_event = { id = opolchenie.1 days = 1 }
 			}
 			OPO = {
 			complete_national_focus = {
@@ -1131,6 +1130,8 @@ on_actions = {
 				}
 				OPO = {
 					NOT = { has_country_flag = OPO_fucked_up_with_timings_aro }
+					NOT = { has_completed_focus = OPO_party_congress }
+					NOT = { focus_progress = { focus = OPO_party_congress progress > 0 } }
 				}
 				date > 2021.9.17
 				}
@@ -1156,6 +1157,8 @@ on_actions = {
 				}
 				OPO = {
 					NOT = { has_country_flag = OPO_fucked_up_with_timings_elections_senate_first }
+					NOT = { has_completed_focus = OPO_party_congress }
+					NOT = { focus_progress = { focus = OPO_party_congress progress > 0 } }
 				}
 				date > 2021.9.22
 				}
@@ -1181,6 +1184,8 @@ on_actions = {
 				}
 				OPO = {
 					NOT = { has_country_flag = OPO_date_unknown_property_flag }
+					NOT = { has_completed_focus = OPO_party_congress }
+					NOT = { focus_progress = { focus = OPO_party_congress progress > 0 } }
 				}
 				date > 2021.9.18
 				}

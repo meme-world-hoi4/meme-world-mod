@@ -1,8 +1,7 @@
 capital = 215
 
 oob = "OPO_2021"
-set_air_oob = "OPO_2021_air_legacy"
-set_naval_oob = "OPO_2021_naval_mtg"
+
 
 2021.1.1 = {
 
@@ -87,8 +86,8 @@ if = {
 set_politics = {
 	ruling_party = democratic
 	last_election = "2021.1.1"
-	election_frequency = 1
-	elections_allowed = yes
+	election_frequency = 48
+	elections_allowed = no
 }
 
 set_popularities = {
@@ -437,10 +436,12 @@ add_opinion_modifier = {
 		modifier = KEK_start_kekan_state
 	}
 	
-create_equipment_variant = {
+if = {
+ limit = { has_dlc = "Man the Guns" }
+ create_equipment_variant = {
 		name = "Submarine Type A"
 		type = ship_hull_submarine_1
-		name_group = USA_SS_HISTORICAL
+
 		parent_version = 0
 		modules = {
 			fixed_ship_torpedo_slot = ship_torpedo_sub_1
@@ -453,7 +454,7 @@ create_equipment_variant = {
 create_equipment_variant = {
 		name = "Destroyer Type A"
 		type = ship_hull_light_1
-		name_group = USA_DD_HISTORICAL
+
 		parent_version = 0
 		modules = {
 			fixed_ship_battery_slot = ship_light_battery_1
@@ -470,7 +471,7 @@ create_equipment_variant = {
 	create_equipment_variant = {
 		name = "Destroyer Type B"
 		type = ship_hull_light_1
-		name_group = USA_DD_HISTORICAL
+
 		parent_version = 0
 		modules = {
 			fixed_ship_battery_slot = dp_light_battery_1
@@ -487,7 +488,7 @@ create_equipment_variant = {
 	create_equipment_variant = {
 			name = "Mid Range Battleship"	
 			type = ship_hull_heavy_1
-			name_group = USA_BB_HISTORICAL
+
 			parent_version = 0
 			modules = {
 				fixed_ship_battery_slot = ship_heavy_battery_1
@@ -497,7 +498,7 @@ create_equipment_variant = {
 				fixed_ship_engine_slot = heavy_ship_engine_1
 				fixed_ship_secondaries_slot = ship_secondaries_1
 				fixed_ship_armor_slot = ship_armor_bb_2
-				front_1_custom_slot = ship_secondaries_1
+				front_1_custom_slot = ship_heavy_battery_1
 				mid_1_custom_slot = ship_airplane_launcher_1
 				mid_2_custom_slot = ship_secondaries_1
 				rear_1_custom_slot = ship_heavy_battery_1
@@ -507,7 +508,7 @@ create_equipment_variant = {
 	create_equipment_variant = {
 			name = "Opolchenie Carrier Class"
 			type = ship_hull_carrier_1
-			name_group = USA_CV_HISTORICAL
+
 			parent_version = 0
 			modules = {
 				fixed_ship_deck_slot_1 = ship_deck_space
@@ -523,7 +524,7 @@ create_equipment_variant = {
 	create_equipment_variant = {
 		name = "Light Crusier Type A"
 		type = ship_hull_cruiser_1
-		name_group = USA_CL_HISTORICAL
+
 		parent_version = 0
 		modules = {
 			fixed_ship_battery_slot = ship_light_medium_battery_1
@@ -540,9 +541,29 @@ create_equipment_variant = {
 	}
 
 
-set_air_oob = "OPO_2021_air_legacy"
-			set_technology = {
-				fighter1 = 1
-			}
-	set_convoys = 30
+
+ set_naval_oob = "OPO_2021_naval_mtg"
+}
+if = {
+ limit = { NOT = { has_dlc = "Man the Guns" } }
+ set_naval_oob = "OPO_2021_naval_legacy"
+}
+if = {
+ limit = { NOT = { has_dlc = "By Blood Alone" } }
+ set_technology = { fighter1 = 1 }
+ set_air_oob = "OPO_2021_air_legacy"
+}
+if = {
+ limit = { has_dlc = "By Blood Alone" }
+ create_equipment_variant = {
+  name = "OPO I-21"
+  type = small_plane_airframe_0
+  modules = {
+   fixed_main_weapon_slot = light_mg_2x
+   engine_type_slot = engine_1_1x
+  }
+ }
+ set_air_oob = "OPO_2021_air_bba"
+}
+set_convoys = 30
 }

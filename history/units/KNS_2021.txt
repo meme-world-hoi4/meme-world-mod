@@ -1,7 +1,7 @@
 ﻿division_template = {
 	name = "Strelkovaya Diviziya"
 
-	division_names_group = KEK_ARM_01
+
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -20,7 +20,7 @@
 division_template = {
 	name = "Nacionalnaya Gvardiya"
 
-	division_names_group = KEK_NGB_01
+
 
 	regiments = {
 		infantry = { x = 0 y = 0 }
@@ -98,10 +98,7 @@ units = {
 
 division = {
 		#name = "1"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 1
-		}
+		name = "1. Nacionalnaya Gvardiya"
 		location = 15950
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.8
@@ -110,10 +107,7 @@ division = {
 	}
 division = {
 		#name = "2"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 2
-		}
+		name = "2. Nacionalnaya Gvardiya"
 		location = 15950
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.8
@@ -122,10 +116,7 @@ division = {
 	}
 division = {
 		#name = "3"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 3
-		}
+		name = "3. Nacionalnaya Gvardiya"
 		location = 15950
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.8
@@ -134,10 +125,7 @@ division = {
 	}
 division = {
 		#name = "4"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "4. Nacionalnaya Gvardiya"
 		location = 16001
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.8
@@ -146,10 +134,7 @@ division = {
 	}
 division = {
 		#name = "5"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "5. Nacionalnaya Gvardiya"
 		location = 8853
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.5
@@ -158,10 +143,7 @@ division = {
 	}
 division = {
 		#name = "6"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 4
-		}
+		name = "6. Nacionalnaya Gvardiya"
 		location = 6643
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.7
@@ -173,10 +155,7 @@ division = {
 	
 division = {
 		#name = "7"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 7
-		}
+		name = "7. Nacionalnaya Gvardiya"
 		location = 1031
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.8
@@ -185,10 +164,7 @@ division = {
 	}
 division = {
 		#name = "8"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 8
-		}
+		name = "8. Nacionalnaya Gvardiya"
 		location = 1031
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.8
@@ -197,10 +173,7 @@ division = {
 	}
 division = {
 		#name = "9"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 9
-		}
+		name = "9. Nacionalnaya Gvardiya"
 		location = 6358
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.8
@@ -211,10 +184,7 @@ division = {
 ####### ракушинка
 division = {
 		#name = "10"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 10
-		}
+		name = "10. Nacionalnaya Gvardiya"
 		location = 6025
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.8
@@ -223,10 +193,7 @@ division = {
 	}
 division = {
 		#name = "11"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 11
-		}
+		name = "11. Nacionalnaya Gvardiya"
 		location = 6025
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.8
@@ -235,10 +202,7 @@ division = {
 	}
 division = {
 		#name = "12"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 12
-		}
+		name = "12. Nacionalnaya Gvardiya"
 		location = 16108
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.5
@@ -248,10 +212,7 @@ division = {
 	
 division = {
 		#name = "13"
-		division_name = {    # New syntax for compatibility with name lists
-			is_name_ordered = yes
-			name_order = 13
-		}
+		name = "13. Nacionalnaya Gvardiya"
 		location = 21681
 		division_template = "Nacionalnaya Gvardiya"
 		start_equipment_factor = 0.7

@@ -38,7 +38,7 @@ OPO_congress = {
 
 		timeout_effect = {
 		hidden_effect = {
-			country_event = opolchenie.46
+			if = { limit = { NOT = { has_completed_focus = OPO_party_congress } } country_event = opolchenie.46 }
 		}
 		custom_effect_tooltip = OPO_senate_start_session_tt
 		custom_effect_tooltip = OPO_senate_can_make_laws_tt
@@ -243,6 +243,7 @@ OPO_congress = {
 	visible = {
 			country_exists = OPO
 			NOT = { has_completed_focus = OPO_open_senate }
+			NOT = { has_completed_focus = OPO_party_congress }
 			NOT = { has_country_flag = time_to_create_law_project_flag }
 		}
 
@@ -258,320 +259,126 @@ OPO_congress = {
 	################## 
 	################## 
 
-	OPO_discuss_with_znamya_kekina = {
-	
-	ai_will_do = {
-			base = 10
-			modifier = {
-				factor = 100
-				date > 2021.09.30
-			}
-			modifier = {
-				factor = 150
-				date > 2021.10.10
-			}
-		}
-		
-	days_remove = 3
-
+	OPO_mw_vote_benefits = {
 		icon = generic_political_discourse
+		priority = 120
+		allowed = { original_tag = OPO }
+		activation = { has_country_flag = opo_mw_benefit_vote }
+		available = { has_country_flag = opo_mw_call_vote }
+		days_mission_timeout = 15
+		is_good = yes
+		complete_effect = { OPO_mw_resolve_vote = yes }
+		timeout_effect = { OPO_mw_resolve_vote = yes }
+	}
 
-		allowed = {
-			original_tag = OPO
-		}
+	OPO_mw_vote_denounce = {
+		icon = generic_political_discourse
+		priority = 120
+		allowed = { original_tag = OPO }
+		activation = { has_country_flag = opo_mw_exit_vote }
+		available = { has_country_flag = opo_mw_call_vote }
+		days_mission_timeout = 15
+		is_good = yes
+		complete_effect = { OPO_mw_resolve_vote = yes }
+		timeout_effect = { OPO_mw_resolve_vote = yes }
+	}
 
-		available = {
-			OPO = { has_capitulated = no }
-			OPO = { is_in_faction = yes }
-			BST = { is_in_faction = no }
-			country_exists = BST
-		}
-
+	OPO_discuss_with_znamya_kekina = {
+		icon = generic_political_discourse
+		priority = 89
+		allowed = { original_tag = OPO }
+		visible = { OR = { has_country_flag = opo_mw_benefit_vote has_country_flag = opo_mw_exit_vote } NOT = { has_country_flag = opo_mw_lobby_1 } }
+		available = { has_capitulated = no NOT = { has_country_flag = opo_mw_call_vote } }
 		cost = 10
-
-		fire_only_once = yes
-
-
-		visible = {
-			country_exists = OPO
-			has_completed_focus = OPO_open_senate
-			has_country_flag = time_to_create_law_project_flag
-		}
-
+		fire_only_once = no
+		ai_will_do = { base = 4 modifier = { factor = 0 check_variable = { opo_mw_votes > 10 } } modifier = { factor = 0 has_country_flag = opo_mw_exit_vote check_variable = { opo_mw_votes < 9 } } }
 		complete_effect = {
-			BST = { country_event = { id = gardernia.1 hours = 72 } }
+			set_country_flag = opo_mw_lobby_1
+			add_to_variable = { opo_mw_votes = 1 }
 		}
 	}
-	
+
 	OPO_buy_znamya_kekina_voices = {
-	
-	ai_will_do = {
-			base = 10
-			modifier = {
-				factor = 100
-				date > 2021.09.30
-			}
-			modifier = {
-				factor = 150
-				date > 2021.10.10
-			}
-		}
-		
-	days_remove = 3
-
-		icon = hol_attract_foreign_investors
-
-		allowed = {
-			original_tag = OPO
-		}
-
-		available = {
-			OPO = { has_capitulated = no }
-			OPO = { is_in_faction = yes }
-			BST = { is_in_faction = no }
-			country_exists = BST
-		}
-
+		icon = generic_political_discourse
+		priority = 88
+		allowed = { original_tag = OPO }
+		visible = { OR = { has_country_flag = opo_mw_benefit_vote has_country_flag = opo_mw_exit_vote } NOT = { has_country_flag = opo_mw_lobby_2 } }
+		available = { has_capitulated = no NOT = { has_country_flag = opo_mw_call_vote } }
 		cost = 15
-
-		fire_only_once = yes
-
-
-		visible = {
-			country_exists = OPO
-			has_completed_focus = OPO_open_senate
-			has_country_flag = time_to_create_law_project_flag
-		}
-
+		fire_only_once = no
+		ai_will_do = { base = 2 modifier = { factor = 0 check_variable = { opo_mw_votes > 10 } } modifier = { factor = 0 has_country_flag = opo_mw_exit_vote check_variable = { opo_mw_votes < 9 } } }
 		complete_effect = {
-			BST = { country_event = { id = gardernia.1 hours = 72 } }
+			set_country_flag = opo_mw_lobby_2
+			add_to_variable = { opo_mw_votes = 2 }
+			add_timed_idea = { idea = OPO_mw_corruption days = 10 }
 		}
 	}
-	
+
 	OPO_enter_in_contact_with_tnfo = {
-	
-	ai_will_do = {
-			base = 10
-			modifier = {
-				factor = 100
-				date > 2021.09.30
-			}
-			modifier = {
-				factor = 150
-				date > 2021.10.10
-			}
-		}
-		
-	days_remove = 3
-
-		icon = SWI_support_humanitarian_efforts
-
-		allowed = {
-			original_tag = OPO
-		}
-
-		available = {
-			OPO = { has_capitulated = no }
-			OPO = { is_in_faction = yes }
-			BST = { is_in_faction = no }
-			country_exists = BST
-		}
-
+		icon = generic_political_discourse
+		priority = 87
+		allowed = { original_tag = OPO }
+		visible = { OR = { has_country_flag = opo_mw_benefit_vote has_country_flag = opo_mw_exit_vote } NOT = { has_country_flag = opo_mw_lobby_3 } }
+		available = { has_capitulated = no NOT = { has_country_flag = opo_mw_call_vote } }
 		cost = 30
-
-		fire_only_once = yes
-
-
-		visible = {
-			country_exists = OPO
-			has_completed_focus = OPO_open_senate
-			has_country_flag = time_to_create_law_project_flag
-		}
-
+		fire_only_once = no
+		ai_will_do = { base = 1 modifier = { factor = 0 check_variable = { opo_mw_votes > 10 } } modifier = { factor = 0 has_country_flag = opo_mw_exit_vote check_variable = { opo_mw_votes < 9 } } }
 		complete_effect = {
-			BST = { country_event = { id = gardernia.1 hours = 72 } }
+			set_country_flag = opo_mw_lobby_3
+			add_to_variable = { opo_mw_votes = 1 }
+			add_popularity = { ideology = communism popularity = 0.01 }
 		}
 	}
-	
+
 	OPO_make_threat_for_senators_dpro = {
-	
-	ai_will_do = {
-			base = 10
-			modifier = {
-				factor = 100
-				date > 2021.09.30
-			}
-			modifier = {
-				factor = 150
-				date > 2021.10.10
-			}
-		}
-		
-	days_remove = 3
-
-		icon = generic_civil_support
-
-		allowed = {
-			original_tag = OPO
-		}
-
-		available = {
-			OPO = { has_capitulated = no }
-			OPO = { is_in_faction = yes }
-			BST = { is_in_faction = no }
-			country_exists = BST
-		}
-
+		icon = generic_political_discourse
+		priority = 86
+		allowed = { original_tag = OPO }
+		visible = { OR = { has_country_flag = opo_mw_benefit_vote has_country_flag = opo_mw_exit_vote } NOT = { has_country_flag = opo_mw_lobby_4 } }
+		available = { has_capitulated = no NOT = { has_country_flag = opo_mw_call_vote } }
 		cost = 30
-
-		fire_only_once = yes
-
-
-		visible = {
-			country_exists = OPO
-			has_completed_focus = OPO_open_senate
-			has_country_flag = time_to_create_law_project_flag
-		}
-
+		fire_only_once = no
+		ai_will_do = { base = 1 modifier = { factor = 0 check_variable = { opo_mw_votes > 10 } } modifier = { factor = 0 has_country_flag = opo_mw_exit_vote check_variable = { opo_mw_votes < 9 } } }
 		complete_effect = {
-			BST = { country_event = { id = gardernia.1 hours = 72 } }
+			set_country_flag = opo_mw_lobby_4
+			add_to_variable = { opo_mw_votes = 1 }
+			add_timed_idea = { idea = OPO_mw_pressure days = 10 }
 		}
 	}
-	
+
 	OPO_blackmail_senators_kpo = {
-	
-	ai_will_do = {
-			base = 10
-			modifier = {
-				factor = 100
-				date > 2021.09.30
-			}
-			modifier = {
-				factor = 150
-				date > 2021.10.10
-			}
-		}
-		
-	days_remove = 3
-
-		icon = SWI_support_humanitarian_efforts
-
-		allowed = {
-			original_tag = OPO
-		}
-
-		available = {
-			OPO = { has_capitulated = no }
-			OPO = { is_in_faction = yes }
-			BST = { is_in_faction = no }
-			country_exists = BST
-		}
-
+		icon = generic_political_discourse
+		priority = 85
+		allowed = { original_tag = OPO }
+		visible = { OR = { has_country_flag = opo_mw_benefit_vote has_country_flag = opo_mw_exit_vote } NOT = { has_country_flag = opo_mw_lobby_5 } }
+		available = { has_capitulated = no NOT = { has_country_flag = opo_mw_call_vote } }
 		cost = 30
-
-		fire_only_once = yes
-
-
-		visible = {
-			country_exists = OPO
-			has_completed_focus = OPO_open_senate
-			has_country_flag = time_to_create_law_project_flag
-		}
-
+		fire_only_once = no
+		ai_will_do = { base = 1 modifier = { factor = 0 check_variable = { opo_mw_votes > 10 } } modifier = { factor = 0 has_country_flag = opo_mw_exit_vote check_variable = { opo_mw_votes < 9 } } }
 		complete_effect = {
-			BST = { country_event = { id = gardernia.1 hours = 72 } }
+			set_country_flag = opo_mw_lobby_5
+			add_to_variable = { opo_mw_votes = 1 }
+			add_timed_idea = { idea = OPO_mw_pressure days = 10 }
 		}
 	}
 
+	OPO_mw_finish = {
+		icon = generic_civil_support
+		priority = 75
+		allowed = { original_tag = OPO }
+		visible = { OR = { has_country_flag = opo_mw_benefit_vote has_country_flag = opo_mw_exit_vote } }
+		available = { has_capitulated = no NOT = { has_country_flag = opo_mw_call_vote } }
+		cost = 0
+		fire_only_once = no
+		ai_will_do = { base = 0 modifier = { add = 20 check_variable = { opo_mw_votes > 10 } } }
+		complete_effect = {
+			set_country_flag = opo_mw_call_vote
+		}
+	}
 }
-
-###########################################################################
 
 OPO_call_help_weapon = {
 
-
-
-########################################################################### ТУЛТИПЫ
-	OPO_call_help_from_evd = {
-		
-	days_remove = 1
-
-		icon = opo_peace_with_evd
-
-		allowed = {
-			original_tag = OPO
-		}
-
-		available = {
-			country_exists = OPO
-			country_exists = EVD
-		}
-
-		cost = 0
-
-		fire_only_once = yes
-
-
-		visible = {
-			NOT = { country_exists = OPO }
-		}
-
-		complete_effect = {
-			
-		}
-	}
-	
-	OPO_call_help_from_jjk = {
-	
-	allowed = {
-			original_tag = OPO
-		}
-
-		available = {
-			country_exists = OPO
-			country_exists = EVD
-		}
-
-		cost = 0
-
-		fire_only_once = yes
-
-
-		visible = {
-			NOT = { country_exists = OPO }
-		}
-
-		complete_effect = {
-			
-		}
-	}
-	
-	OPO_dialog_with_kek = {
-	
-	allowed = {
-			original_tag = OPO
-		}
-
-		available = {
-			country_exists = OPO
-			country_exists = EVD
-		}
-
-		cost = 0
-
-		fire_only_once = yes
-
-
-		visible = {
-			NOT = { country_exists = OPO }
-		}
-
-		complete_effect = {
-			
-		}
-	}
-
-##########################################################
 
 
 	OPO_peace_with_evdokimia = {
@@ -1180,70 +987,17 @@ OPO_trade_weapon_others = {
 }
 
 OPO_ses_desicions = {
- 
-OPO_declare_peoples_brotherhood = {
-	
-	icon = opo_buy_weapons
-	
-	allowed = {
-			original_tag = OPO
-		}
-
-		available = {
-			country_exists = OPO
-			country_exists = FAL
-		}
-
-		cost = 25
-
-		fire_only_once = yes 
-
-
-		visible = {
-			original_tag = OPO
-			has_country_flag = OPO_ses_war_start
-		}
-
-		complete_effect = {
-			
-		}
-	}
-	
-# OPO_state_declare_peoples_brotherhood = {
-#	
-#	icon = opo_buy_weapons
-#	
-#	allowed = {
-#			original_tag = OPO
-#		}
-#
-#		available = {
-#			country_exists = OPO
-#			country_exists = FAL
-#		}
-#
-#		cost = 25
-#
-#		fire_only_once = yes 
-#
-#		highlight_states = {
-#			highlight_state_targets = {
-#				state = 418
-#			}
-#			highlight_color_while_active = 3
-#			highlight_color_before_active = 3
-#		}
-#
-#		visible = {
-#			original_tag = OPO
-#			has_country_flag = OPO_ses_war_start
-#		}
-#
-#		complete_effect = {
-#			
-#		}
-#}
-	
-	
-
+ OPO_declare_peoples_brotherhood = {
+  icon = generic_civil_support
+  allowed = { original_tag = OPO }
+  available = { has_war_with = SSO }
+  cost = 25
+  fire_only_once = yes
+  visible = { has_war_with = SSO }
+  complete_effect = {
+   add_stability = 0.04
+   add_to_variable = { current_opo_progressbar_submission = 1 }
+   clamp_variable = { var = current_opo_progressbar_submission min = 1 max = 9 }
+  }
+ }
 }

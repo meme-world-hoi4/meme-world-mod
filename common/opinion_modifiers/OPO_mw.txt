@@ -1,0 +1,8 @@
+opinion_modifiers = {
+	OPO_mw_talks_op = { value = 15 days = 180 }
+	OPO_mw_union_op = { value = 50 days = 180 }
+	OPO_mw_exit_op = { value = -30 days = 180 }
+	OPO_mw_partners_op = { value = 20 days = 180 }
+	OPO_mw_refusal_op = { value = -10 days = 180 }
+	OPO_mw_closed_op = { value = -40 days = 180 }
+}

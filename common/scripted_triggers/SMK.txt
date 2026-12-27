@@ -1,0 +1,50 @@
+SMK_quiet = {
+	has_civil_war = no
+	has_capitulated = no
+	tag = SMK
+}
+SMK_ready = {
+	SMK_quiet = yes
+	has_country_flag = SMK_settled
+	NOT = { has_idea = SMK_split }
+}
+SMK_debate = {
+	has_completed_focus = SMK_arbiter
+	NOT = { has_country_flag = SMK_sealed }
+	NOT = { has_country_flag = SMK_settled }
+	SMK_quiet = yes
+}
+SMK_cult_active = {
+	has_country_flag = SMK_exile
+	NOT = { has_country_flag = SMK_settled }
+	NOT = { has_country_flag = SMK_riot }
+	SMK_quiet = yes
+}
+SMK_voice_loc = {
+	fascism > 0.299
+}
+SMK_voice_ren = {
+	communism > 0.299
+}
+SMK_voice_blo = {
+	has_country_flag = SMK_marshal
+	democratic > 0.299
+}
+SMK_voice_tra = {
+	check_variable = { SMK_mandates > 1 }
+}
+SMK_voice = {
+	OR = { SMK_voice_loc = yes SMK_voice_ren = yes SMK_voice_blo = yes SMK_voice_tra = yes }
+}
+SMK_union_possible = {
+	owns_state = 313 controls_state = 313 is_subject = no has_war = no
+	owns_state = 323 controls_state = 323
+	owns_state = 69 controls_state = 69
+	owns_state = 80 controls_state = 80
+	owns_state = 73 controls_state = 73
+	owns_state = 186 controls_state = 186
+	owns_state = 377 controls_state = 377
+	owns_state = 384 controls_state = 384
+	owns_state = 394 controls_state = 394
+	owns_state = 408 controls_state = 408
+}

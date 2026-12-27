@@ -1,0 +1,147 @@
+characters = {
+	SMK_sey = {
+		name = SMK_sey
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_sey }
+		}
+		country_leader = {
+			ideology = smk_school_sey desc = SMK_bio_sey expire = "2070.1.1" traits = { SMK_leader_sey }
+		}
+	}
+	SMK_kes = {
+		name = SMK_kes
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_kes }
+		}
+	}
+	SMK_ren = {
+		name = SMK_ren
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_ren }
+		}
+	}
+	SMK_kor = {
+		name = SMK_kor
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_kor }
+		}
+	}
+	SMK_loc = {
+		name = SMK_loc
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_loc }
+		}
+	}
+	SMK_tra = {
+		name = SMK_tra
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_tra }
+		}
+	}
+	SMK_blo = {
+		name = SMK_blo
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_blo small = GFX_idea_SMK_blo }
+			army = { large = GFX_Portrait_SMK_blo small = GFX_idea_SMK_blo }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SMK_cab_blo
+			visible = { has_country_flag = SMK_marshal }
+			ledger = army
+			cost = 0
+			traits = { SMK_staff_blo }
+			ai_will_do = { factor = 2 }
+		}
+	}
+	SMK_gro = {
+		name = SMK_gro
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_gro small = GFX_idea_SMK_gro }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SMK_cab_gro
+			cost = 100
+			traits = { SMK_staff_gro }
+			ai_will_do = { factor = 2 }
+		}
+	}
+	SMK_mel = {
+		name = SMK_mel
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_mel small = GFX_idea_SMK_mel }
+			army = { large = GFX_Portrait_SMK_mel small = GFX_idea_SMK_mel }
+		}
+		corps_commander = {
+			traits = { infantry_officer } skill = 4 attack_skill = 2 defense_skill = 5 planning_skill = 4 logistics_skill = 3
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = SMK_cab_mel
+			ledger = army
+			cost = 100
+			traits = { SMK_staff_mel }
+			ai_will_do = { factor = 2 }
+		}
+	}
+	SMK_kal = {
+		name = SMK_kal
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_kal small = GFX_idea_SMK_kal }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SMK_cab_kal
+			cost = 100
+			traits = { SMK_staff_kal }
+			ai_will_do = { factor = 2 }
+		}
+	}
+	SMK_vor = {
+		name = SMK_vor
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_vor small = GFX_idea_SMK_vor }
+			army = { large = GFX_Portrait_SMK_vor small = GFX_idea_SMK_vor }
+		}
+		corps_commander = {
+			traits = { career_officer } skill = 3 attack_skill = 2 defense_skill = 3 planning_skill = 3 logistics_skill = 5
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SMK_cab_vor
+			ledger = army
+			cost = 100
+			traits = { SMK_staff_vor }
+			ai_will_do = { factor = 2 }
+		}
+	}
+	SMK_lys = {
+		name = SMK_lys
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_lys small = GFX_idea_SMK_lys }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SMK_cab_lys
+			cost = 100
+			traits = { SMK_staff_lys }
+			ai_will_do = { factor = 2 }
+		}
+	}
+	SMK_esk = {
+		name = SMK_esk
+		portraits = {
+			civilian = { large = GFX_Portrait_SMK_esk small = GFX_idea_SMK_esk }
+			army = { large = GFX_Portrait_SMK_esk small = GFX_idea_SMK_esk }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SMK_cab_esk
+			ledger = navy
+			cost = 100
+			traits = { SMK_staff_esk }
+			ai_will_do = { factor = 2 }
+		}
+	}
+}

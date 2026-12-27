@@ -1,0 +1,62 @@
+# All MemeWorld countries, including SMK, use one set of naval goals.
+# Vanilla tag filters resolve to empty lists on this map.
+
+mw_naval_invasion_support = {
+	objective_type = naval_invasion_support
+	min_priority = 4
+	max_priority = 14
+}
+
+mw_mines_sweeping = {
+	objective_type = mines_sweeping
+	min_priority = 2
+	max_priority = 8
+}
+
+mw_naval_invasion_defense = {
+	objective_type = naval_invasion_defense
+	min_priority = 15
+	max_priority = 25
+}
+
+mw_coast_defense = {
+	objective_type = coast_defense
+	min_priority = 1
+	max_priority = 16
+}
+
+mw_convoy_protection = {
+	objective_type = convoy_protection
+	min_priority = 1
+	max_priority = 5
+}
+
+mw_convoy_raiding = {
+	objective_type = convoy_raiding
+	min_priority = 3
+	max_priority = 7
+}
+
+mw_naval_dominance = {
+	objective_type = naval_dominance
+	min_priority = 1
+	max_priority = 13
+}
+
+mw_mines_planting = {
+	objective_type = mines_planting
+	min_priority = 2
+	max_priority = 8
+}
+
+mw_training = {
+	objective_type = training
+	min_priority = 10
+	max_priority = 20
+}
+
+mw_naval_blockade = {
+	objective_type = naval_blockade
+	min_priority = 10
+	max_priority = 20
+}

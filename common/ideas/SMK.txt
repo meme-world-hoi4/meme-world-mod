@@ -1,0 +1,158 @@
+ideas = {
+	country = {
+		SMK_veil = {
+			picture = closed_economy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { enemy_operative_detection_chance_factor = 0.10 civilian_intel_to_others = -0.10 army_intel_to_others = -0.10 navy_intel_to_others = -0.10 airforce_intel_to_others = -0.10 enemy_justify_war_goal_time = 0.05 drift_defence_factor = 0.05 }
+		}
+		SMK_access = {
+			picture = controlled_opposition
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { political_power_factor = -0.10 monthly_population = -0.05 }
+		}
+		SMK_algorithm = {
+			picture = middle_education
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { political_power_gain = 10 political_power_factor = 0.05 stability_factor = -0.03 }
+		}
+		SMK_council = {
+			picture = parlament_republic
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { political_power_gain = 0.05 stability_factor = 0.05 drift_defence_factor = 0.10 }
+		}
+		SMK_fire = {
+			picture = command_economy_type
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = 0.06 production_factory_max_efficiency_factor = 0.03 }
+		}
+		SMK_shadow = {
+			picture = generic_fortify_the_borders
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_core_defence_factor = 0.05 supply_consumption_factor = 0.04 }
+		}
+		SMK_sync = {
+			picture = mixed_republic
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { political_power_factor = 0.04 }
+		}
+		SMK_iso = {
+			picture = isolation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { research_speed_factor = -0.08 production_speed_buildings_factor = -0.10 }
+		}
+		SMK_recycle = {
+			picture = capitalism_command_economy_type
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { production_factory_efficiency_gain_factor = 0.06 industrial_capacity_dockyard = -0.05 }
+		}
+		SMK_assembly = {
+			picture = democ
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { stability_factor = 0.04 political_power_factor = 0.05 }
+		}
+		SMK_rumour = {
+			picture = theo
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { stability_factor = -0.06 }
+		}
+		SMK_split = {
+			picture = war_junta_regime
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_org_factor = -0.05 mobilization_speed = 0.15 }
+		}
+		SMK_compact = {
+			picture = generic_flexible_foreign_policy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { research_speed_factor = 0.04 consumer_goods_factor = -0.04 }
+		}
+		SMK_joined = {
+			picture = kek_union
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { stability_factor = 0.05 monthly_population = 0.05 industrial_capacity_factory = 0.05 }
+		}
+		SMK_reserve = {
+			picture = generic_reserve_divisions
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_org_factor = 0.04 supply_consumption_factor = -0.05 }
+		}
+		SMK_law_kes = {
+			picture = theo
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { political_power_gain = 0.20 drift_defence_factor = 0.15 enemy_operative_detection_chance_factor = 0.10 }
+		}
+		SMK_law_ren = {
+			picture = generic_reserve_divisions
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { recruitable_population_factor = 0.12 army_core_defence_factor = 0.05 }
+		}
+		SMK_law_loc = {
+			picture = totalit
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = 0.07 production_factory_efficiency_gain_factor = 0.08 }
+		}
+		SMK_law_sey = {
+			picture = higher_education
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { research_speed_factor = 0.06 production_speed_buildings_factor = 0.04 }
+		}
+		SMK_law_tra = {
+			picture = parlament_republic
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { consumer_goods_factor = -0.06 production_speed_buildings_factor = 0.06 }
+		}
+		SMK_law_blo = {
+			picture = democ
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { planning_speed = 0.10 army_org_factor = 0.04 stability_factor = 0.03 }
+		}
+		SMK_law_kor = {
+			picture = theo
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = { army_morale_factor = 0.08 war_support_factor = 0.08 monthly_population = -0.03 }
+		}
+	}
+}

@@ -1,0 +1,6 @@
+OPO_mw_contacts = {
+	icon = generic_foreign_policy
+	priority = 80
+	allowed = { original_tag = OPO }
+	visible = { has_completed_focus = OPO_visit_kekan_city OPO_mw_union_intact = yes }
+}

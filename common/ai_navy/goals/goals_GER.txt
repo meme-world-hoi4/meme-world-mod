@@ -1,0 +1,1 @@
+# GER is absent in MemeWorld. Use the shared naval priorities in goals_generic.txt.

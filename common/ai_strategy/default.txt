@@ -397,7 +397,6 @@ vkb_knows_that_shlepa_want_war = {
 	SHL = { has_government = communism }
 	}
 	}
-	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
     type = prepare_for_war
@@ -1586,7 +1585,7 @@ enable = {
 	}
 abort = {
 	SHL = { 
-	NOT = { { is_in_faction_with = JJK } } 
+	NOT = { is_in_faction_with = JJK }
 	}
 	}
 	
@@ -1860,11 +1859,6 @@ gar_want_support_vkb = {
 	ai_strategy = {
     type = garrison
     value = -50
-	}
-	ai_strategy = {
-    type = front_unit_request
-    tag = POL
-    value = 100
 	}
 	ai_strategy = {
     type = invade

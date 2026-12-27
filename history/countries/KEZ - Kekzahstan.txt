@@ -1,5 +1,4 @@
 capital = 308
-set_capital = 17146
 
 oob = "KEZ_2021"
 
@@ -43,3 +42,4 @@ add_ideas = minimum_training
 recruit_character = KEZ_Abdul_Sluddah
 recruit_character = KEZ_Yurkey_Nikotinov
 recruit_character = KEZ_Negristo_Hitlechet
+}

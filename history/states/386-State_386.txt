@@ -11,8 +11,6 @@ state={
 		controller = BST
 		add_core_of = BST
 		
-		victory_points = {
-		}
 buildings = {
 			infrastructure = 2
 			industrial_complex = 1

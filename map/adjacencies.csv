@@ -8,10 +8,9 @@ From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 18375;18312;impassable;-1;-1;-1;-1;-1;;Morshu
 18336;18388;impassable;-1;-1;-1;-1;-1;;Morshu
 18312;18388;impassable;-1;-1;-1;-1;-1;;Morshu
-18312;18388;impassable;-1;-1;-1;-1;-1;;Morshu
 7435;18388;impassable;-1;-1;-1;-1;-1;;Morshu
 18375;18300;impassable;-1;-1;-1;-1;-1;;Morshu
 18300;9257;impassable;-1;-1;-1;-1;-1;;Morshu
 11977;11935;sea;21180;-1;-1;-1;-1;;TRPandALR
 12083;12116;sea;21159;-1;-1;-1;-1;;HNFandFRL
--1;-1;;-1;-1;-1;-1;-1;-1 
+-1;-1;;-1;-1;-1;-1;-1;-1

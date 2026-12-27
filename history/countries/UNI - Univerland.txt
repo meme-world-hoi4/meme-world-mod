@@ -1,7 +1,6 @@
 capital = 509
-set_capital = 8259
 
-oob = "UNI_2021"
+# Missing order of battle: oob = "UNI_2021"
 
 2021.1.1 = {
 
@@ -54,3 +53,4 @@ create_country_leader = {
 	}
 
 add_political_power = 10
+}

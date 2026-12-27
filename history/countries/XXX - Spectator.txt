@@ -1,6 +1,6 @@
-capital = 9865
+capital = 629
 
-oob = "XXX_2021"
+# Missing order of battle: oob = "XXX_2021"
 
 2021.1.1 = {
 
@@ -19,4 +19,5 @@ create_country_leader = {
     traits = {
         #
     }
+}
 }

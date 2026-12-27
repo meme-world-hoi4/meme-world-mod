@@ -1,5 +1,4 @@
 capital = 435
-set_capital = 19332
 
 oob = "EPI_2021"
 set_naval_oob = "EPI_2021_naval_mtg"

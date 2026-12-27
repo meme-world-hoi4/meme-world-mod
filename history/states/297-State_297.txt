@@ -9,9 +9,6 @@ state={
 		controller = REP
 		add_core_of = REP
 		
-		victory_points = {
-		
-		}
 buildings = {
 			infrastructure = 2
 			arms_factory = 1

@@ -1,0 +1,17 @@
+# Global triggers used by faction goals and trade laws on the custom map.
+is_controlled_by_ROOT_or_ally = {
+    controller = {
+        OR = {
+            is_in_faction_with = ROOT
+            is_subject_of = ROOT
+            tag = ROOT
+        }
+    }
+}
+
+has_large_ally_not_pick_closed_economy = {
+    any_other_country = {
+        is_in_faction_with = PREV
+        num_of_military_factories > 30
+    }
+}

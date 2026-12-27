@@ -1,5 +1,4 @@
 capital = 296
-set_capital = 16836
 
 oob = "REP_2021"
 

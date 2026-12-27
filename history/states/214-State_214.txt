@@ -7,8 +7,6 @@ state={
 history={
 		owner = ARO
 		controller = ARO
-		victory_points = {
-		}
 buildings = {
 			infrastructure = 1
 			6988 = {

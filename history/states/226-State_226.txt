@@ -10,9 +10,6 @@ state={
 		owner = MMN
 		controller = MMN
 		
-		victory_points = {
-
-		}
 		buildings = {
 		
 		}

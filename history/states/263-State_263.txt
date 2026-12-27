@@ -9,8 +9,6 @@ state={
 		controller = SUK
 		add_core_of = SUK
 		
-		victory_points = {
-		}
 	buildings = {
 			infrastructure = 3
 			industrial_complex = 1

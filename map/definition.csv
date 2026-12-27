@@ -1540,7 +1540,7 @@
 1539;227;121;179;land;false;plains;1
 1540;196;120;204;land;false;desert;1
 1541;198;193;201;land;false;forest;1
-1542;229;241;123;land;true;plains;1
+1542;229;241;123;land;false;plains;1
 1543;222;236;217;land;true;urban;1
 1544;253;156;103;land;false;desert;1
 1545;87;242;185;land;false;plains;1
@@ -1873,7 +1873,7 @@
 1872;245;76;251;land;false;forest;1
 1873;221;227;87;land;false;hills;1
 1874;162;176;233;land;true;forest;1
-1875;209;240;73;land;false;plains;1
+1875;209;240;73;land;true;plains;1
 1876;118;250;237;land;false;plains;1
 1877;165;126;213;land;false;forest;1
 1878;186;252;129;land;false;desert;1
@@ -4724,7 +4724,7 @@
 4723;134;157;220;land;false;plains;1
 4724;244;230;116;land;false;plains;1
 4725;235;158;117;land;false;plains;1
-4726;162;134;231;land;false;plains;1
+4726;162;134;231;land;true;plains;1
 4727;140;133;231;land;false;hills;1
 4728;148;247;168;land;false;hills;1
 4729;59;219;252;land;false;plains;1
@@ -5738,7 +5738,7 @@
 5737;128;182;214;land;false;hills;1
 5738;237;148;184;land;false;forest;1
 5739;221;243;93;land;false;forest;1
-5740;32;248;251;land;true;jungle;1
+5740;32;248;251;land;false;jungle;1
 5741;163;251;146;land;false;plains;1
 5742;205;184;182;land;true;forest;1
 5743;116;226;242;land;true;plains;1
@@ -19704,7 +19704,7 @@
 19703;173;215;118;land;false;desert;1
 19704;245;236;242;land;false;desert;1
 19705;252;133;229;land;false;plains;1
-19706;186;224;243;land;true;hills;1
+19706;186;224;243;land;false;hills;1
 19707;176;234;136;land;false;plains;1
 19708;225;153;192;land;false;forest;1
 19709;52;217;250;land;true;plains;1
@@ -21641,7 +21641,7 @@
 21640;36;109;64;land;false;forest;1
 21641;71;80;147;land;false;plains;1
 21642;40;178;41;land;false;plains;1
-21643;229;212;56;land;false;plains;1
+21643;229;212;56;land;true;plains;1
 21644;225;98;123;land;true;plains;1
 21645;8;24;170;land;true;plains;1
 21646;39;81;86;land;false;plains;1
@@ -21714,7 +21714,7 @@
 21713;78;131;249;land;false;plains;1
 21714;123;55;29;land;true;urban;1
 21715;111;36;58;land;false;forest;1
-21716;197;35;175;urban;false;plains;1
-21717;250;193;212;urban;false;plains;1
-21718;51;242;245;urban;false;plains;1
+21716;197;35;175;land;false;urban;1
+21717;250;193;212;land;false;urban;1
+21718;51;242;245;land;false;urban;1
 21719;75;20;80;land;false;plains;1

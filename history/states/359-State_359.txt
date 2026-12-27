@@ -10,9 +10,6 @@ state={
 		add_core_of = OBE
 		add_core_of = PAR
 
-	victory_points = {
-
-		}
 
 	buildings = {
 			infrastructure = 1

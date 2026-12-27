@@ -8,9 +8,6 @@ state={
 		owner = AUT
 		controller = AUT
 		add_core_of = AUT
-		victory_points = {
-
-		}
 	buildings = {
 			infrastructure = 1
 		}

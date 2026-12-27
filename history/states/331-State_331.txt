@@ -4,9 +4,6 @@ state={
 	history={
 		owner = EPI
 		controller = EPI
-		victory_points = {
-
-		}
 buildings = {
 			infrastructure = 1
 			6097 = {

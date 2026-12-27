@@ -7,8 +7,6 @@ state={
 history={
 		owner = KEK
 		controller = KEK
-		victory_points = {
-		}
 buildings = {
 			infrastructure = 1
 		}

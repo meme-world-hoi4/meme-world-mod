@@ -1,17 +1,7 @@
 armor_generic = {
 
-	blocked_for = {
-		GER
-		JAP
-		ENG
-		USA
-		ITA
-		SOV
-	}
 
-	roles = {
-		armor
-	}
+	role = armor
 	
 	upgrade_prio = {
 		factor = 2.17
@@ -44,14 +34,6 @@ armor_generic = {
 			}
 		}
 		
-		production_prio = {
-			factor = 1
-
-			modifier = {
-				factor = 3
-				num_of_military_factories > 119
-			}
-		}
 		
 		can_upgrade_in_field = {
 			has_equipment = { light_tank_chassis < 500 } 
@@ -116,16 +98,6 @@ armor_generic = {
 			}
 		}
 		
-		allowed_types = {
-			light_armor
-			motorized
-			engineer
-			mot_recon
-			armored_car_recon
-			light_tank_recon
-			artillery
-			anti_tank
-		}
 		
 		replace_at_match = 0.4
 		replace_with = medium_armor_default
@@ -201,24 +173,6 @@ armor_generic = {
 			}
 		}
 		
-		allowed_types = {
-			modern_armor
-			heavy_armor
-			
-			motorized
-			mechanized
-
-			#Cheaper but slower might be worth considering
-			infantry
-			artillery_brigade
-			engineer
-			recon
-			maintenance_company
-			logistics_company
-			anti_tank
-			artillery
-
-		}
 		
 		replace_at_match = 0.4
 		replace_with = modern_armor_default
@@ -299,21 +253,6 @@ armor_generic = {
 			}
 		}
 
-		allowed_types = {
-			modern_armor
-			medium_armor
-			motorized
-			mechanized
-			infantry
-			engineer
-			mot_recon
-			armored_car_recon
-			light_tank_recon
-			maintenance_company
-			logistics_company
-			anti_tank
-			artillery
-		}
 		
 		replace_at_match = 0.8
 		replace_with = medium_armor_2_default
@@ -391,21 +330,6 @@ armor_generic = {
 			}
 		}
 
-		allowed_types = {
-			modern_armor
-			medium_armor
-			motorized
-			mechanized
-			infantry
-			engineer
-			mot_recon
-			armored_car_recon
-			light_tank_recon
-			maintenance_company
-			logistics_company
-			anti_tank
-			artillery
-		}
 		
 		replace_at_match = 0.8
 		replace_with = modern_armor_default
@@ -484,37 +408,13 @@ armor_generic = {
 			}
 		}
 		
-		allowed_types = {
-			modern_armor
-			motorized
-			mechanized
-			engineer
-			recon
-			maintenance_company
-			logistics_company
-			anti_tank
-			artillery
-			modern_sp_artillery_brigade
-			light_tank_recon
-			signal_company
-		}
 	}
 }
 
 garrison_generic = {
 
-	blocked_for = {
-		GER
-		JAP
-		ENG
-		USA
-		ITA
-		SOV
-	}
 	
-	roles = {
-		garrison
-	}
+	role = garrison
 	
 	upgrade_prio = {
 		factor = 80
@@ -595,18 +495,12 @@ garrison_generic = {
 			}
 		}
 		
-		allowed_types = {
-			infantry
-			engineer
-		}
 	}
 }
 
 suppression_generic = {
 	
-	roles = {
-		suppression
-	}
+	role = suppression
 	
 	upgrade_prio = {
 		factor = 1
@@ -701,36 +595,13 @@ suppression_generic = {
 			}
 		}
 		
-		allowed_types = {
-			cavalry
-			military_police
-		}
 	}
 }
 
 infantry_generic = {
 
-	blocked_for = {
-		GER
-		JAP
-		ENG
-		USA
-		ITA
-		SOV
-		CHI
-		PRC 
-		GXC
-		YUN
-		SHX
-		XSM
-		SIK
-		MEN
-		MAN
-	}
 
-	roles = {
-		infantry
-	}
+	role = infantry
 	
 	upgrade_prio = {
 		factor = 2
@@ -812,18 +683,6 @@ infantry_generic = {
 			}
 		}
 		
-		allowed_types = {
-			infantry		
-			engineer
-			recon
-			field_hospital
-			logistics_company
-			anti_air
-			anti_tank
-			artillery
-			rocket_artillery
-			artillery_brigade
-		}
 
 		replace_at_match = 0.9
 		replace_with = infantry_improved
@@ -900,35 +759,13 @@ infantry_generic = {
 			}
 		}
 		
-		allowed_types = {
-			infantry		
-			engineer
-			recon
-			field_hospital
-			logistics_company
-			anti_air
-			anti_tank
-			artillery
-			rocket_artillery
-			artillery_brigade
-		}
 	}
 }
 
 mountaineers_generic = {
 
-	blocked_for = {
-		GER
-		JAP
-		ENG
-		USA
-		ITA
-		SOV
-	}
 
-	roles = {
-		mountaineers
-	}
+	role = mountaineers
 	
 	upgrade_prio = {
 		factor = 2
@@ -1012,34 +849,13 @@ mountaineers_generic = {
 			}
 		}
 		
-		allowed_types = {
-			mountaineers
-			artillery
-			recon
-			signal_company
-			field_hospital
-			logistics_company
-			anti_tank
-			artillery_brigade
-			engineer
-		}
 	}
 }
 
 marines_generic = {
 
-	blocked_for = {
-		GER
-		JAP
-		ENG
-		USA
-		ITA
-		SOV
-	}
 
-	roles = {
-		marines
-	}
+	role = marines
 	
 	upgrade_prio = {
 		factor = 2
@@ -1121,12 +937,6 @@ marines_generic = {
 		}
 
 		
-		allowed_types = {
-			marine
-			engineer
-			logistics_company
-			recon
-		}
 	}
 	marine_armored = {
 	
@@ -1208,32 +1018,14 @@ marines_generic = {
 		}
 
 		
-		allowed_types = {
-			marine
-			amphibious_mechanized
-			amphibious_armor
-			recon
-			engineer
-			logistics_company
-		}
 	}
 }
 
 
 paratrooper_generic = {
 
-	blocked_for = {
-		GER
-		JAP
-		ENG
-		USA
-		ITA
-		SOV
-	}
 
-	roles = {
-		paratrooper
-	}
+	role = paratrooper
 	
 	upgrade_prio = {
 		factor = 2
@@ -1315,19 +1107,6 @@ paratrooper_generic = {
 			}
 		}
 		
-		allowed_types = {
-			paratrooper
-			engineer
-			recon
-			signal_company
-			field_hospital
-			logistics_company
-			anti_tank
-			military_police
-			artillery
-			anti_air
-			rocket_artillery
-		}
 	}
 }
 

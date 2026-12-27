@@ -6,7 +6,7 @@
 # in some cases this trigger is checked for only initatior country, in that case both from & this is same
 
 is_variable_for_extra_slot_zero = {
-	add_extra_research_slot_for_education = 0
+	check_variable = { modifier@add_extra_research_slot_for_education = 0 }
 }
 
 

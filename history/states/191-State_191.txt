@@ -9,13 +9,13 @@ state={
 		controller = OMH
 		add_core_of = OMH
 		add_core_of = MOH
-}
-buildings = {
+		buildings = {
 			infrastructure = 1
 			4187 = {
 				naval_base = 1
 			}
 }
+	}
 	manpower = 22400
 	state_category = rural
 }

@@ -1,5 +1,4 @@
 capital = 461
-set_capital = 3942
 
 oob = "FAL_2021"
 set_naval_oob = "FAL_2021_naval_mtg"
@@ -95,7 +94,7 @@ set_autonomy = {
 		freedom_level = 0.1
 }
 
-create_faction = USRMW
+create_faction_from_template = { template = faction_template_generic name = USRMW }
 add_to_faction = FAL
 add_to_faction = EPI
 add_to_faction = СHR

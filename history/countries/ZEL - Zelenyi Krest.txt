@@ -1,5 +1,4 @@
 capital = 475
-set_capital = 19891
 
 oob = "ZEL_2021"
 
@@ -26,9 +25,10 @@ set_technology = {
 	early_bomber = 1
 	strategic_bomber1 = 1
 	naval_bomber1 = 1
-	mass_assault = 1
-	fleet_in_being = 1
+
 }
+set_grand_doctrine = mass_assault
+set_grand_doctrine = new_fleet_in_being
 
 set_politics = {
 	ruling_party = democratic
@@ -63,3 +63,4 @@ create_country_leader = {
 }
 
 	add_political_power = 10
+}

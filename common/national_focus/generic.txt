@@ -11,7 +11,7 @@ focus_tree = {
 	focus = {
 		id = policy_focuses
 		icon = GFX_goal_generic_demand_territory
-		cost = 1,00
+		cost = 1
 		x = 13
 		y = 1
 		completion_reward = {
@@ -21,7 +21,7 @@ focus_tree = {
 	focus = {
 		id = eco_country_reforms
 		icon = GFX_focus_generic_industry_2
-		cost = 1,00
+		cost = 1
 		x = 27
 		y = 1
 		completion_reward = {
@@ -32,7 +32,7 @@ focus_tree = {
 	focus = {
 		id = navy_reform
 		icon = GFX_focus_ICE_modernizing_the_coast_guard
-		cost = 1,00
+		cost = 1
 		x = 52
 		y = 1
 		
@@ -51,7 +51,7 @@ focus_tree = {
 	focus = {
 		id = country_industry_plans
 		icon = GFX_focus_NORDIC_com_capstone_civilian
-		cost = 1,00
+		cost = 1
 		x = 24
 		y = 2
 		prerequisite = {
@@ -72,7 +72,7 @@ focus_tree = {
 	focus = {
 		id = develop_hard_industry
 		icon = GFX_goal_generic_construct_mil_factory
-		cost = 1,00
+		cost = 1
 		x = 22
 		y = 4
 		prerequisite = {
@@ -119,7 +119,7 @@ focus_tree = {
 	focus = {
 		id = develop_light_industry
 		icon = GFX_goal_generic_construct_civ_factory
-		cost = 1,00
+		cost = 1
 		x = 26
 		y = 4
 		prerequisite = {
@@ -165,7 +165,7 @@ focus_tree = {
 	focus = {
 		id = new_ministr
 		icon = GFX_goal_generic_major_alliance
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = policy_focuses
 		}
@@ -182,7 +182,7 @@ focus_tree = {
 	focus = {
 		id = administrator
 		icon = GFX_focus_generic_improve_the_administration
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = new_ministr
 		}
@@ -196,7 +196,7 @@ focus_tree = {
 	focus = {
 		id = revision_law
 		icon = GFX_focus_renounce_the_treaty_of_triannon
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = administrator
 		}
@@ -210,7 +210,7 @@ focus_tree = {
 	focus = {
 		id = populism_gov
 		icon = GFX_goal_generic_propaganda
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = revision_law
 		}
@@ -225,7 +225,7 @@ focus_tree = {
 	focus = {
 		id = support_commie
 		icon = GFX_focus_yug_pan_slavic_congress
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = policy_focuses
 		}
@@ -243,7 +243,7 @@ focus_tree = {
 	focus = {
 		id = work_union
 		icon = GFX_focus_ITA_the_italian_republic
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = support_commie
 		}
@@ -257,7 +257,7 @@ focus_tree = {
 	focus = {
 		id = manifistations
 		icon = GFX_focus_generic_workers
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = work_union
 		}
@@ -274,7 +274,7 @@ focus_tree = {
 	focus = {
 		id = legalize_groups
 		icon = GFX_focus_generic_join_comintern
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = manifistations
 		}
@@ -291,7 +291,7 @@ focus_tree = {
 	focus = {
 		id = farmer_money
 		icon = GFX_focus_generic_farmland
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = legalize_groups
 		}
@@ -310,7 +310,7 @@ focus_tree = {
 	focus = {
 		id = eight_hour_day
 		icon = GFX_goal_generic_soviet_construction
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = legalize_groups
 		}
@@ -326,7 +326,7 @@ focus_tree = {
 	focus = {
 		id = revolution
 		icon = GFX_focus_SWE_refuge_for_revolutionaries
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = farmer_money
 		}
@@ -368,7 +368,7 @@ focus_tree = {
 	
 	if = {
 		limit = {
-			NO { communism < 0.5 }
+			NOT = { communism < 0.5 }
 		}
 		add_popularity = { ideology = communism popularity = 0.1 }
 		set_politics = {
@@ -383,7 +383,7 @@ focus_tree = {
 	focus = {
 		id = farmer_reform
 		icon = GFX_focus_prc_agrarian_socialism
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = revolution
 		}
@@ -400,7 +400,7 @@ focus_tree = {
 	focus = {
 		id = idealogy_propaganda
 		icon = GFX_focus_por_workers_of_iberia
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = revolution
 		}
@@ -413,7 +413,7 @@ focus_tree = {
 	focus = {
 		id = democratic_reform
 		icon = GFX_focus_SWE_refuge_from_war
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = policy_focuses
 		}
@@ -431,7 +431,7 @@ focus_tree = {
 	focus = {
 		id = create_new_const
 		icon = GFX_focus_generic_treaty
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = democratic_reform
 		}
@@ -445,7 +445,7 @@ focus_tree = {
 	focus = {
 		id = law_state
 		icon = GFX_focus_generic_court
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = create_new_const
 		}
@@ -459,7 +459,7 @@ focus_tree = {
 	focus = {
 		id = amnistia
 		icon = GFX_goal_unknown
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = law_state
 		}
@@ -477,7 +477,7 @@ focus_tree = {
 	focus = {
 		id = law_reform
 		icon = GFX_goal_generic_neutrality_focus
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = amnistia
 		}
@@ -496,7 +496,7 @@ focus_tree = {
 	focus = {
 		id = free_news
 		icon = GFX_focus_SWI_establish_pro_helvetia
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = amnistia
 		}
@@ -511,7 +511,7 @@ focus_tree = {
 	focus = {
 		id = democratic_state
 		icon = GFX_focus_NOR_restore_public_trust_in_the_storting
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = law_reform
 		}
@@ -552,7 +552,7 @@ focus_tree = {
 	
 	if = {
 		limit = {
-			NO { democratic < 0.5 }
+			NOT = { democratic < 0.5 }
 		}
 		add_popularity = { ideology = democratic popularity = 0.1 }
 		set_politics = {
@@ -566,7 +566,7 @@ focus_tree = {
 	focus = {
 		id = GEN_people_equality
 		icon = GFX_goal_continuous_increase_nu
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = revolution
 			focus = democratic_state
@@ -584,7 +584,7 @@ focus_tree = {
 	focus = {
 		id = nationalisation_commie
 		icon = GFX_focus_DEN_heavy_regulations
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = farmer_reform
 			focus = GEN_people_equality
@@ -673,7 +673,7 @@ focus_tree = {
 	focus = {
 		id = eliminate_opportunism
 		icon = GFX_focus_SOV_the_last_purge
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = nationalisation_commie
 		}
@@ -688,7 +688,7 @@ focus_tree = {
 	focus = {
 		id = true_elections
 		icon = GFX_focus_spr_torchbearers_of_tomorrow
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = democratic_state
 		}
@@ -706,7 +706,7 @@ focus_tree = {
 	focus = {
 		id = pluralism_gov
 		icon = GFX_focus_generic_self_management
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = true_elections
 		}
@@ -720,7 +720,7 @@ focus_tree = {
 	focus = {
 		id = protect_business
 		icon = GFX_focus_generic_the_giant_wakes
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = pluralism_gov
 		}
@@ -767,7 +767,7 @@ focus_tree = {
 	focus = {
 		id = protect_gov_power
 		icon = GFX_goal_generic_defence
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = policy_focuses
 		}
@@ -785,7 +785,7 @@ focus_tree = {
 	focus = {
 		id = find_alias
 		icon = GFX_focus_generic_university_2
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = protect_gov_power
 		}
@@ -799,7 +799,7 @@ focus_tree = {
 	focus = {
 		id = privatization
 		icon = GFX_focus_NOR_approach_kretsen
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = find_alias
 		}
@@ -817,7 +817,7 @@ focus_tree = {
 	focus = {
 		id = company_against_enemies
 		icon = GFX_goal_unknown
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = privatization
 		}
@@ -834,7 +834,7 @@ focus_tree = {
 	focus = {
 		id = subdue_news
 		icon = GFX_focus_generic_secret_service_agency
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = company_against_enemies
 		}
@@ -850,7 +850,7 @@ focus_tree = {
 	focus = {
 		id = police_reform
 		icon = GFX_focus_generic_military_mission
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = company_against_enemies
 		}
@@ -864,7 +864,7 @@ focus_tree = {
 	focus = {
 		id = autocracy_gov
 		icon = GFX_focus_rom_royal_dictatorship
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = police_reform
 		}
@@ -909,7 +909,7 @@ focus_tree = {
 	
 	if = {
 		limit = {
-			NO { neutrality < 0.5 }
+			NOT = { neutrality < 0.5 }
 		}
 		add_popularity = { ideology = neutrality popularity = 0.1 }
 		set_politics = {
@@ -923,7 +923,7 @@ focus_tree = {
 	focus = {
 		id = national_gov_idea
 		icon = GFX_focus_spr_the_anti_fascist_workers_revolution
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = policy_focuses
 		}
@@ -941,7 +941,7 @@ focus_tree = {
 	focus = {
 		id = national_policy
 		icon = GFX_goal_generic_political_pressure
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = national_gov_idea
 		}
@@ -956,7 +956,7 @@ focus_tree = {
 	focus = {
 		id = patriot_groups
 		icon = GFX_focus_FIN_parmis_devils
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = national_policy
 		}
@@ -977,7 +977,7 @@ focus_tree = {
 	focus = {
 		id = natioanal_goverment
 		icon = GFX_focus_SWI_embrace_panoramaheim
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = patriot_groups
 		}
@@ -994,7 +994,7 @@ focus_tree = {
 	focus = {
 		id = army_reform
 		icon = GFX_focus_generic_manpower
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = natioanal_goverment
 		}
@@ -1009,7 +1009,7 @@ focus_tree = {
 	focus = {
 		id = rights_for_local
 		icon = GFX_goal_generic_major_alliance
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = natioanal_goverment
 		}
@@ -1023,7 +1023,7 @@ focus_tree = {
 	focus = {
 		id = millitary_reshuffle
 		icon = GFX_focus_generic_limited_social_mobilization
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform
 		}
@@ -1064,7 +1064,7 @@ focus_tree = {
 	
 	if = {
 		limit = {
-			NO { fascism < 0.5 }
+			NOT = { fascism < 0.5 }
 		}
 		add_popularity = { ideology = fascism popularity = 0.1 }
 		set_politics = {
@@ -1079,7 +1079,7 @@ focus_tree = {
 	focus = {
 		id = cult_leader
 		icon = GFX_goal_generic_air_doctrine
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = millitary_reshuffle
 			focus = autocracy_gov
@@ -1099,7 +1099,7 @@ focus_tree = {
 	focus = {
 		id = fascism_idealogy
 		icon = GFX_focus_generic_fascist_propaganda
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = millitary_reshuffle
 		}
@@ -1112,7 +1112,7 @@ focus_tree = {
 	focus = {
 		id = national_army
 		icon = GFX_focus_generic_fascist_troops
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = millitary_reshuffle
 		}
@@ -1126,7 +1126,7 @@ focus_tree = {
 	focus = {
 		id = nationalisation_fascismm
 		icon = GFX_focus_DEN_heavy_regulations
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = national_army
 		}
@@ -1214,7 +1214,7 @@ focus_tree = {
 	focus = {
 		id = national_brigade
 		icon = GFX_goal_unknown
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = national_army
 		}
@@ -1231,7 +1231,7 @@ focus_tree = {
 	focus = {
 		id = create_industry_base
 		icon = GFX_focus_generic_socialist_science
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = country_industry_plans
 		}
@@ -1250,7 +1250,7 @@ focus_tree = {
 	focus = {
 		id = indutry_railways
 		icon = GFX_focus_POL_warsaw_main_station
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = create_industry_base
 		}
@@ -1291,7 +1291,7 @@ focus_tree = {
 	focus = {
 		id = resources_industry
 		icon = GFX_focus_generic_mining_industry
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = develop_hard_industry
 		}
@@ -1384,7 +1384,7 @@ random_owned_controlled_state = {
 	focus = {
 		id = effect_industry
 		icon = GFX_focus_NORDIC_com_selector_civilian
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = develop_light_industry
 		}
@@ -1400,7 +1400,7 @@ random_owned_controlled_state = {
 	focus = {
 		id = create_new_bussiness
 		icon = GFX_focus_generic_energy
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = effect_industry
 		}
@@ -1505,7 +1505,7 @@ random_owned_controlled_state = {
 	focus = {
 		id = against_capitalism
 		icon = GFX_focus_spr_class_war
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = nationalisation_commie
 		}
@@ -1520,7 +1520,7 @@ random_owned_controlled_state = {
 	focus = {
 		id = economy_plan
 		icon = GFX_goal_generic_positive_trade_relations
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = eco_country_reforms
 		}
@@ -1541,7 +1541,7 @@ random_owned_controlled_state = {
 	focus = {
 		id = economic_plans
 		icon = GFX_focus_SOV_organize_wreckers
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = against_capitalism
 		}
@@ -1560,7 +1560,7 @@ random_owned_controlled_state = {
 	focus = {
 		id = call_for_investitions
 		icon = GFX_focus_generic_concessions
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = economy_plan
 		}
@@ -1573,7 +1573,7 @@ random_owned_controlled_state = {
 	focus = {
 		id = credit_policy
 		icon = GFX_focus_mex_privatisation
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = call_for_investitions
 		}
@@ -1589,7 +1589,7 @@ random_owned_controlled_state = {
 	focus = {
 		id = railways_development
 		icon = GFX_goal_generic_construct_infrastructure
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = call_for_investitions
 		}
@@ -1629,7 +1629,7 @@ random_owned_controlled_state = {
 	focus = {
 		id = sell_resources
 		icon = GFX_focus_oil_sell
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = credit_policy
 		}
@@ -1694,7 +1694,7 @@ hidden_effect = {
 	focus = {
 		id = urbanization
 		icon = GFX_focus_SWE_urbanization
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = sell_resources
 			focus = effect_industry
@@ -1711,7 +1711,7 @@ hidden_effect = {
 	focus = {
 		id = tax_for_small_bus
 		icon = GFX_goal_generic_intelligence_exchange
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = call_for_investitions
 		}
@@ -1727,7 +1727,7 @@ hidden_effect = {
 	focus = {
 		id = investiotion_in_light_industry
 		icon = GFX_focus_generic_industry_1
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = railways_development
 		}
@@ -1776,7 +1776,7 @@ hidden_effect = {
 	focus = {
 		id = tech_industry
 		icon = GFX_focus_NORDIC_com_selector_research
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = sell_resources
 		}
@@ -1825,7 +1825,7 @@ hidden_effect = {
 	focus = {
 		id = country_army_reform
 		icon = GFX_goal_rhineland
-		cost = 1,00
+		cost = 1
 		x = 40
 		y = 1
 		completion_reward = {
@@ -1835,7 +1835,7 @@ hidden_effect = {
 	focus = {
 		id = shipyard_build
 		icon = GFX_focus_generic_refit_civilian_ships
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = navy_reform
 		}
@@ -1976,7 +1976,7 @@ hidden_effect = {
 	focus = {
 		id = submarine_research
 		icon = GFX_goal_generic_navy_submarine
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = shipyard_build
 		}
@@ -1994,7 +1994,7 @@ hidden_effect = {
 	focus = {
 		id = light_fleet_reform
 		icon = GFX_focus_generic_destroyer
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = submarine_research
 		}
@@ -2021,7 +2021,7 @@ hidden_effect = {
 	focus = {
 		id = destroyer_research
 		icon = GFX_goal_unknown
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = light_fleet_reform
 		}
@@ -2039,7 +2039,7 @@ hidden_effect = {
 	focus = {
 		id = light_cruiser_reseatch
 		icon = GFX_goal_unknown
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = light_fleet_reform
 		}
@@ -2057,7 +2057,7 @@ hidden_effect = {
 	focus = {
 		id = navy_tactic_reform
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = submarine_research
 		}
@@ -2076,7 +2076,7 @@ hidden_effect = {
 	focus = {
 		id = navy_tactic_reform_two
 		icon = GFX_goal_generic_navy_doctrines_tactics
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = navy_tactic_reform
 		}
@@ -2095,7 +2095,7 @@ hidden_effect = {
 	focus = {
 		id = heavy_fleet_reform
 		icon = GFX_focus_generic_cruiser2
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = submarine_research
 		}
@@ -2122,7 +2122,7 @@ hidden_effect = {
 	focus = {
 		id = battleship_reseacrh
 		icon = GFX_goal_generic_navy_battleship
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = heavy_fleet_reform
 		}
@@ -2142,7 +2142,7 @@ hidden_effect = {
 	focus = {
 		id = oligarchism_gov
 		icon = GFX_focus_generic_industrialists
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = subdue_news
 		}
@@ -2187,7 +2187,7 @@ hidden_effect = {
 	
 	if = {
 		limit = {
-			NO { neutrality < 0.5 }
+			NOT = { neutrality < 0.5 }
 		}
 		add_popularity = { ideology = neutrality popularity = 0.1 }
 		set_politics = {
@@ -2201,7 +2201,7 @@ hidden_effect = {
 	focus = {
 		id = formal_election
 		icon = GFX_focus_usa_voter_registration_act
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = oligarchism_gov
 			focus = autocracy_gov
@@ -2225,7 +2225,7 @@ hidden_effect = {
 	focus = {
 		id = industry_privileges
 		icon = GFX_goal_unknown
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = oligarchism_gov
 			focus = democratic_state
@@ -2243,7 +2243,7 @@ hidden_effect = {
 	focus = {
 		id = country_general
 		icon = GFX_focus_LAT_banish_clemins
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = religion_gov
 		}
@@ -2274,7 +2274,7 @@ hidden_effect = {
 	focus = {
 		id = coronation
 		icon = GFX_focus_hun_elect_a_king
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = loyalty_servant
 		}
@@ -2303,7 +2303,7 @@ hidden_effect = {
 	focus = {
 		id = gov_power
 		icon = GFX_focus_POL_complete_april_constitution
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = subjugate_opposition
 		}
@@ -2327,7 +2327,7 @@ hidden_effect = {
 	focus = {
 		id = religion_gov
 		icon = GFX_focus_SOV_patriarch_of_all_russia
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = power_special_force
 		}
@@ -2341,7 +2341,7 @@ hidden_effect = {
 	focus = {
 		id = rights_for_migrants
 		icon = GFX_focus_cze_german_puppet
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = nationalisation_fascismm
 		}
@@ -2352,7 +2352,7 @@ hidden_effect = {
 	focus = {
 		id = power_special_force
 		icon = GFX_focus_generic_vatican_agents
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = industry_privileges
 			focus = cult_leader
@@ -2371,7 +2371,7 @@ hidden_effect = {
 	focus = {
 		id = furher_power
 		icon = GFX_focus_ger_reichskommisariats
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = rights_for_migrants
 		}
@@ -2393,7 +2393,7 @@ hidden_effect = {
 	focus = {
 		id = president_republic
 		icon = GFX_goal_support_democracy
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = protect_business
 		}
@@ -2413,7 +2413,7 @@ hidden_effect = {
 	focus = {
 		id = subjugate_opposition
 		icon = GFX_focus_eng_move_to_secure_the_dominions
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = industry_privileges
 		}
@@ -2434,7 +2434,7 @@ hidden_effect = {
 	focus = {
 		id = protect_freedoom_speech
 		icon = GFX_goal_continuous_def_against_influence
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = pluralism_gov
 		}
@@ -2450,7 +2450,7 @@ hidden_effect = {
 	focus = {
 		id = loyalty_servant
 		icon = GFX_goal_generic_improve_relations
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = cult_leader
 		}
@@ -2471,7 +2471,7 @@ hidden_effect = {
 	focus = {
 		id = aircraft_carrier_reform
 		icon = GFX_goal_generic_navy_carrier
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = heavy_fleet_reform
 		}
@@ -2489,7 +2489,7 @@ hidden_effect = {
 	focus = {
 		id = navy_country
 		icon = GFX_goal_unknown
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = navy_tactic_reform_two
 		}
@@ -2516,7 +2516,7 @@ hidden_effect = {
 	focus = {
 		id = country_industrialisation
 		icon = GFX_focus_SWE_landsverk
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = tech_industry
 			focus = create_new_bussiness
@@ -2539,7 +2539,7 @@ hidden_effect = {
 		id = army_reform16
 		text = army_reform16
 		icon = GFX_focus_secret_rearmament
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform1
 		}
@@ -2558,7 +2558,7 @@ hidden_effect = {
 		id = army_reform8
 		text = army_reform8
 		icon = GFX_goal_generic_build_tank
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform16
 		}
@@ -2577,7 +2577,7 @@ hidden_effect = {
 		id = army_reform7
 		text = army_reform7
 		icon = GFX_focus_SWE_let_fly_all_guns
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform16
 		}
@@ -2596,7 +2596,7 @@ hidden_effect = {
 		id = army_reform6
 		text = army_reform6
 		icon = GFX_focus_generic_truck
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform3
 		}
@@ -2615,7 +2615,7 @@ hidden_effect = {
 		id = army_reform2
 		text = army_reform2
 		icon = GFX_goal_generic_army_doctrines
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform6
 			focus = army_reform16
@@ -2636,7 +2636,7 @@ hidden_effect = {
 		id = army_reform14
 		text = army_reform14
 		icon = GFX_goal_generic_army_doctrines
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform2
 		}
@@ -2656,7 +2656,7 @@ hidden_effect = {
 		id = army_reform5
 		text = army_reform5
 		icon = GFX_focus_NOR_rikstanken
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform6
 		}
@@ -2675,7 +2675,7 @@ hidden_effect = {
 		id = army_reform18
 		text = army_reform18
 		icon = GFX_focus_SWE_lynx_armored_car
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform6
 		}
@@ -2694,7 +2694,7 @@ hidden_effect = {
 		id = army_reform20
 		text = army_reform20
 		icon = GFX_goal_generic_army_tanks
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform5
 		}
@@ -2711,7 +2711,7 @@ hidden_effect = {
 		id = army_reform23
 		text = army_reform23
 		icon = GFX_focus_SOV_mobilization_plan
-		cost = 1,00
+		cost = 1
 		prerequisite = {
 			focus = army_reform14
 		}
@@ -2731,7 +2731,7 @@ hidden_effect = {
 		id = army_reform1
 		text = army_reform1
 		icon = GFX_goal_rhineland
-		cost = 1,00
+		cost = 1
 		x = 37
 		y = 2
 	prerequisite = {
@@ -2749,7 +2749,7 @@ hidden_effect = {
 		id = army_reform3
 		text = army_reform3
 		icon = GFX_goal_generic_army_motorized
-		cost = 0.5,00
+		cost = 0.5
 		x = 43
 		y = 2
 		prerequisite = {
@@ -2766,7 +2766,7 @@ hidden_effect = {
 		id = army_reform4
 		text = army_reform4
 		icon = GFX_focus_generic_full_social_mobilization
-		cost = 1,00
+		cost = 1
 		x = 36
 		y = 5
 	prerequisite = {

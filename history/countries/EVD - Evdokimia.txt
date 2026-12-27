@@ -1,5 +1,4 @@
 capital = 75
-set_capital = 12047
 
 oob = "EVD_2021"
 set_naval_oob = "EVD_2021_naval_mtg"
@@ -90,7 +89,7 @@ set_politics = {
 	elections_allowed = yes
 }
 
-create_faction = Alliance_of_Cool_Members
+create_faction_from_template = { template = faction_template_generic name = Alliance_of_Cool_Members }
 add_to_faction = EVD
 add_to_faction = IEI
 add_to_faction = CHM

@@ -13,8 +13,6 @@ state={
 		owner = KEK
 		controller = KEK
 		
-		victory_points = {
-		}
 buildings = {
 			infrastructure = 1
 		

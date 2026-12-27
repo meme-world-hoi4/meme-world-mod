@@ -1,6 +1,5 @@
 capital = 54
-set_capital = 11808
-oob = "VLK_2021"
+# Missing order of battle: oob = "VLK_2021"
 
 2021.1.1 = {
 

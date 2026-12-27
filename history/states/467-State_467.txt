@@ -10,8 +10,6 @@ state={
 		owner = BST
 		controller = BST
 		
-		victory_points = {
-		}
 buildings = {
 			infrastructure = 3
 			industrial_complex = 1

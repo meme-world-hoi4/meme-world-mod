@@ -1,5 +1,4 @@
 capital = 215
-set_capital = 7710
 
 oob = "OPO_2021"
 set_air_oob = "OPO_2021_air_legacy"

@@ -9,9 +9,6 @@ state={
 		controller = ZEL
 		add_core_of = ZEL
 		
-		victory_points = {
-
-		}
 buildings = {
 			infrastructure = 1
 			4036 = {

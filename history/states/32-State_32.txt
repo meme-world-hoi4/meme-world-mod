@@ -10,8 +10,6 @@ state={
 		owner = KIR
 		controller = KIR
 		add_core_of = KIR
-		victory_points = {
-		}
 buildings = {
 			infrastructure = 1
 			10820 = {

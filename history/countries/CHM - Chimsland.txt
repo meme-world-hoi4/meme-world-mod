@@ -1,5 +1,4 @@
 capital = 281
-set_capital = 16657
 
 oob = "CHM_2021"
 
@@ -53,3 +52,4 @@ create_country_leader = {
 }
 
 	add_political_power = 10
+}

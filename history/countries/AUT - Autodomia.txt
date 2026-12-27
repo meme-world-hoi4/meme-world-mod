@@ -1,5 +1,4 @@
 capital = 370
-set_capital = 18119
 
 oob = "AUT_2021"
 
@@ -56,3 +55,4 @@ add_ideas = default_control_army_laws
 recruit_character = AUT_Government_Council
 
 add_political_power = 10
+}

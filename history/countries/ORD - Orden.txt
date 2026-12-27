@@ -1,5 +1,4 @@
 capital = 241
-set_capital = 16267
 
 oob = "ORD_2021"
 

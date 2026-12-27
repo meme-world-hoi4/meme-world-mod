@@ -1,5 +1,4 @@
 capital = 56
-set_capital = 11805
 
 oob = "GAR_2021"
 set_air_oob = "GAR_2021_air_legacy"
@@ -168,7 +167,7 @@ add_ideas = mixed_republic
 add_ideas = combat_training
 add_ideas = default_control_army_laws
 
-create_faction = New_Aliance_Of_New_Era
+create_faction_from_template = { template = faction_template_generic name = New_Aliance_Of_New_Era }
 add_to_faction = GAR
 
 if = {

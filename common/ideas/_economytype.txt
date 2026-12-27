@@ -35,10 +35,10 @@ ideas = {
 			level = 6
 
 			available = {
-			has_government = communism
-			allowed_to_remove = {
-			has_country_flag = warcommie_can_over
+				has_government = communism
 			}
+			allowed_to_remove = {
+				has_country_flag = warcommie_can_over
 			}
 
 			modifier = {

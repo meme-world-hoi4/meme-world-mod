@@ -10,9 +10,6 @@ state={
 		owner = GLZ
 		controller = GLZ
 		
-		victory_points = {
-
-		}
 		
 		buildings = {
 		

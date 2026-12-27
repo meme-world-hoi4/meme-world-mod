@@ -1,5 +1,4 @@
 capital = 426
-set_capital = 1040
 
 oob = "KMH_2021"
 set_naval_oob = "KMH_2021_naval_mtg"

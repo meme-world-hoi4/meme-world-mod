@@ -1,5 +1,4 @@
 capital = 96
-set_capital = 12308 
 
 oob = "JJK_2021"
 set_air_oob = "JJK_2021_air_legacy"
@@ -87,7 +86,7 @@ set_technology = {
 	early_bombs = 1
 }
 
-create_faction = PIVO
+create_faction_from_template = { template = faction_template_generic name = PIVO }
 add_to_faction = JJK
 add_to_faction = BAL
 add_to_faction = KIR

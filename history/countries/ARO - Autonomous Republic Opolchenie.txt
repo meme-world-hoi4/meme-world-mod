@@ -1,5 +1,4 @@
-set_capital = 215
-capital = 15593
+capital = 219
 
 oob = "ARO_2021"
 set_naval_oob = "ARO_2021_naval_mtg"

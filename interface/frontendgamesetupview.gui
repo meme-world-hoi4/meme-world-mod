@@ -10,41 +10,35 @@ guiTypes = {
 	containerWindowType = {
 		name = "bookmark_entry"
 		position = { x= 0 y = 0 }
-		size = { width=250 height=221}
+		size = { width=540 height=248}
 		clipping = no
 		fade_time = 500
 		fade_type = linear
-		
+
 		background = {
-			name = "background icons"
+			name = "background"
 			quadTextureSprite = "GFX_bookmark_entry_bg"
-			
 			clicksound = click_checkbox
 		}
 
-#		background = {
-#			name = "background"
-#			quadTextureSprite = "GFX_bookmark_entry_bg"
-#		}
+		iconType = {
+			name = "icon"
+			spriteType = "GFX_select_date_1936"
+			position = { x = 27 y = 28 }
+			alwaystransparent = yes
+		}
 
-#		iconType = {
-#			name = "icon"
-#			spriteType = "GFX_select_date_1936"
-#			position = { x = 27 y = 28 }
-#			alwaystransparent = yes
-#		}
-
-	#	instantTextBoxType = {
-	#		name = "date"
-	#		position = { x = 1000 y = 1000 }
-	#		font = "hoi_20b"
-	#		borderSize = {x = 0 y = 0}
-	#		text = "FE_BOOKMARK_DATE"
-	#		maxWidth = 185
-	#		maxHeight = 20
-	#		fixedsize = yes
-	#		format = centre
-	#	}
+		instantTextBoxType = {
+			name = "date"
+			position = { x = 292 y = 224 }
+			font = "hoi_20b"
+			borderSize = {x = 0 y = 0}
+			text = "FE_BOOKMARK_DATE"
+			maxWidth = 240
+			maxHeight = 20
+			fixedsize = yes
+			format = centre
+		}
 	}
 
 	containerWindowType = {
@@ -156,6 +150,13 @@ guiTypes = {
 			clicksound = click_checkbox
 		}
 
+		iconType = {
+			name = "new_content"
+			position = { x = 110 y = 180 }
+			spriteType = "GFX_unplayed_content_notification"
+			alwaystransparent = yes
+		}
+
 		instantTextBoxType = {
 			name = "country_name"
 			position = { x = 8 y = 247 }
@@ -176,17 +177,24 @@ guiTypes = {
 
 		iconType = {
 			name = "country_flag"
-			quadTextureSprite ="GFX_flag_small2"
-			position = { x = 8 y = 8 }
+			quadTextureSprite ="GFX_shield_medium"
+			position = { x = 26 y = 22 }
 			Orientation = "UPPER_LEFT"
 			alwaystransparent = yes
 		}
 
 		buttonType = {
 			name = "country"
-			quadTextureSprite = "GFX_mini_country_selector"
+			quadTextureSprite = "GFX_country_selection_minor_entry"
 			position = { x=0 y =0 }
 			clicksound = click_checkbox
+		}
+
+		iconType = {
+			name = "new_content"
+			position = { x = 100 y = 15 }
+			spriteType = "GFX_unplayed_content_notification"
+			alwaystransparent = yes
 		}
 	}
 
@@ -208,8 +216,30 @@ guiTypes = {
 			position = { x=0 y =0 }
 			clicksound = click_checkbox
 		}
+
+		iconType = {
+			name = "new_content"
+			position = { x = 42 y = 0 }
+			spriteType = "GFX_unplayed_content_notification"
+			alwaystransparent = yes
+		}
 	}
 
+	### country filter
+	containerWindowType = {
+		name = "country_filter"
+		size = { width = 149 height = 33 }
+
+		buttonType = {
+			name = "button"
+			quadTextureSprite = "GFX_country_filter_entry"
+			buttonText = "FILTER"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+			oversound = ui_menu_over
+			frame = 2
+		}
+	}
 
 	### LOAD GAME
 	containerWindowType = {
@@ -532,50 +562,50 @@ guiTypes = {
 			quadTextureSprite ="GFX_select_date_bg"
 		}
 
-	#	containerWindowType = {
-	#		name ="bookmarks"
-	#		position = { x = 43 y = 55 }
-	#		size = { width = -10 height = 120}
-    #
-	#		gridboxType = {
-	#			name ="bookmarks_grid"
-	#			position = { x = 0 y = 0 }
-	#			size = { width = 100%% height = 100%% }
-	#			slotsize = { width = 260 height = 0 }
-	#			add_horizontal = yes
-	#			max_slots_vertical = 1
-	#			format = "UPPER_LEFT"
-	#		}
-	#	}
+		containerWindowType = {
+			name ="bookmarks"
+			position = { x = 20 y = 50 }
+			size = { width = 540 height = 248}
 
-	#	instantTextBoxType = {
-	#		name = "history_title"
-	#		position = { x = 122 y = 274 }
-	#		font = "hoi_20b"
-	#		borderSize = {x = 0 y = 0}
-	#		text = "BM_HISTORY_TITLE"
-	#		maxWidth = 340
-	#		maxHeight = 30
-	#		format = centre
-	#	}
+			gridboxType = {
+				name ="bookmarks_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 540 height = 248 }
+				add_horizontal = yes
+				max_slots_vertical = 1
+				format = "UPPER_LEFT"
+			}
+		}
 
 		instantTextBoxType = {
-			name = "bookmark_title"
-			position = { x = 115 y = 302 }
-			font = "hoi_36header"
+			name = "history_title"
+			position = { x = 28 y = 274 }
+			font = "hoi_20b"
 			borderSize = {x = 0 y = 0}
-			maxWidth = 360
-			maxHeight = 40
+			text = "BM_HISTORY_TITLE"
+			maxWidth = 248
+			maxHeight = 24
 			format = centre
 		}
 
 		instantTextBoxType = {
+			name = "bookmark_title"
+			position = { x = 25 y = 305 }
+			font = "hoi4_typewriter22"
+			borderSize = {x = 0 y = 0}
+			maxWidth = 340
+			maxHeight = 30
+			format = left
+		}
+
+		instantTextBoxType = {
 			name = "bookmark_desc"
-			position = { x = 25 y = 335 }
+			position = { x = 25 y = 330 }
 			font = "hoi4_typewriter16"
 			borderSize = {x = 0 y = 0}
-			maxWidth = 560
-			maxHeight = 100
+			maxWidth = 530
+			maxHeight = 116
 			format = left
 		}
 
@@ -610,7 +640,7 @@ guiTypes = {
 		Orientation = center
 		origo = center
 		clipping = no
-		moveable = no
+		moveable = yes
 
 		instantTextBoxType = {
 			name = "title"
@@ -631,7 +661,7 @@ guiTypes = {
 
 		ButtonType = {
 			name = "back_button"
-			position = { x = -158 y = -52 }
+			position = { x = -158 y = -42 }
 			quadTextureSprite ="GFX_button_148x34"
 			buttonText = "BACK"
 			buttonFont = "hoi_18mbs"
@@ -643,7 +673,7 @@ guiTypes = {
 
 		ButtonType = {
 			name = "select_button"
-			position = { x = 10 y = -52 }
+			position = { x = 10 y = -42 }
 			quadTextureSprite ="GFX_button_148x34"
 			buttonText = "FE_SELECT_COUNTRY"
 			buttonFont = "hoi_18mbs"
@@ -655,7 +685,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name ="countries"
-			position = { x = 15 y = 45 }
+			position = { x = 15 y = 41 }
 			size = { width = -15 height = 120}
 
 			gridboxType = {
@@ -670,69 +700,52 @@ guiTypes = {
 
 		}
 
-	containerWindowType = {
+		OverlappingElementsBoxType = {
+			name = "filters"
+			position = { x = 22 y = 321 }
+			size = { x = 1181 y = 32 }
+			format = center
+			spacing = 14.0
+		}
+
+		containerWindowType = {
 			name ="countries_medium"
-			position = { x = 26 y = 370 }
+			position = { x = 15 y = 352 }
 			size = { width = -15 height = 120}
 
 			gridboxType = {
 				name ="countries_grid"
 				position = { x = 0 y = 0 }
 				size = { width = 100% height = 100% }
-				slotsize = { width = 56 height = 0 }
+				slotsize = { width = 150 height = 0 }
 				add_horizontal = yes
-				max_slots_horizontal = 10
+				max_slots_horizontal = 8
+				max_slots_vertical = 1
 				format = "UPPER_LEFT"
 			}
 		}
 
 		containerWindowType = {
 			name ="countries_mini"
-			position = { x = -7 y = 338 }
-			size = { width = -15 height = 120}
+			position = { x = 11 y = 360 }
+			size = { width = -15 height = 80}
+
 
 			gridboxType = {
 				name ="countries_grid"
-				position = { x = 18 y = 30 }
+				position = { x = 0 y = 0 }
 				size = { width = 100% height = 100% }
-				slotsize = { width = 50 height = 40 }
+				slotsize = { width = 52 height = 38 }
 				add_horizontal = yes
 				max_slots_horizontal = 23
+				max_slots_vertical = 2
 				format = "UPPER_LEFT"
 			}
-			
-			#iconType = {
-			#	name = "countryselection_clickcover_singleentry"
-			#	position = { x = 240 y = 30 }
-			#	spriteType = "GFX_country_selection_clickcover_singleentry"
-			#}
 		}
-		
-		iconType = {
-				name = "country_selection_background"
-				position = { x = 0 y = -82 }
-				spriteType = "GFX_countries_cover"
-				alwaystransparent = yes
-			}
-
-		iconType = {
-			name = "minor_country_leader"
-			quadTextureSprite ="GFX_leader_unknown"
-			position = { x = 289 y = 441 }
-			scale=0.696
-			rotation=-0.04
-		}
-
-		iconType = {
-				name ="minor_portrait_overlay"
-				spriteType = "GFX_minor_portrait_overlay"
-				position = { x= 280 y = 430 }
-		}
-
 
 		instantTextBoxType = {
 			name = "info_title"
-			position = { x = 10 y = 450 }
+			position = { x = 10 y = 462 }
 			font = "hoi4_typewriter22"
 			borderSize = {x = 0 y = 0}
 			text = "FE_COUNTRY_INFO_TITLE"
@@ -743,7 +756,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "info"
-			position = { x = 35 y = 485 }
+			position = { x = 35 y = 497 }
 
 			instantTextBoxType = {
 				name = "leader_label"
@@ -845,9 +858,23 @@ guiTypes = {
 			}
 		}
 
+		iconType = {
+			name = "minor_country_leader"
+			quadTextureSprite ="GFX_leader_unknown"
+			position = { x = 289 y = 457 }
+			scale=0.696
+			rotation=-0.04
+		}
+
+		iconType = {
+			name ="minor_portrait_overlay"
+			spriteType = "GFX_minor_portrait_overlay"
+			position = { x= 280 y = 446 }
+		}
+
 		instantTextBoxType = {
 			name = "nation_title"
-			position = { x = 442 y = 421 }
+			position = { x = 442 y = 433 }
 			font = "hoi_24header"
 			borderSize = {x = 0 y = 0}
 			maxWidth = 340
@@ -858,7 +885,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "spirit"
-			position = { x = 451 y = 475 }
+			position = { x = 451 y = 487 }
 
 			iconType ={
 				name ="pol_faction_icon"
@@ -898,35 +925,69 @@ guiTypes = {
 					format = "UPPER_LEFT"
 				}
 			}
-	}
+		}
 
-		#instantTextBoxType = {
-		#	name = "history_title"
-		#	position = { x = 830 y = 450 }
-		#	font = "hoi4_typewriter22"
-		#	borderSize = {x = 0 y = 0}
-		#	text = "FE_COUNTRY_HISTORY_TITLE"
-		#	maxWidth = 340
-		#	maxHeight = 30
-		#	format = centre
-		#}
+		instantTextBoxType = {
+			name = "history_title"
+			position = { x = 830 y = 462 }
+			font = "hoi4_typewriter22"
+			borderSize = {x = 0 y = 0}
+			text = "FE_COUNTRY_HISTORY_TITLE"
+			maxWidth = 340
+			maxHeight = 30
+			format = centre
+		}
 
-		#instantTextBoxType = {
-		#	name = "history"
-		#	position = { x = 810 y = 445 }
-		#	font = "hoi4_typewriter16"
-		#	borderSize = {x = 0 y = 0}
-		#	maxWidth = 385
-		#	maxHeight = 30
-		#	format = left
-		#}
-		
-		iconType = {
-				name = "countryselection_clickcover_singleentry"
-				position = { x = 100 y = 0 }
-				spriteType = "GFX_country_selection_clickcover_singleentry"
+		instantTextBoxType = {
+			name = "history"
+			position = { x = 810 y = 502 }
+			font = "hoi4_typewriter16"
+			borderSize = {x = 0 y = 0}
+			maxWidth = 380
+			maxHeight = 30
+			format = left
+		}
+
+		dropDownBoxType = {
+			name = "more_countries"
+			position = { x = 10 y = 412 }
+
+			expandButton = {
+				name = "expand_button"
+				position = { x = 1168 y = -4 }
+				quadTextureSprite = "GFX_peace_drop_down_button"
+				clicksound = click_default
 			}
-		
+
+			expandedWindow = {
+				name = "expanded_window"
+				position = { x=0 y= -300 }
+				show_position = { x = 0 y = 25 }
+				show_animation_type = decelerated
+				hide_animation_type = accelerated
+				animation_time = 300
+				size = { width=1205 height=58 }	# dynamically resized in code using countries_mini_expanded's slot size
+				verticalScrollbar = "right_vertical_slider"
+				scroll_wheel_factor = 50
+				smooth_scrolling = yes
+				margin = { top = 7 bottom = 7 right = 6 }
+
+				background = {
+					name = "Background"
+					quadTextureSprite ="GFX_tiled_window_1b_thin_border"
+				}
+
+				gridBoxType = {
+					name = "countries_mini_expanded"
+					position = { x = 8 y = 0 }
+					size = { width = 199 height = 100%% }
+					slotsize = { width = 52 height = 38 }
+					add_horizontal = yes
+					max_slots_horizontal = 22
+					format = "UPPER_LEFT"
+				}
+			}
+		}
 	}
 
 	containerWindowType = {
@@ -1963,14 +2024,18 @@ guiTypes = {
 			show_position = { x=0 y =-30}
 			animation_type = decelerated
 			animation_time = 1000
-			size = { width=102% height =128}
+			size = { width=100% height =128}
 			clipping = no
 
-			Background =
-			{
-				name ="top_bg"
-				spriteType = "GFX_tiled_frontend_upper_bar"
-				position = { x=-10 y=0 }
+            containerWindowType = {
+                name = background
+                size = { width=102% height=100% }
+                Background =
+                {
+                    name ="top_bg"
+                    spriteType = "GFX_tiled_frontend_upper_bar"
+                    position = { x=-10 y=0 }
+                }
 			}
 
 			containerWindowType = {
@@ -2111,7 +2176,7 @@ guiTypes = {
 			}
 
 			ButtonType = {
-				position = { x= -487 y = 48 }
+				position = { x= -449 y = 48 }
 				name = "player_shield"
 				quadTextureSprite ="GFX_player_flag"
 				Orientation = "UPPER_RIGHT"
@@ -2120,20 +2185,20 @@ guiTypes = {
 			iconType ={
 				name ="large_flag_frame"
 				spriteType = "GFX_large_flag_frame"
-				position = { x= -492 y = 45 }
+				position = { x= -454 y = 45 }
 				Orientation = "UPPER_RIGHT"
 			}
 
 			iconType ={
 				name ="selected_nation_label_bg"
 				spriteType = "GFX_generic_bg"
-				position = { x= -380 y = 46 }
+				position = { x= -342 y = 46 }
 				Orientation = "UPPER_RIGHT"
 			}
 
 			instantTextBoxType = {
 				name = "selected_nation_label"
-				position = { x = -375 y = 55 }
+				position = { x = -337 y = 55 }
 				textureFile = ""
 				font = "hoi_20bs"
 				borderSize = {x = 0 y = 0}
@@ -2146,7 +2211,7 @@ guiTypes = {
 			}
 
 			ButtonType = {
-				position = { x= -97 y = 45 }
+				position = { x= -59 y = 45 }
 				name = "extended_country_button"
 				quadTextureSprite ="GFX_extended_country_button"
 				Orientation = "UPPER_RIGHT"
@@ -2160,13 +2225,17 @@ guiTypes = {
 			show_position = { x=0 y =-100 }
 			animation_type = decelerated
 			animation_time = 1000
-			size = { width=102% height =128}
+			size = { width=100% height =128}
 			Orientation = lower_left
 
-			Background ={
-				name ="bottom_win"
-				spriteType = "GFX_tiled_frontend_lower_bar"
-				position = { x=-10 y =0}
+            containerWindowType = {
+                name = background
+                size = { width=102% height=100% }
+                Background ={
+                    name ="bottom_win"
+                    spriteType = "GFX_tiled_frontend_lower_bar"
+                    position = { x=-10 y =0}
+                }
 			}
 
 			ButtonType = {
@@ -2207,14 +2276,14 @@ guiTypes = {
 
 			iconType = {
 				name = "enabled_achievement_icons"
-				position = { x = -382 y = -115 }
+				position = { x = -344 y = -115 }
 				quadTextureSprite ="GFX_enabled_achievement_icons"
 				Orientation = "LOWER_RIGHT"
 			}
 
 			ButtonType = {
 				name = "play_button"
-				position = { x = -300 y = -100 }
+				position = { x = -262 y = -100 }
 				quadTextureSprite ="GFX_play_button"
 				buttonText = "FE_START"
 				buttonFont = "hoi_30header"
@@ -2226,7 +2295,7 @@ guiTypes = {
 
 			ButtonType = {
 				name = "play_button_ready"
-				position = { x = -300 y = -100 }
+				position = { x = -262 y = -100 }
 				spriteType ="GFX_play_button_ready"
 				buttonText = "READY"
 				buttonFont = "hoi_30header"
@@ -2238,7 +2307,7 @@ guiTypes = {
 
 			iconType = {
 				name = "play_button_checkbox"
-				position = { x = -112 y = -85 }
+				position = { x = -74 y = -85 }
 				quadTextureSprite ="GFX_generic_checkbox2"
 				Orientation = "LOWER_RIGHT"
 				alwaystransparent = yes

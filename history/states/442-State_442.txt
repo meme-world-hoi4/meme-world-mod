@@ -10,8 +10,6 @@ state={
 		owner = EVD
 		controller = EVD
 		
-		victory_points = {
-		}
 buildings = {
 			infrastructure = 1
 		}

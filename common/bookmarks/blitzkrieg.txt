@@ -1,18 +1,17 @@
- bookmarks = {
+bookmarks = {
 	bookmark = {
 		name = "GATHERING_STORM_NAME"
 		desc = "GATHERING_STORM_DESC"
 		date = 2021.9.1.12
-#		picture = "GFX_select_date_1936"
 		default_country = "KEK"
 		default = yes
-		
+
 		effect = {
 			randomize_weather = 12345 # <- Obligatory in every bookmark !
 			#123 = { rain_light = yes }
 		}
-		
-		"XXX"={
+
+		"XXX" = {
 			minor = yes
 			history = ""
 			ideology = fascism
@@ -21,117 +20,85 @@
 			focuses = {
 			}
 		}
-		
-		"EVD"={
+
+		"EVD" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
-			ideology = democracy
-			ideas = {
-			}
-			focuses = {
-			}
-		}
-		
-		"XXX" = {
-			minor = yes
-			history = OTHER_GATHERING_STORM_DESC
 			ideology = democratic
 			ideas = {
 			}
 			focuses = {
 			}
 		}
-		
-		"XXX"= {
-			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
-		}
-		
-		"XXX"= {
-			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
-		}
-		
-				"JJK"= {
+
+		"JJK" = {
 			minor = yes
 			history = "JJK_GATHERING_STORM_DESC"
 		}
-		
-				"KIR"= {
+
+		"KIR" = {
 			minor = yes
 			history = "KIR_GATHERING_STORM_DESC"
 		}
-		
-				"BAL"= {
+
+		"BAL" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-		
-				"XXX"= {
+
+		"VKB" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-		
-				"VKB"= {
+
+		"PER" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-				"PER"= {
-			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
-		}
-		
-				"PAR"= {
+
+		"PAR" = {
 			minor = yes
 			history = "PAR_GATHERING_STORM_DESC"
 		}
-		
-				"GAR"= {
+
+		"GAR" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-				"SHL"= {
+
+		"SHL" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-			"BST"= {
+
+		"BST" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-			"XXX"= {
+
+		"KEK" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-		
-			"KEK"= {
+
+		"OPO" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-			"OPO"= {
+
+		"ARO" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-			"ARO"= {
+
+		"FAL" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-			"XXX"= {
-			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
-		}
-		
-				"XXX"= {
-			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
-		}
-		
-				"FAL"= {
-			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
-		}
-				"EPI"= {
+
+		"EPI" = {
 			minor = yes
 			history = "EPI_GATHERING_STORM_DESC"
 		}
-}
+	}
 }

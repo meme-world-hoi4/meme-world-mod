@@ -9,8 +9,6 @@ state={
 		controller = IZG
 		add_core_of = IZG
 		
-		victory_points = {
-		}
 	buildings = {
 			infrastructure = 1
 			industrial_complex = 1

@@ -9,3 +9,18 @@
 # garrison
 # protect
 # influence
+
+EPI_avoid_morshu_war = {
+    allowed = { original_tag = EPI }
+    enable = {
+        country_exists = OMH
+        FAL = { has_war_with = OMH }
+    }
+    abort_when_not_enabled = yes
+    ai_strategy = {
+        type = dont_join_wars_with
+        id = FAL
+        value = 1000
+        target_country = KMH
+    }
+}

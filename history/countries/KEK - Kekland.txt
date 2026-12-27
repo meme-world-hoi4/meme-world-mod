@@ -1,5 +1,4 @@
 capital = 231
-set_capital = 3943
 
 oob = "KEK_2021"
 set_air_oob = "KEK_2021_air_legacy"

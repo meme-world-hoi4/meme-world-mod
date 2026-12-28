@@ -1,0 +1,43 @@
+# All arrays and the selected country belong to the viewer.
+mw_alliances_members = {
+	clear_array = mw_a_members
+	if = {
+		limit = { has_variable = mw_a_choice }
+		add_to_array = { mw_a_members = mw_a_choice }
+		every_country = {
+			limit = {
+				is_faction_leader = no
+				is_in_faction_with = var:PREV.mw_a_choice
+			}
+			PREV = { add_to_array = { mw_a_members = PREV } }
+		}
+	}
+}
+
+mw_alliances_refresh = {
+	clear_array = mw_a_leaders
+	every_country = {
+		limit = { is_faction_leader = yes }
+		PREV = { add_to_array = { mw_a_leaders = PREV } }
+	}
+	if = {
+		limit = { NOT = { is_in_array = { mw_a_leaders = mw_a_choice } } }
+		clear_variable = mw_a_choice
+		if = {
+			limit = { is_in_faction = yes }
+			set_variable = { mw_a_choice = faction_leader }
+		}
+		else_if = {
+			limit = { check_variable = { mw_a_leaders^num > 0 } }
+			set_variable = { mw_a_choice = mw_a_leaders^0 }
+		}
+	}
+	mw_alliances_members = yes
+}
+
+mw_alliances_close = {
+	clr_country_flag = mw_a_open
+	clear_variable = mw_a_choice
+	clear_array = mw_a_leaders
+	clear_array = mw_a_members
+}

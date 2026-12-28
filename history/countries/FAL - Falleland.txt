@@ -94,10 +94,10 @@ set_autonomy = {
 		freedom_level = 0.1
 }
 
-create_faction_from_template = { template = faction_template_generic name = USRMW }
+create_faction_from_template = { template = faction_template_generic name = USRMW icon = GFX_faction_logo_generic_2 }
 add_to_faction = FAL
 add_to_faction = EPI
-add_to_faction = СHR
+add_to_faction = CHR
 add_to_faction = KMH
 
 add_opinion_modifier = {

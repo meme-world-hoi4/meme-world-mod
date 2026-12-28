@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = { name = "GFX_mwa_panel" texturefile = "gfx/interface/mw_alliances/panel.tga" }
+	spriteType = { name = "GFX_mwa_opener" texturefile = "gfx/interface/mw_alliances/opener.tga" }
+	spriteType = { name = "GFX_mwa_control" texturefile = "gfx/interface/mw_alliances/control.tga" }
+	spriteType = { name = "GFX_mwa_member" texturefile = "gfx/interface/mw_alliances/member.tga" }
+	spriteType = { name = "GFX_mwa_chief" texturefile = "gfx/interface/mw_alliances/chief.tga" }
+	spriteType = { name = "GFX_mwa_choice" texturefile = "gfx/interface/mw_alliances/choice.tga" }
+	spriteType = { name = "GFX_mwa_picked" texturefile = "gfx/interface/mw_alliances/picked.tga" }
+	spriteType = { name = "GFX_mwa_close" texturefile = "gfx/interface/mw_alliances/close.tga" }
+}

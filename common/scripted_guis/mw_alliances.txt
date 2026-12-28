@@ -1,0 +1,63 @@
+scripted_gui = {
+	mwa_toggle_gui = {
+		context_type = player_context
+		window_name = "mwa_launcher"
+		parent_window_token = top_bar
+		ai_enabled = { always = no }
+		visible = { always = yes }
+		effects = {
+			mwa_toggle_click = {
+				if = { limit = { has_country_flag = mw_a_open } mw_alliances_close = yes }
+				else = {
+					mw_alliances_refresh = yes
+					set_country_flag = mw_a_open
+				}
+			}
+		}
+	}
+
+	mwa_panel_gui = {
+		context_type = player_context
+		window_name = "mwa_directory"
+		ai_enabled = { always = no }
+		visible = { has_country_flag = mw_a_open }
+		dynamic_lists = {
+			mwa_blocs = {
+				array = mw_a_leaders
+				change_scope = yes
+				entry_container = mwa_bloc_item
+			}
+			mwa_seats = {
+				array = mw_a_members
+				change_scope = yes
+				entry_container = mwa_seat_item
+			}
+		}
+		properties = {
+			mwa_bloc_flag = { image = "[This.GetFlag]" }
+			mwa_flag = { image = "[This.GetFlag]" }
+		}
+		triggers = {
+			mwa_current_visible = { tag = var:ROOT.mw_a_choice }
+			mwa_leader_bg_visible = { is_faction_leader = yes }
+			mwa_details_visible = { has_variable = mw_a_choice }
+			mwa_empty_visible = { NOT = { has_variable = mw_a_choice } }
+			mwa_home_visible = { is_in_faction = yes }
+			mwa_home_label_visible = { is_in_faction = yes }
+		}
+		effects = {
+			mwa_close_click = { mw_alliances_close = yes }
+			mwa_refresh_click = { mw_alliances_refresh = yes }
+			mwa_home_click = {
+				set_variable = { mw_a_choice = faction_leader }
+				mw_alliances_refresh = yes
+			}
+			mwa_choose_click = {
+				ROOT = {
+					set_variable = { mw_a_choice = PREV }
+					mw_alliances_refresh = yes
+				}
+			}
+		}
+	}
+}

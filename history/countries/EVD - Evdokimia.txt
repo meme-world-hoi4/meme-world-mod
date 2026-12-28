@@ -89,9 +89,8 @@ set_politics = {
 	elections_allowed = yes
 }
 
-create_faction_from_template = { template = faction_template_generic name = Alliance_of_Cool_Members }
+create_faction_from_template = { template = faction_template_generic name = Alliance_of_Cool_Members icon = GFX_faction_logo_generic_11 }
 add_to_faction = EVD
-add_to_faction = IEI
 add_to_faction = CHM
 
 set_popularities = {

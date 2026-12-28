@@ -1,0 +1,10 @@
+﻿l_russian:
+ SHORT_TERM: "Ближайшие"
+ MEDIUM_TERM: "Плановые"
+ LONG_TERM: "Долгосроч."
+ a_military_base_goal_name: "Военные заводы"
+ the_atomic_race_goal_name: "Ядерная гонка"
+ industrial_expansion_goal_name: "Рост индустрии"
+ industrial_domination_goal_name: "Мировая фабрика"
+ growing_the_faction: "Расширить альянс"
+ a_large_faction_goal_name: "Большой альянс"

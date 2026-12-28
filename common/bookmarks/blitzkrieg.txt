@@ -4,21 +4,12 @@ bookmarks = {
 		desc = "GATHERING_STORM_DESC"
 		date = 2021.9.1.12
 		default_country = "KEK"
+		sort_unplayed_first = no
 		default = yes
 
 		effect = {
 			randomize_weather = 12345 # <- Obligatory in every bookmark !
 			#123 = { rain_light = yes }
-		}
-
-		"XXX" = {
-			minor = yes
-			history = ""
-			ideology = fascism
-			ideas = {
-			}
-			focuses = {
-			}
 		}
 
 		"EVD" = {
@@ -30,6 +21,11 @@ bookmarks = {
 			focuses = {
 			}
 		}
+
+		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
+		"EVD" = { minor = yes }
+		"EVD" = { minor = yes }
+		"EVD" = { minor = yes }
 
 		"JJK" = {
 			minor = yes
@@ -46,6 +42,10 @@ bookmarks = {
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
 
+		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
+		"EVD" = { minor = yes }
+		"EVD" = { minor = yes }
+
 		"VKB" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
@@ -59,6 +59,14 @@ bookmarks = {
 		"PAR" = {
 			minor = yes
 			history = "PAR_GATHERING_STORM_DESC"
+		}
+
+		"SMK" = {
+			minor = yes
+			history = "SMK_intro"
+			ideology = neutrality
+			ideas = { SMK_veil SMK_access SMK_council }
+			focuses = { SMK_arbiter SMK_unlock SMK_union }
 		}
 
 		"GAR" = {
@@ -76,6 +84,10 @@ bookmarks = {
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
 
+		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
+		"EVD" = { minor = yes }
+		"EVD" = { minor = yes }
+
 		"KEK" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
@@ -89,18 +101,15 @@ bookmarks = {
 			focuses = { OPO_party_congress OPO_american_bridge OPO_weak_union }
 		}
 
-		"SMK" = {
-			minor = yes
-			history = "SMK_intro"
-			ideology = neutrality
-			ideas = { SMK_veil SMK_access SMK_council }
-			focuses = { SMK_arbiter SMK_unlock SMK_union }
-		}
-
 		"ARO" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
+
+		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
+		"EVD" = { minor = yes }
+		"EVD" = { minor = yes }
+		"EVD" = { minor = yes }
 
 		"FAL" = {
 			minor = yes
@@ -111,5 +120,15 @@ bookmarks = {
 			minor = yes
 			history = "EPI_GATHERING_STORM_DESC"
 		}
+	}
+
+	# HOI4 1.20 skips the scenario screen with one bookmark, trapping Back
+	# in the country picker. Only the first slot is displayed by the GUI.
+	bookmark = {
+		name = "MW_MENU_FALLBACK"
+		desc = "GATHERING_STORM_DESC"
+		date = 2021.9.1.12
+		default_country = "KEK"
+		effect = { randomize_weather = 12345 }
 	}
 }

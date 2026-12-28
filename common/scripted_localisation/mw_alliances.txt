@@ -1,0 +1,11 @@
+defined_text = {
+	name = MwAllianceStatus
+	text = { trigger = { has_capitulated = yes } localization_key = MWA_CAP }
+	text = { trigger = { has_war = yes } localization_key = MWA_WAR }
+	text = { localization_key = MWA_PEACE }
+}
+defined_text = {
+	name = MwAllianceSummary
+	text = { trigger = { is_in_faction = yes } localization_key = MWA_MINE }
+	text = { localization_key = MWA_NEUTRAL }
+}

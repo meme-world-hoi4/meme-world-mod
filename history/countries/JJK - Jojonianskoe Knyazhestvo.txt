@@ -86,7 +86,7 @@ set_technology = {
 	early_bombs = 1
 }
 
-create_faction_from_template = { template = faction_template_generic name = PIVO }
+create_faction_from_template = { template = faction_template_generic name = PIVO icon = GFX_faction_logo_generic }
 add_to_faction = JJK
 add_to_faction = BAL
 add_to_faction = KIR

@@ -85,7 +85,7 @@ add_ideas = combat_training
 add_ideas = comissioners_brigade
 add_ideas = limited_conscription
 
-create_faction_from_template = { template = faction_template_generic name = Aliance_Of_New_Era }
+create_faction_from_template = { template = faction_template_generic name = Aliance_Of_New_Era icon = GFX_faction_logo_generic_4 }
 add_to_faction = VKB
 
 create_equipment_variant = {

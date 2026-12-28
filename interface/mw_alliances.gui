@@ -1,0 +1,86 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "mwa_launcher"
+		position = { x = 8 y = 82 }
+		size = { width = 136 height = 42 }
+		orientation = UPPER_LEFT
+		buttonType = { name = "mwa_toggle" quadTextureSprite = "GFX_mwa_opener" position = { x = 0 y = 0 } clicksound = click_ok oversound = ui_menu_over pdx_tooltip = "MWA_OPEN_TT" shortcut = "ctrl+u" }
+		instantTextboxType = { name = "open_label" position = { x = 41 y = 11 } font = "hoi_18mbs" text = "MWA_OPEN" maxWidth = 90 maxHeight = 22 format = center fixedsize = yes alwaystransparent = yes }
+	}
+
+	containerWindowType = {
+		name = "mwa_directory"
+		position = { x = -470 y = -280 }
+		size = { width = 940 height = 560 }
+		orientation = CENTER
+		background = { name = "mwa_back" quadTextureSprite = "GFX_mwa_panel" }
+		instantTextboxType = { name = "title" position = { x = 79 y = 16 } font = "hoi_36header" text = "MWA_TITLE" maxWidth = 280 maxHeight = 22 format = left fixedsize = yes alwaystransparent = yes }
+		buttonType = { name = "mwa_close" quadTextureSprite = "GFX_mwa_close" position = { x = 889 y = 18 } clicksound = click_ok oversound = ui_menu_over pdx_tooltip = "CLOSE" shortcut = "ESCAPE" }
+		instantTextboxType = { name = "directory" position = { x = 25 y = 76 } font = "hoi_18mbs" text = "MWA_BLOCKS" maxWidth = 320 maxHeight = 22 format = left fixedsize = yes alwaystransparent = yes }
+
+	containerWindowType = {
+		name = "mwa_blocs_scroll"
+		position = { x = 24 y = 109 }
+		size = { width = 330 height = 381 }
+		verticalScrollbar = "right_vertical_slider"
+		scroll_wheel_factor = 76
+		smooth_scrolling = yes
+		background = { name = "scroll_dummy_background" spriteType = "GFX_tiled_window_transparent" }
+		gridBoxType = { name = "mwa_blocs" position = { x = 0 y = 0 } size = { width = 316 height = 76 } slotsize = { width = 316 height = 76 } max_slots_horizontal = 1 format = "UPPER_LEFT" }
+	}
+
+	containerWindowType = {
+		name = "mwa_details"
+		position = { x = 370 y = 77 }
+		size = { width = 550 height = 418 }
+		instantTextboxType = { name = "selected_name" position = { x = 18 y = 15 } font = "hoi_30header" text = "MWA_NAME" maxWidth = 422 maxHeight = 55 format = left fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "leader_name" position = { x = 18 y = 80 } font = "hoi_18mbs" text = "MWA_LEADER" maxWidth = 503 maxHeight = 22 format = left fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "members_count" position = { x = 439 y = 34 } font = "hoi_36header" text = "MWA_COUNT" maxWidth = 91 maxHeight = 22 format = center fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "member_title" position = { x = 439 y = 65 } font = "hoi_16mbs" text = "MWA_MEMBERS" maxWidth = 91 maxHeight = 22 format = center fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "country" position = { x = 20 y = 135 } font = "hoi_16mbs" text = "MWA_COUNTRY" maxWidth = 275 maxHeight = 22 format = left fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "influence" position = { x = 321 y = 135 } font = "hoi_16mbs" text = "MWA_INFLUENCE" maxWidth = 108 maxHeight = 22 format = center fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "status" position = { x = 430 y = 135 } font = "hoi_16mbs" text = "MWA_STATUS" maxWidth = 103 maxHeight = 22 format = center fixedsize = yes alwaystransparent = yes }
+
+	containerWindowType = {
+		name = "mwa_seats_scroll"
+		position = { x = 5 y = 163 }
+		size = { width = 542 height = 251 }
+		verticalScrollbar = "right_vertical_slider"
+		scroll_wheel_factor = 42
+		smooth_scrolling = yes
+		background = { name = "scroll_dummy_background" spriteType = "GFX_tiled_window_transparent" }
+		gridBoxType = { name = "mwa_seats" position = { x = 0 y = 0 } size = { width = 530 height = 42 } slotsize = { width = 530 height = 42 } max_slots_horizontal = 1 format = "UPPER_LEFT" }
+	}
+	}
+		instantTextboxType = { name = "mwa_empty" position = { x = 391 y = 122 } font = "hoi_18mbs" text = "MWA_EMPTY" maxWidth = 493 maxHeight = 60 format = center fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "mwa_summary" position = { x = 49 y = 519 } font = "hoi_16mbs" text = "MWA_SUMMARY" maxWidth = 535 maxHeight = 22 format = left fixedsize = yes alwaystransparent = yes }
+		buttonType = { name = "mwa_home" quadTextureSprite = "GFX_mwa_control" position = { x = 628 y = 513 } clicksound = click_ok oversound = ui_menu_over pdx_tooltip = "MWA_HOME_TT"  }
+		instantTextboxType = { name = "mwa_home_label" position = { x = 628 y = 520 } font = "hoi_16mbs" text = "MWA_HOME" maxWidth = 138 maxHeight = 22 format = center fixedsize = yes alwaystransparent = yes }
+		buttonType = { name = "mwa_refresh" quadTextureSprite = "GFX_mwa_control" position = { x = 782 y = 513 } clicksound = click_ok oversound = ui_menu_over pdx_tooltip = "MWA_REFRESH_TT"  }
+		instantTextboxType = { name = "refresh_label" position = { x = 782 y = 520 } font = "hoi_16mbs" text = "MWA_REFRESH" maxWidth = 138 maxHeight = 22 format = center fixedsize = yes alwaystransparent = yes }
+	}
+
+	containerWindowType = {
+		name = "mwa_bloc_item"
+		position = { x = 0 y = 0 }
+		size = { width = 316 height = 72 }
+		buttonType = { name = "mwa_choose" quadTextureSprite = "GFX_mwa_choice" position = { x = 0 y = 0 } clicksound = click_ok oversound = ui_menu_over pdx_tooltip = "MWA_PICK_TT"  }
+		iconType = { name = "mwa_current" spriteType = "GFX_mwa_picked" position = { x = 0 y = 0 } alwaystransparent = yes }
+		iconType = { name = "mwa_bloc_flag" spriteType = "GFX_flag_small2" position = { x = 15 y = 23 } alwaystransparent = yes }
+		instantTextboxType = { name = "bloc_title" position = { x = 70 y = 7 } font = "hoi_16mbs" text = "[This.GetFactionName]" maxWidth = 231 maxHeight = 38 format = left fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "bloc_size" position = { x = 70 y = 47 } font = "hoi_16mbs" text = "MWA_SIZE" maxWidth = 226 maxHeight = 22 format = left fixedsize = yes alwaystransparent = yes }
+	}
+
+	containerWindowType = {
+		name = "mwa_seat_item"
+		position = { x = 0 y = 0 }
+		size = { width = 530 height = 39 }
+		iconType = { name = "mwa_row" spriteType = "GFX_mwa_member" position = { x = 0 y = 0 } alwaystransparent = yes }
+		iconType = { name = "mwa_leader_bg" spriteType = "GFX_mwa_chief" position = { x = 0 y = 0 } alwaystransparent = yes }
+		iconType = { name = "mwa_flag" spriteType = "GFX_flag_small2" position = { x = 11 y = 6 } alwaystransparent = yes }
+		instantTextboxType = { name = "seat_name" position = { x = 62 y = 10 } font = "hoi_16mbs" text = "MWA_SEAT" maxWidth = 261 maxHeight = 22 format = left fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "seat_share" position = { x = 318 y = 9 } font = "hoi_18mbs" text = "MWA_SHARE" maxWidth = 108 maxHeight = 22 format = center fixedsize = yes alwaystransparent = yes }
+		instantTextboxType = { name = "seat_state" position = { x = 426 y = 10 } font = "hoi_16mbs" text = "MWA_STATE" maxWidth = 103 maxHeight = 22 format = center fixedsize = yes alwaystransparent = yes }
+	}
+}

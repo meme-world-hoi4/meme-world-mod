@@ -167,7 +167,7 @@ add_ideas = mixed_republic
 add_ideas = combat_training
 add_ideas = default_control_army_laws
 
-create_faction_from_template = { template = faction_template_generic name = New_Aliance_Of_New_Era }
+create_faction_from_template = { template = faction_template_generic name = New_Aliance_Of_New_Era icon = GFX_faction_logo_generic_12 }
 add_to_faction = GAR
 
 if = {

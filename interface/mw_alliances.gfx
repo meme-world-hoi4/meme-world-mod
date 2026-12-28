@@ -7,4 +7,6 @@ spriteTypes = {
 	spriteType = { name = "GFX_mwa_choice" texturefile = "gfx/interface/mw_alliances/choice.tga" }
 	spriteType = { name = "GFX_mwa_picked" texturefile = "gfx/interface/mw_alliances/picked.tga" }
 	spriteType = { name = "GFX_mwa_close" texturefile = "gfx/interface/mw_alliances/close.tga" }
+	spriteType = { name = "GFX_country_selection_bg_cover" texturefile =
+	"gfx/interface/country_selection_bg_cover.dds" }
 }

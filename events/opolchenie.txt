@@ -16,7 +16,7 @@ country_event = {
 	
 	option = {
 		name = opolchenie.1.a
-		set_politics = { ruling_party = democratic elections_allowed = yes election_frequency = 48 }
+		### не надо устанавливать политику демократия в этом ивенте, оставь все как есть
 		retire_ideology_leader = democratic
 		add_country_leader_role = {
 			character = OPO_Otto_Kerk

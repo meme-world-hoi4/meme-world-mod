@@ -27,7 +27,7 @@ ideologies = {
 			"FACTION_NAME_DEMOCRATIC_6"
 		}
 
-		color = { 77 46 219 }
+		color = { 78 11 214 }
 
 		rules = {
 			can_create_collaboration_government = no
@@ -98,7 +98,7 @@ ideologies = {
 			"FACTION_NAME_COMMUNIST_5"
 		}
 
-		color = { 209 66 38 }
+		color = { 161 3 3 }
 
 		war_impact_on_world_tension = 0.75		#Commie less threatening
 		faction_impact_on_world_tension = 0.5
@@ -161,7 +161,7 @@ ideologies = {
 			"FACTION_NAME_FASCIST_5"
 		}
 
-		color = { 166 97 2 }
+		color = { 120 54 6 }
 
 		war_impact_on_world_tension = 1.0			#evil!
 		faction_impact_on_world_tension = 1.0

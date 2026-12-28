@@ -12,6 +12,51 @@ bookmarks = {
 			#123 = { rain_light = yes }
 		}
 
+		# ДЛЯ ПРОСТЫ РАЗЛИЧИЯ СТРАН В ПОСЛЕДУЮЩЕМ ИЗМЕНЕНИИ МЕНЮ ВЫБОРА СТРАН ТЕГ СТРАН-ПУСТЫШЕК ЭТО ТОЛЬКО XXX ПОТОМУ ЧТО ДЛЯ ЭТОГО ТЕГА ФЛАГ НЕ СОЗДАН
+		"XXX" = { minor = yes }
+
+		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+
+		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		
+		"PAR" = {
+			minor = yes
+			history = "PAR_GATHERING_STORM_DESC"
+		}
+		
+		"GAR" = {
+			minor = yes
+			history = "OTHER_GATHERING_STORM_DESC"
+		}
+		
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		"FAL" = {
+			minor = yes
+			history = "OTHER_GATHERING_STORM_DESC"
+		}
+		"XXX" = { minor = yes }
+		
 		"EVD" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
@@ -21,12 +66,13 @@ bookmarks = {
 			focuses = {
 			}
 		}
+		
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
 
 		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
-		"EVD" = { minor = yes }
-		"EVD" = { minor = yes }
-		"EVD" = { minor = yes }
-
+		"XXX" = { minor = yes }
+		
 		"JJK" = {
 			minor = yes
 			history = "JJK_GATHERING_STORM_DESC"
@@ -41,11 +87,16 @@ bookmarks = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
+		
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
 
 		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
-		"EVD" = { minor = yes }
-		"EVD" = { minor = yes }
-
+		"REP" = {
+			minor = yes
+			history = "OTHER_GATHERING_STORM_DESC"
+		}
+		
 		"VKB" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
@@ -55,12 +106,7 @@ bookmarks = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
-
-		"PAR" = {
-			minor = yes
-			history = "PAR_GATHERING_STORM_DESC"
-		}
-
+		
 		"SMK" = {
 			minor = yes
 			history = "SMK_intro"
@@ -68,26 +114,22 @@ bookmarks = {
 			ideas = { SMK_veil SMK_access SMK_council }
 			focuses = { SMK_arbiter SMK_unlock SMK_union }
 		}
-
-		"GAR" = {
-			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
-		}
-
-		"SHL" = {
-			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
-		}
-
+		
 		"BST" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
 
-		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
-		"EVD" = { minor = yes }
-		"EVD" = { minor = yes }
 
+		"SHL" = {
+			minor = yes
+			history = "OTHER_GATHERING_STORM_DESC"
+		}
+		
+		"XXX" = { minor = yes }
+		"XXX" = { minor = yes }
+		
+		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
 		"KEK" = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
@@ -105,21 +147,20 @@ bookmarks = {
 			minor = yes
 			history = "OTHER_GATHERING_STORM_DESC"
 		}
+		
+		"XXX" = { minor = yes }
+		
+		"XXX" = { minor = yes }
 
 		# Masked spacing between banners (mw_gap in frontendgamesetupview.gui)
-		"EVD" = { minor = yes }
-		"EVD" = { minor = yes }
-		"EVD" = { minor = yes }
-
-		"FAL" = {
-			minor = yes
-			history = "OTHER_GATHERING_STORM_DESC"
-		}
+		"XXX" = { minor = yes }
 
 		"EPI" = {
 			minor = yes
 			history = "EPI_GATHERING_STORM_DESC"
 		}
+
+		"XXX" = { minor = yes }
 	}
 
 	# HOI4 1.20 skips the scenario screen with one bookmark, trapping Back
